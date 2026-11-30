@@ -23,7 +23,7 @@ $username  = $_SESSION['user']['username'];
 $kode_obat = (string)($_POST['kode_obat'] ?? '');
 $jumlah    = (int)($_POST['jumlah'] ?? 0);
 
-// Validasi jumlah
+// Validate quantity
 if ($jumlah < 1) {
     echo json_encode(['success' => false, 'message' => 'Jumlah tidak valid']);
     exit();
@@ -32,7 +32,7 @@ if ($jumlah < 1) {
 try {
     $kon->begin_transaction();
 
-    // Kunci baris obat agar stok tidak bisa dibeli dua kali secara bersamaan
+    // Lock the medicine row so stock cannot be oversold concurrently
     $medicine = db_row($kon, "SELECT stok FROM obat WHERE kode_obat = ? FOR UPDATE", 's', [$kode_obat]);
 
     if (!$medicine) {

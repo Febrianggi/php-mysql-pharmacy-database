@@ -19,7 +19,6 @@
   --table-hover: #e8e8e8;
   --hero-text: #d9dbd8;
   --footer-width: 100%;
-  --content-margin: 80px;
   --accent-light: #b9ad9b;
   --accent-dark: #6a654f;
 }
@@ -40,7 +39,7 @@
   --accent-dark: #4b5733;
 }
 
-/* Style Dasar */
+/* Base Styles */
 body {
   margin: 0;
   padding: 0;
@@ -57,7 +56,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Style Header */
+/* Header Styles */
 header {
   background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
   padding: 15px 20px;
@@ -101,12 +100,6 @@ header {
   height: 3px;
   background-color: white;
   border-radius: 3px;
-}
-
-header img {
-  height: 50px;
-  margin-right: 20px;
-  background: transparent;
 }
 
 nav a {
@@ -217,7 +210,7 @@ nav a.active::after {
   flex-direction: column;
 }
 
-/* Style Sidebar */
+/* Sidebar Styles */
 .sidebar {
   width: 250px;
   background-color: var(--sidebar-bg);
@@ -361,7 +354,7 @@ nav a.active::after {
   cursor: pointer;
 }
 
-/* Style Tabel */
+/* Table Styles */
 table {
   width: calc(100% - 120px);
   border-collapse: collapse;
@@ -387,7 +380,7 @@ tr:hover {
   background-color: var(--table-hover);
 }
 
-/* Style Gambar Obat */
+/* Medicine Image Styles */
 .medicine-image-container {
   position: relative;
   width: 180px;
@@ -481,12 +474,7 @@ tr:hover {
   color: var(--primary-color);
 }
 
-.founder-title {
-  font-style: italic;
-  color: var(--text-color);
-}
-
-/* Style Footer */
+/* Footer Styles */
 footer {
   background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
   padding: 30px 60px;
@@ -539,7 +527,7 @@ footer.expanded {
   text-decoration: none;
 }
 
-/* Style Tombol */
+/* Button Styles */
 .btn-add, .btn-edit, .btn-delete, .btn-submit, .btn-cancel {
   padding: 8px 16px;
   border-radius: 4px;
@@ -585,7 +573,7 @@ footer.expanded {
   transform: translateY(-2px);
 }
 
-/* Style Formulir */
+/* Form Styles */
 .form-group {
   margin-bottom: 15px;
 }
@@ -613,7 +601,7 @@ footer.expanded {
   resize: vertical;
 }
 
-/* Style Modal */
+/* Modal Styles */
 .modal {
   display: none;
   position: fixed;
@@ -695,21 +683,19 @@ footer.expanded {
   margin-top: 20px;
 }
 
-/* Style Responsif */
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+}
+
+.logo-link:hover {
+  opacity: 0.8;
+}
+
+/* Responsive Styles */
 @media (max-width: 768px) {
-  :root {
-    --content-margin: 20px;
-  }
-  
-  .sidebar {
-    top: 80px;
-    transform: translateX(-250px);
-  }
-  
-  .sidebar.open {
-    transform: translateX(0);
-  }
-  
   .container {
     margin-left: 0 !important;
     width: 100% !important;
@@ -764,71 +750,15 @@ footer.expanded {
     max-width: none;
   }
   
-  .founder-image {
-    height: auto;
-  }
-  
-  .founders-section,
-  .search-container {
+  .founders-section {
     margin-left: 20px;
     margin-right: 20px;
   }
 
-  .modal-content {
+  .modal-content,
+  .confirmation-modal .modal-content {
     width: 90%;
     margin: 10% auto;
-  }
-
-  .logo-link {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    color: white;
-  }
-
-  .logo-link:hover {
-    opacity: 0.8;
-  }
-
-  #transactionTable th, 
-  #customerTable th {
-    background-color: var(--table-header);
-    color: white;
-  }
-
-  #transactionTable td, 
-  #customerTable td {
-    border: 1px solid var(--accent-dark);
-    padding: 12px;
-    text-align: center;
-    color: var(--text-color);
-  }
-
-  #transactionTable tr:hover, 
-  #customerTable tr:hover {
-    background-color: var(--table-hover);
-  }
-
-  .table-switcher {
-    display: flex;
-    margin-bottom: 20px;
-    border-bottom: 1px solid var(--accent-dark);
-  }
-
-  .table-switcher button {
-    padding: 10px 20px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-    color: var(--text-color);
-    border-bottom: 3px solid transparent;
-    transition: all 0.3s;
-  }
-
-  .table-switcher button.active {
-    border-bottom-color: var(--primary-color);
-    color: var(--primary-color);
   }
 }
 .demo-bar{background:#f0e3b8;color:#5b4a14;font-size:.85rem;padding:8px 14px;text-align:center;position:relative;z-index:1100}
@@ -847,19 +777,17 @@ footer.expanded {
 .auth-switch a{color:var(--primary-color);font-weight:bold;cursor:pointer}
 .empty{text-align:center;padding:28px;opacity:.7}
 .stok-0{color:#b3261e;font-weight:bold}
-.avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-light);color:var(--primary-color);display:flex;align-items:center;justify-content:center;font-size:48px;margin:0 auto 14px}
 #app{display:none;flex-direction:column;flex:1}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:6px;z-index:2000;font-size:.9rem;display:none}
 .row-actions{white-space:nowrap}
 .modal .form-group select,.modal .form-group textarea,.modal .form-group input{width:100%;box-sizing:border-box}
 .table-wrap{overflow-x:auto}
-@media (max-width:768px){.modal-content,.confirmation-modal .modal-content{width:90%}}
 </style>
 </head>
 <body>
 <div class="demo-bar">Versi demo. Data hanya tersimpan di browser kamu dan tidak dikirim ke server mana pun.
   <button id="resetDemo" type="button">Reset data demo</button>
-  <a href="https://github.com/Febrianggi/php-mysql-pharmacy-database/tree/main/app" target="_blank" rel="noopener">Lihat versi lengkap (PHP dan MySQL)</a></div>
+  <a href="https://github.com/Febrianggi/php-mysql-pharmacy-database/tree/main/app" target="_blank" rel="noopener noreferrer">Lihat versi lengkap (PHP dan MySQL)</a></div>
 
 <div id="auth">
   <div class="auth-card">
@@ -1045,7 +973,7 @@ $('#confirmPay').onclick=()=>{const m=med(pend.kode);if(!m||m.stok<pend.jml){clo
 $('#yesAgain').onclick=()=>{close('#repurchaseModal');$('#openPurchase').click()};$('#noAgain').onclick=()=>close('#repurchaseModal');
 
 /* admin forms */
-const JENIS=['Tablet','Kapsul','Cair','Suntik'];
+const JENIS=['Tablet','Kapsul','Suntik','Cair','Salep'];
 function openForm(title,fields,vals,onSave){$('#fmTitle').textContent=title;$('#fmErr').textContent='';
   $('#fmFields').innerHTML=fields.map(f=>{const v=vals[f.k]==null?'':vals[f.k],id='f_'+f.k,ro=f.ro?' readonly':'';let inp;
     if(f.t==='select')inp='<select id="'+id+'">'+f.o.map(o=>'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>';
@@ -1058,7 +986,7 @@ $('#addMed').onclick=()=>openForm('Tambah Obat',medFields(true),{jenis:'Tablet'}
 function editMed(k){const m=med(k);openForm('Edit Obat',medFields(false),m,o=>{Object.assign(m,o,{stok:+o.stok,harga:+o.harga,kode:k})})}
 function delMed(k){if(db.tr.some(t=>t.kode===k))return toast('Obat ini dipakai di transaksi, hapus transaksinya dulu');if(confirm('Yakin ingin menghapus?')){db.obat=db.obat.filter(o=>o.kode!==k);save();render()}}
 function editTr(id){const t=db.tr.find(x=>x.id===id);openForm('Edit Transaksi',[{k:'u',l:'Username',t:'select',o:db.users.map(x=>x.u)},{k:'kode',l:'Kode Obat',t:'select',o:db.obat.map(x=>x.kode)},{k:'jml',l:'Jumlah',t:'number',min:1,req:1},{k:'tgl',l:'Tanggal',t:'date',req:1}],t,o=>{Object.assign(t,{u:o.u,kode:o.kode,jml:+o.jml,tgl:o.tgl})})}
-function delTr(id){if(confirm('Yakin ingin menghapus?')){db.tr=db.tr.filter(t=>t.id!==id);save();render()}}
+function delTr(id){if(confirm('Yakin ingin menghapus?')){const t=db.tr.find(x=>x.id===id);if(t){const m=med(t.kode);if(m)m.stok+=t.jml}db.tr=db.tr.filter(x=>x.id!==id);save();render()}}
 function editUser(u){const x=user(u);openForm('Edit User',[{k:'u',l:'Username',ro:1},{k:'nama',l:'Nama Lengkap',req:1},{k:'tel',l:'Telepon',req:1},{k:'pw',l:'Password',req:1}],x,o=>{Object.assign(x,{nama:o.nama,tel:o.tel,pw:o.pw})})}
 function delUser(u){if(db.tr.some(t=>t.u===u))return toast('User ini punya transaksi, hapus transaksinya dulu');if(confirm('Yakin ingin menghapus?')){db.users=db.users.filter(x=>x.u!==u);save();render()}}
 
@@ -1077,7 +1005,7 @@ function tbl(head,rows,empty){return '<thead><tr>'+head.map(h=>'<th>'+h+'</th>')
 function render(){
   if(!isAdmin())view.table='medicine';side();
   $('#openPurchase').style.display=isAdmin()?'none':'';$('#addMed').style.display=isAdmin()&&view.table==='medicine'?'':'none';
-  const ad=isAdmin(),act=(a,b)=>ad?['<td class="row-actions">'+a+' '+b+'</td>']:[''];let h;
+  const ad=isAdmin();let h;
   if(view.table==='transaction'){
     const rows=db.tr.slice().sort((a,b)=>a.id-b.id).map(t=>({t,u:user(t.u),m:med(t.kode)})).filter(r=>r.u&&r.m&&match([r.t.u,r.u.nama,r.t.kode,r.m.nama]))
       .map(r=>'<tr><td>'+r.t.id+'</td><td>'+esc(r.t.u)+'</td><td>'+esc(r.u.nama)+'</td><td>'+esc(r.t.kode)+'</td><td>'+esc(r.m.nama)+'</td><td>'+esc(r.t.tgl)+'</td><td>'+r.t.jml+'</td><td>'+rp(r.m.harga)+'</td><td>'+rp(r.m.harga*r.t.jml)+'</td><td class="row-actions"><a class="btn-edit" data-e="tr" data-id="'+r.t.id+'">Edit</a> <a class="btn-delete" data-d="tr" data-id="'+r.t.id+'">Hapus</a></td></tr>');

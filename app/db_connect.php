@@ -4,7 +4,7 @@ $username = 'root';
 $password = '';
 $database = 'gff_farma';
 
-// Membuat koneksi
+// Establish database connection
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 try {
     $kon = mysqli_connect($host, $username, $password, $database);
@@ -62,21 +62,21 @@ if (mysqli_num_rows($adminCheck) == 0) {
 // Helper functions
 // ---------------------------------------------------------------
 
-// Nilai yang diperbolehkan untuk kolom pilihan
+// Allowed values for dropdown fields
 const JENIS_OPTIONS      = ['Tablet', 'Kapsul', 'Suntik', 'Cair', 'Salep'];
 const KETERANGAN_OPTIONS = ['Perlu resep', 'Tidak perlu resep'];
 const KATEGORI_OPTIONS   = ['Flu & Batuk', 'Nyeri & Demam', 'Alergi', 'Jantung', 'Saraf', 'Pernapasan', 'Antibiotik', 'Luka luar'];
 
-// Gambar pengganti bila URL gambar kosong / gagal dimuat (tidak disimpan di database)
+// Fallback placeholder when image URL is empty or fails to load (not stored in DB)
 const PLACEHOLDER_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23e0e0e0'/%3E%3Cpath d='M30 62l14-18 10 12 8-9 18 23H30z' fill='%239e9e9e'/%3E%3Ccircle cx='38' cy='34' r='7' fill='%239e9e9e'/%3E%3C/svg%3E";
 
-// Escape output HTML
+// Escape HTML output
 function h($value): string
 {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-// Menjalankan prepared statement
+// Execute a prepared statement
 function db_exec(mysqli $kon, string $sql, string $types = '', array $params = []): mysqli_stmt
 {
     $stmt = $kon->prepare($sql);
@@ -87,19 +87,19 @@ function db_exec(mysqli $kon, string $sql, string $types = '', array $params = [
     return $stmt;
 }
 
-// Mengambil semua baris hasil SELECT
+// Fetch all rows from a SELECT query
 function db_all(mysqli $kon, string $sql, string $types = '', array $params = []): array
 {
     return db_exec($kon, $sql, $types, $params)->get_result()->fetch_all(MYSQLI_ASSOC);
 }
 
-// Mengambil satu baris (atau null)
+// Fetch a single row (or null)
 function db_row(mysqli $kon, string $sql, string $types = '', array $params = []): ?array
 {
     return db_all($kon, $sql, $types, $params)[0] ?? null;
 }
 
-// CSRF token (disimpan di session)
+// CSRF token (stored in session)
 function csrf_token(): string
 {
     if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -121,7 +121,7 @@ function csrf_field(): string
     return '<input type="hidden" name="csrf" value="' . h(csrf_token()) . '">';
 }
 
-// Hanya admin yang boleh mengakses halaman ini
+// Restrict page access to admin users only
 function require_admin(): void
 {
     if (!isset($_SESSION['user']) || empty($_SESSION['user']['is_admin'])) {
@@ -130,14 +130,14 @@ function require_admin(): void
     }
 }
 
-// Validasi bilangan bulat >= 0, mengembalikan null bila tidak valid
+// Validate a non-negative integer; returns null if invalid
 function parse_uint($value): ?int
 {
     $v = filter_var($value, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 2147483647]]);
     return $v === false ? null : $v;
 }
 
-// Validasi URL gambar: kosong diperbolehkan, selain itu harus http(s) dan maks 255 karakter
+// Validate image URL: empty is allowed; otherwise must be http(s) and at most 255 characters
 function parse_image_url($value): ?string
 {
     $v = trim((string)$value);

@@ -2,19 +2,17 @@
 session_start();
 include 'db_connect.php';
 
-// Bukan admin
+// Admin-only page
 require_admin();
 
-// Tangani error dari insert.php
+// Handle error redirected from insert.php
 $error = '';
-if (isset($_GET['error'])) {
-    if ($_GET['error'] == 'kode_exists') {
-        $error = "Kode obat ".htmlspecialchars($_GET['kode'])." sudah ada dalam database!";
-    }
+if (isset($_GET['error']) && $_GET['error'] == 'kode_exists') {
+    $error = "Kode obat " . (string)($_GET['kode'] ?? '') . " sudah ada dalam database!";
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -115,12 +113,12 @@ if (isset($_GET['error'])) {
       
       <div class="form-group">
         <label for="stock">Stock:</label>
-        <input type="number" id="stock" name="stock" required>
+        <input type="number" id="stock" name="stock" min="0" required>
       </div>
       
       <div class="form-group">
         <label for="harga">Harga:</label>
-        <input type="number" id="harga" name="harga" required>
+        <input type="number" id="harga" name="harga" min="0" required>
       </div>
       
       <div class="form-group">
@@ -176,9 +174,9 @@ if (isset($_GET['error'])) {
     </form>
     
     <script>
-    // Fungsi validasi form
+    // Form validation
     function validateForm() {
-      const requiredFields = ['kode_obat', 'nama_obat', 'stock', 'jenis', 'kandungan', 'kategori', 'harga'];
+      const requiredFields = ['kode_obat', 'nama_obat', 'stock', 'jenis', 'keterangan', 'kandungan', 'kategori', 'harga'];
       let isValid = true;
   
       requiredFields.forEach(field => {
@@ -196,12 +194,12 @@ if (isset($_GET['error'])) {
         return false;
       }
   
-      // Cek lagi kode obat sebelum submit untuk memastikan
+      // Re-check medicine code before submitting
       const kodeObat = document.getElementById('kode_obat').value;
       return checkMedicineCodeBeforeSubmit(kodeObat);
     }
     
-    // Fungsi cek kode obat
+    // Check whether the medicine code already exists (async)
     function checkMedicineCode() {
         const kodeObat = document.getElementById('kode_obat').value;
         const errorMessage = document.getElementById('errorMessage');
@@ -212,18 +210,18 @@ if (isset($_GET['error'])) {
             .then(response => response.json())
             .then(data => {
                 if (data.exists) {
-                    if (!errorMessage) {
-                        // Buat elemen error jika belum ada
+                    let target = errorMessage;
+                    if (!target) {
+                        // Create error banner if not yet present
                         const container = document.querySelector('.container');
-                        const newError = document.createElement('div');
-                        newError.id = 'errorMessage';
-                        newError.className = 'error-message';
-                        newError.innerHTML = `<i class="fas fa-exclamation-circle"></i> Kode obat ${kodeObat} sudah ada dalam database!`;
-                        container.insertBefore(newError, container.firstChild);
-                    } else {
-                        errorMessage.style.display = 'block';
-                        errorMessage.innerHTML = `<i class="fas fa-exclamation-circle"></i> Kode obat ${kodeObat} sudah ada dalam database!`;
+                        target = document.createElement('div');
+                        target.id = 'errorMessage';
+                        target.className = 'error-message';
+                        container.insertBefore(target, container.firstChild);
                     }
+                    target.style.display = 'block';
+                    target.innerHTML = '<i class="fas fa-exclamation-circle"></i> ';
+                    target.appendChild(document.createTextNode(`Kode obat ${kodeObat} sudah ada dalam database!`));
                     document.getElementById('kode_obat').style.borderColor = 'red';
                 } else {
                     if (errorMessage) {
@@ -237,7 +235,7 @@ if (isset($_GET['error'])) {
             });
     }
     
-    // Fungsi cek kode obat sebelum submit (sync)
+    // Synchronous medicine code check before form submission
     function checkMedicineCodeBeforeSubmit(kodeObat) {
         if (!kodeObat) return true;
         
@@ -257,7 +255,7 @@ if (isset($_GET['error'])) {
         return true;
     }
     
-    // Event listener untuk cek kode obat
+    // Attach medicine code validation listeners
     document.getElementById('kode_obat').addEventListener('change', checkMedicineCode);
     document.getElementById('kode_obat').addEventListener('input', function() {
         const errorMessage = document.getElementById('errorMessage');

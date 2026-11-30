@@ -2,7 +2,7 @@
 session_start();
 include "db_connect.php";
 
-// Bukan admin
+// Require login
 if (!isset($_SESSION['user'])) {
     header("Location: login.php");
     exit();
@@ -10,17 +10,17 @@ if (!isset($_SESSION['user'])) {
 
 $isAdmin = $_SESSION['user']['is_admin'];
 
-// Filter pencarian
+// Search and filter parameters
 $search = isset($_GET['search']) ? trim((string)$_GET['search']) : '';
 $filter = isset($_GET['filter']) ? (string)$_GET['filter'] : 'all';
 
-// Menunjukkan tabel obat (hanya nilai yang dikenal yang diterima)
+// Active table selector (accept only known table names)
 $table = isset($_GET['table']) ? (string)$_GET['table'] : 'medicine';
 if (!in_array($table, ['medicine', 'transaction', 'customer'], true)) {
     $table = 'medicine';
 }
 
-// Pelanggan hanya melihat tabel obat
+// Customers can only view the medicine table
 if (!$isAdmin) {
     $table = 'medicine';
 }
@@ -29,7 +29,7 @@ $like = '%' . $search . '%';
 $types = '';
 $params = [];
 
-// Filter
+// Build query for the selected table
 if ($table == 'transaction') {
     $query = "SELECT t.id, t.username, u.fullname, t.kode_obat, o.nama_obat, 
               DATE(t.tanggal_pembelian) as tanggal, t.jumlah, o.harga,
@@ -62,7 +62,7 @@ if ($table == 'transaction') {
     
     $query .= " ORDER BY username";
 } else {
-    // Tabel dasar
+    // Base medicine query
     $query = "SELECT * FROM obat WHERE 1=1";
     
     if ($search !== '') {
@@ -71,7 +71,7 @@ if ($table == 'transaction') {
         array_push($params, $like, $like, $like);
     }
     
-    // Filter jenis atau kategori
+    // Filter by form (jenis) or category (kategori)
     if ($filter != 'all') {
         if (strpos($filter, '_') !== false) {
             list($jenis, $kategori) = explode('_', $filter, 2);
@@ -79,12 +79,11 @@ if ($table == 'transaction') {
             $types .= 'ss';
             array_push($params, $jenis, $kategori);
         } else {
-            // Cek filter
-            $kategoriList = ['Flu & Batuk', 'Nyeri & Demam', 'Alergi', 'Jantung'];
-            if (in_array($filter, $kategoriList, true)) {
-                $query .= " AND kategori = ?"; // Filter kategori
+            // Check whether filter matches a known category or a medicine form
+            if (in_array($filter, KATEGORI_OPTIONS, true)) {
+                $query .= " AND kategori = ?"; // Category filter
             } else {
-                $query .= " AND jenis = ?"; // Filter jenis
+                $query .= " AND jenis = ?"; // Form filter
             }
             $types .= 's';
             $params[] = $filter;
@@ -98,7 +97,7 @@ $rows = db_all($kon, $query, $types, $params);
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
   <meta charset="UTF-8" />
@@ -202,7 +201,7 @@ $rows = db_all($kon, $query, $types, $params);
         </div>
       </section>
 
-      <!-- Search dan Tabel -->
+      <!-- Search and Table -->
       <div class="content-wrapper" id="medicineTableSection">
         <div class="search-container">
           <form method="GET" action="index.php" class="search-form">
@@ -342,7 +341,7 @@ $rows = db_all($kon, $query, $types, $params);
     </div>
   </div>
 
-  <!-- Modal Pembelian Obat -->
+  <!-- Medicine Purchase Modal -->
   <div id="purchaseModal" class="modal">
     <div class="modal-content">
       <div class="modal-header">
@@ -380,7 +379,7 @@ $rows = db_all($kon, $query, $types, $params);
     </div>
   </div>
 
-  <!-- Modal Konfirmasi Pembayaran -->
+  <!-- Payment Confirmation Modal -->
   <div id="paymentModal" class="modal confirmation-modal">
     <div class="modal-content">
       <div class="modal-header">
@@ -395,7 +394,7 @@ $rows = db_all($kon, $query, $types, $params);
     </div>
   </div>
 
-  <!-- Modal Konfirmasi Pembelian Lagi -->
+  <!-- Repurchase Confirmation Modal -->
   <div id="repurchaseModal" class="modal confirmation-modal">
     <div class="modal-content">
       <div class="modal-header">
@@ -508,7 +507,7 @@ $rows = db_all($kon, $query, $types, $params);
       }
     });
     
-    // Scroll konten
+    // Scroll to founders section
     const discoverBtn = document.querySelector('.discover-btn');
     discoverBtn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -516,7 +515,7 @@ $rows = db_all($kon, $query, $types, $params);
       foundersSection.scrollIntoView({ behavior: 'smooth' });
     });
     
-    // Pergeseran sidebar
+    // Sync sidebar layout on viewport resize
     function checkScreenSize() {
       if (window.innerWidth <= 768) {
         sidebar.classList.add('collapsed');
@@ -532,7 +531,7 @@ $rows = db_all($kon, $query, $types, $params);
       }
     }
     
-    // Smooth scroll untuk navigasi header
+    // Smooth scroll for header navigation
     document.querySelectorAll('.nav-link').forEach(link => {
       if (!link.id.includes('logoutLink')) { // Skip logout link
         link.addEventListener('click', function(e) {
@@ -541,7 +540,7 @@ $rows = db_all($kon, $query, $types, $params);
           const targetElement = document.querySelector(targetId);
           
           if (targetElement) {
-            // Hitung offset dengan memperhitungkan tinggi header
+            // Calculate offset accounting for sticky header height
             const headerHeight = document.querySelector('header').offsetHeight;
             const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
             
@@ -550,17 +549,18 @@ $rows = db_all($kon, $query, $types, $params);
               behavior: 'smooth'
             });
             
-            // Jika sidebar terbuka di mobile, tutup setelah memilih menu
-            if (window.innerWidth <= 768 && sidebar.classList.contains('open')) {
-              sidebar.classList.remove('open');
-              mainContainer.classList.remove('shifted');
+            // Collapse sidebar after picking a nav link on mobile
+            if (window.innerWidth <= 768 && !sidebar.classList.contains('collapsed')) {
+              sidebar.classList.add('collapsed');
+              mainContainer.classList.add('expanded');
+              footer.classList.add('expanded');
             }
           }
         });
       }
     });
     
-    // Highlight nav link saat scroll
+    // Highlight active nav link while scrolling
     const sections = document.querySelectorAll('section, footer, .content-wrapper');
     const navLinks = document.querySelectorAll('.nav-link');
     
@@ -569,7 +569,6 @@ $rows = db_all($kon, $query, $types, $params);
       
       sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
         
         if (pageYOffset >= (sectionTop - 100)) {
           current = section.getAttribute('id');
@@ -584,7 +583,7 @@ $rows = db_all($kon, $query, $types, $params);
       });
     });
     
-    // Fungsi untuk modal pembelian
+    // Purchase modal controls
     const purchaseModal = document.getElementById('purchaseModal');
     const paymentModal = document.getElementById('paymentModal');
     const repurchaseModal = document.getElementById('repurchaseModal');
@@ -595,14 +594,14 @@ $rows = db_all($kon, $query, $types, $params);
     const yesRepurchaseBtn = document.getElementById('yesRepurchase');
     const noRepurchaseBtn = document.getElementById('noRepurchase');
 
-    // Buka modal pembelian
+    // Open purchase modal
     if (openPurchaseModalBtn) {
       openPurchaseModalBtn.addEventListener('click', () => {
         purchaseModal.style.display = 'block';
       });
     }
 
-    // Tutup modal
+    // Close modals
     closeModalBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         purchaseModal.style.display = 'none';
@@ -611,7 +610,7 @@ $rows = db_all($kon, $query, $types, $params);
       });
     });
 
-    // Auto-fill data obat saat kode obat diisi
+    // Auto-fill medicine details when medicine code is entered
     document.getElementById('purchase_kode_obat').addEventListener('change', function() {
       const kodeObat = this.value;
       if (kodeObat) {
@@ -623,25 +622,30 @@ $rows = db_all($kon, $query, $types, $params);
               document.getElementById('purchase_harga').value = 'Rp ' + data.harga.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               calculateTotal();
             } else {
+              document.getElementById('purchase_nama_obat').value = '';
+              document.getElementById('purchase_harga').value = '';
+              document.getElementById('purchase_total').value = '';
               alert('Obat tidak ditemukan');
             }
           });
       }
     });
 
-    // Hitung total harga
+    // Calculate total price
     document.getElementById('purchase_jumlah').addEventListener('input', calculateTotal);
 
     function calculateTotal() {
       const harga = document.getElementById('purchase_harga').value.replace(/\D/g, '');
       const jumlah = document.getElementById('purchase_jumlah').value;
       if (harga && jumlah) {
-        const total = parseInt(harga) * parseInt(jumlah);
+        const total = parseInt(harga, 10) * parseInt(jumlah, 10);
         document.getElementById('purchase_total').value = 'Rp ' + total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      } else {
+        document.getElementById('purchase_total').value = '';
       }
     }
 
-    // Proses form pembelian
+    // Submit purchase form
     purchaseForm.addEventListener('submit', function(e) {
       e.preventDefault();
       
@@ -665,13 +669,13 @@ $rows = db_all($kon, $query, $types, $params);
       });
     });
 
-    // Konfirmasi pembayaran
+    // Payment confirmation
     confirmPaymentBtn.addEventListener('click', () => {
       paymentModal.style.display = 'none';
       repurchaseModal.style.display = 'block';
     });
 
-    // Tombol Ya untuk beli lagi
+    // "Yes" button to purchase again
     yesRepurchaseBtn.addEventListener('click', () => {
       repurchaseModal.style.display = 'none';
       purchaseModal.style.display = 'block';
@@ -680,20 +684,20 @@ $rows = db_all($kon, $query, $types, $params);
       document.getElementById('purchase_total').value = '';
     });
 
-    // Tombol Tidak untuk kembali ke home
+    // "No" button to return to top
     noRepurchaseBtn.addEventListener('click', () => {
       repurchaseModal.style.display = 'none';
       
-      // Tutup sidebar jika terbuka
+      // Collapse sidebar if open
       sidebar.classList.add('collapsed');
       mainContainer.classList.add('expanded');
       footer.classList.add('expanded');
       
-      // Scroll ke hero section
+      // Scroll to hero section
       const heroSection = document.getElementById('heroSection');
       heroSection.scrollIntoView({ behavior: 'smooth' });
       
-      // Simpan state sidebar tertutup di localStorage
+      // Persist collapsed sidebar state in localStorage
       localStorage.setItem('sidebarCollapsed', 'true');
     });
 

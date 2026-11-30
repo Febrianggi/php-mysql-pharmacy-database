@@ -13,9 +13,9 @@ $kode_obat = (string)($_GET['id'] ?? '');
 
 try {
     $kon->begin_transaction();
-    // Menghapus transaksi yang terkait dengan obat ini
+    // Delete transactions associated with this medicine
     db_exec($kon, "DELETE FROM transactions WHERE kode_obat = ?", 's', [$kode_obat]);
-    // Hapus obat
+    // Delete medicine record
     db_exec($kon, "DELETE FROM obat WHERE kode_obat = ?", 's', [$kode_obat]);
     $kon->commit();
     header("Location: index.php?status=deleted");

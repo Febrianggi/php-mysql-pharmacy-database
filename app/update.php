@@ -13,7 +13,7 @@ if (!csrf_valid($_POST['csrf'] ?? null)) {
     die("Permintaan tidak valid (CSRF). Muat ulang halaman lalu coba lagi.");
 }
 
-// Kode obat diambil dari field tersembunyi (primary key tidak boleh diubah)
+// Medicine code comes from the hidden field (primary key cannot be changed)
 $kode_obat  = (string)($_POST['id_obat'] ?? '');
 $nama_obat  = trim((string)($_POST['nama_obat'] ?? ''));
 $kandungan  = trim((string)($_POST['kandungan'] ?? ''));

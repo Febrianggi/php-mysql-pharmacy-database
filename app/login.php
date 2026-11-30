@@ -14,10 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $user = db_row($kon, "SELECT * FROM users WHERE username = ?", 's', [$username]);
 
-    // Pesan error sama untuk username salah / password salah (mencegah user enumeration)
+    // Use the same error message for invalid username or password to prevent user enumeration
     if ($user && password_verify($password, $user['password'])) {
         session_regenerate_id(true);
-        unset($user['password']); // jangan simpan hash password di session
+        unset($user['password']); // do not store password hash in session
         $_SESSION['user'] = $user;
         header("Location: index.php");
         exit();
@@ -27,12 +27,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - GFF Farma</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
   <style>
     body {
       font-family: Arial, sans-serif;

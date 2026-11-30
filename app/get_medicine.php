@@ -12,7 +12,7 @@ if (!isset($_SESSION['user'])) {
 
 if (isset($_GET['kode_obat'])) {
     $row = db_row($kon, "SELECT nama_obat, harga FROM obat WHERE kode_obat = ?", 's', [(string)$_GET['kode_obat']]);
-    echo json_encode($row);   // null bila tidak ditemukan
+    echo json_encode($row);   // null when not found
 } else {
     http_response_code(400);
     echo json_encode(['error' => 'Kode obat tidak diberikan']);

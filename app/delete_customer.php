@@ -11,7 +11,7 @@ if (!csrf_valid($_GET['token'] ?? null)) {
 
 $username = (string)($_GET['id'] ?? '');
 
-// Admin utama dan akun yang sedang dipakai tidak boleh dihapus
+// Protect the default admin account and the currently logged-in account from deletion
 if ($username === 'admingff' || $username === $_SESSION['user']['username']) {
     header("Location: index.php?table=customer");
     exit();
@@ -19,7 +19,7 @@ if ($username === 'admingff' || $username === $_SESSION['user']['username']) {
 
 try {
     $kon->begin_transaction();
-    // Kembalikan stok dari transaksi milik user ini, lalu hapus transaksinya (foreign key)
+    // Restore medicine stock from this user's transactions, then delete the transactions (FK)
     db_exec($kon, "UPDATE obat o JOIN transactions t ON t.kode_obat = o.kode_obat
                    SET o.stok = o.stok + t.jumlah WHERE t.username = ?", 's', [$username]);
     db_exec($kon, "DELETE FROM transactions WHERE username = ?", 's', [$username]);

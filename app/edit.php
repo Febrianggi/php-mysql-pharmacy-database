@@ -2,11 +2,8 @@
 session_start();
 include 'db_connect.php';
 
-// Bukan admin
-if (!isset($_SESSION['user']) || !$_SESSION['user']['is_admin']) {
-    header("Location: login.php");
-    exit();
-}
+// Admin-only page
+require_admin();
 
 $kode_obat = (string)($_GET['id'] ?? '');
 $row = db_row($kon, "SELECT * FROM obat WHERE kode_obat = ?", 's', [$kode_obat]);
@@ -18,7 +15,7 @@ if (!$row) {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -128,8 +125,8 @@ if (!$row) {
       <div class="form-group">
         <label for="keterangan">Keterangan:</label>
         <select id="keterangan" name="keterangan" required>
-          <option value="Perlu resep" <?php echo$row['keterangan'] == 'Perlu resep' ? 'selected' : ''; ?>>Perlu resep</option>
-          <option value="Tidak perlu resep" <?php echo$row['keterangan'] == 'Tidak perlu resep' ? 'selected' : ''; ?>>Tidak perlu resep</option>
+          <option value="Perlu resep" <?php echo $row['keterangan'] == 'Perlu resep' ? 'selected' : ''; ?>>Perlu resep</option>
+          <option value="Tidak perlu resep" <?php echo $row['keterangan'] == 'Tidak perlu resep' ? 'selected' : ''; ?>>Tidak perlu resep</option>
         </select>
       </div>
       

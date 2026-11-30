@@ -1,10 +1,10 @@
 <?php
 session_start();
 
-// Hancuran data sesi
+// Clear session data
 $_SESSION = [];
 
-// Hancurkan cookie sesi
+// Clear session cookie
 if (ini_get("session.use_cookies")) {
     $params = session_get_cookie_params();
     setcookie(
@@ -18,10 +18,10 @@ if (ini_get("session.use_cookies")) {
     );
 }
 
-// Hancurkan sesi
+// Destroy session
 session_destroy();
 
-// Redirect ke halaman login
+// Redirect to login page
 header("Location: login.php?status=loggedout");
 exit();
 ?>

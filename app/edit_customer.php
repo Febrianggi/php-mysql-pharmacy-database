@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $fullname = trim((string)($_POST['fullname'] ?? ''));
     $phone = trim((string)($_POST['phone'] ?? ''));
-    // Admin utama selalu tetap admin
+    // Primary admin account always retains admin privileges
     $is_admin = ($username === 'admingff' || isset($_POST['is_admin'])) ? 1 : 0;
 
     if ($fullname === '' || mb_strlen($fullname) > 100 || !preg_match('/^[0-9+\- ]{6,20}$/', $phone)) {
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,18 +73,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       margin-bottom: 5px;
       font-weight: bold;
     }
-    input[type="text"],
-    input[type="number"],
-    textarea,
-    select {
+    input[type="text"] {
       width: 100%;
       padding: 8px;
       border: 1px solid #ddd;
       border-radius: 4px;
       box-sizing: border-box;
-    }
-    textarea {
-      height: 100px;
     }
     .btn-group {
       margin-top: 20px;

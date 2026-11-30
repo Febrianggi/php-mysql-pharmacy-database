@@ -13,7 +13,7 @@ if (!csrf_valid($_POST['csrf'] ?? null)) {
     die("Permintaan tidak valid (CSRF). Muat ulang halaman lalu coba lagi.");
 }
 
-// Validasi input
+// Validate input
 $kode_obat  = trim((string)($_POST['kode_obat'] ?? ''));
 $nama_obat  = trim((string)($_POST['nama_obat'] ?? ''));
 $kandungan  = trim((string)($_POST['kandungan'] ?? ''));
@@ -39,7 +39,7 @@ if (!empty($errors)) {
     die(implode("<br>", array_map('h', $errors)) . '<br><a href="add.php">Kembali</a>');
 }
 
-// Cek apakah kode obat sudah ada
+// Check whether the medicine code already exists
 if (db_row($kon, "SELECT 1 FROM obat WHERE kode_obat = ?", 's', [$kode_obat])) {
     header("Location: add.php?error=kode_exists&kode=" . urlencode($kode_obat));
     exit();

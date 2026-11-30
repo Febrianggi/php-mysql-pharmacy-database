@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $id = parse_uint($_POST['id'] ?? null);
     $jumlah_baru = (int)($_POST['jumlah'] ?? 0);
 
-    // Melarang jumlah nol
+    // Disallow zero or negative quantity
     if ($id === null || $jumlah_baru < 1) {
         die("Jumlah tidak valid");
     }
@@ -21,17 +21,17 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     try {
         $kon->begin_transaction();
 
-        // Dapatkan data transaksi lama (baris dikunci)
+        // Fetch existing transaction data (with row lock)
         $oldData = db_row($kon, "SELECT kode_obat, jumlah FROM transactions WHERE id = ? FOR UPDATE", 'i', [$id]);
         if (!$oldData) {
             $kon->rollback();
             die("Transaksi tidak ditemukan");
         }
 
-        // Hitung selisih jumlah
+        // Compute quantity delta
         $selisih = $jumlah_baru - $oldData['jumlah'];
 
-        // Periksa stok tersedia
+        // Verify available stock
         if ($selisih > 0) {
             $stockData = db_row($kon, "SELECT stok FROM obat WHERE kode_obat = ? FOR UPDATE", 's', [$oldData['kode_obat']]);
             if (!$stockData || $stockData['stok'] < $selisih) {
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             }
         }
 
-        // Update stok obat dan transaksi
+        // Update medicine stock and transaction quantity
         db_exec($kon, "UPDATE obat SET stok = stok - ? WHERE kode_obat = ?", 'is', [$selisih, $oldData['kode_obat']]);
         db_exec($kon, "UPDATE transactions SET jumlah = ? WHERE id = ?", 'ii', [$jumlah_baru, $id]);
         $kon->commit();
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -98,9 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       font-weight: bold;
     }
     input[type="text"],
-    input[type="number"],
-    textarea,
-    select {
+    input[type="number"] {
       width: 100%;
       padding: 8px;
       border: 1px solid #ddd;

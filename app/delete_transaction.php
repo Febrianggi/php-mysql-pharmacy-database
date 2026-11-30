@@ -17,10 +17,10 @@ try {
         : db_row($kon, "SELECT kode_obat, jumlah FROM transactions WHERE id = ? FOR UPDATE", 'i', [$id]);
 
     if ($transaction) {
-        // Kembalikan stok obat
+        // Restore medicine stock
         db_exec($kon, "UPDATE obat SET stok = stok + ? WHERE kode_obat = ?", 'is',
                 [$transaction['jumlah'], $transaction['kode_obat']]);
-        // Hapus transaksi
+        // Delete transaction
         db_exec($kon, "DELETE FROM transactions WHERE id = ?", 'i', [$id]);
         $kon->commit();
         header("Location: index.php?table=transaction&status=deleted");
