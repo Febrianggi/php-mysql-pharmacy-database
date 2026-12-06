@@ -85,8 +85,11 @@ users (1) ────< transactions >──── (1) obat
 ├── data/                   # Data Excel dan tahapan normalisasi (UNF sampai 3NF)
 ├── guide/                  # User guideline (PDF)
 ├── README.md / README.id.md
+├── CHANGELOG.md / CHANGELOG.id.md
 └── .gitignore
 ```
+
+Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
 
 ## Cara menjalankan
 

@@ -85,8 +85,11 @@ users (1) ────< transactions >──── (1) obat
 ├── data/                   # Excel data and normalization steps (UNF to 3NF)
 ├── guide/                  # User guideline (PDF)
 ├── README.md / README.id.md
+├── CHANGELOG.md / CHANGELOG.id.md
 └── .gitignore
 ```
+
+See [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) for the commit-by-commit change history.
 
 ## Getting started
 
