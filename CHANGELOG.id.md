@@ -6,134 +6,227 @@ Riwayat perubahan per commit beserta daftar berkas yang berubah di repositori in
 
 Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
-## `6a8fa78` · 2026-11-30 — Memperbaiki bug sidebar ponsel dan formulir, menghapus CSS tak terpakai, dan menerjemahkan komentar internal
+## Daftar Isi
 
-- **Ringkasan:** Memperbaiki perilaku sidebar ponsel dan bug formulir di seluruh halaman PHP (`app/*.php`), menghapus aturan CSS tak terpakai di `app/style.css`, menerjemahkan komentar kode ke bahasa Inggris, serta menyelaraskan perbaikan pada demo statis `index.html`.
-- **Berkas berubah (18):**
-  - `M` `app/add.php`
-  - `M` `app/db_connect.php`
-  - `M` `app/delete.php`
-  - `M` `app/delete_customer.php`
-  - `M` `app/delete_transaction.php`
-  - `M` `app/edit.php`
-  - `M` `app/edit_customer.php`
-  - `M` `app/edit_transaction.php`
-  - `M` `app/get_medicine.php`
-  - `M` `app/index.php`
-  - `M` `app/insert.php`
-  - `M` `app/login.php`
-  - `M` `app/logout.php`
-  - `M` `app/process_purchase.php`
-  - `M` `app/signup.php`
-  - `M` `app/style.css`
-  - `M` `app/update.php`
-  - `M` `index.html`
+- [2026-12-07 — Menyeragamkan tombol tema gelap, memperbaiki offset sidebar, dan merombak catatan perubahan](#2026-12-07-menyeragamkan-tombol-tema-gelap-memperbaiki-offset-sidebar-dan-merombak-catatan-perubahan)
+- [`7c469fe` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan menautkannya dari README](#7c469fe-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-menautkannya-dari-readme)
+- [`6a8fa78` · 2026-11-30 — Memperbaiki bug sidebar ponsel dan formulir, merapikan CSS, serta menerjemahkan komentar](#6a8fa78-2026-11-30-memperbaiki-bug-sidebar-ponsel-dan-formulir-merapikan-css-serta-menerjemahkan-komentar)
+- [`025b99a` · 2026-11-13 — Memperbarui keterangan kartu pendiri pada demo statis](#025b99a-2026-11-13-memperbarui-keterangan-kartu-pendiri-pada-demo-statis)
+- [`0138d4c` · 2026-11-13 — Menambahkan foto pendiri serta memperbarui fitur aplikasi dan dokumentasi](#0138d4c-2026-11-13-menambahkan-foto-pendiri-serta-memperbarui-fitur-aplikasi-dan-dokumentasi)
+- [`b21bcff` · 2026-11-11 — Memperbarui README untuk struktur folder app baru dan demo statis](#b21bcff-2026-11-11-memperbarui-readme-untuk-struktur-folder-app-baru-dan-demo-statis)
+- [`27a54e6` · 2026-11-11 — Memindahkan aplikasi PHP ke folder app dan menambahkan demo statis GitHub Pages](#27a54e6-2026-11-11-memindahkan-aplikasi-php-ke-folder-app-dan-menambahkan-demo-statis-github-pages)
+- [`d2b55c6` · 2026-11-06 — Mengunggah pembaruan README.md dan README.id.md](#d2b55c6-2026-11-06-mengunggah-pembaruan-readmemd-dan-readmeidmd)
+- [`68480bd` · 2026-11-06 — Menghapus README.md sebelumnya menjelang pembaruan](#68480bd-2026-11-06-menghapus-readmemd-sebelumnya-menjelang-pembaruan)
+- [`4f15cb8` · 2026-11-06 — Menghapus README.id.md sebelumnya menjelang pembaruan](#4f15cb8-2026-11-06-menghapus-readmeidmd-sebelumnya-menjelang-pembaruan)
+- [`d0a8c52` · 2026-11-06 — Unggahan awal aplikasi web apotek PHP dan MySQL](#d0a8c52-2026-11-06-unggahan-awal-aplikasi-web-apotek-php-dan-mysql)
 
-## `025b99a` · 2026-11-13 — Memperbarui keterangan kartu pendiri pada demo statis
+## 2026-12-07: Menyeragamkan tombol tema gelap, memperbaiki offset sidebar, dan merombak catatan perubahan
 
-- **Ringkasan:** Menghapus baris subjudul peran pada kartu pendiri di `index.html`.
-- **Berkas berubah (1):**
-  - `M` `index.html`
+Mengganti tombol mode gelap Font Awesome yang lama dengan tombol `.theme-btn` bundar beranimasi bulan/matahari di aplikasi PHP maupun demo statis, memperbaiki posisi vertikal `.sidebar` terhadap header lengket di demo statis, serta merombak kedua catatan perubahan.
 
-## `0138d4c` · 2026-11-13 — Menambahkan foto pendiri serta memperbarui fitur aplikasi dan dokumentasi
+### Ringkasan perubahan
 
-- **Ringkasan:** Menambahkan foto profil pendiri (`app/img/founder-*.jpg`), memperbarui `app/index.php`, `app/style.css`, dan `index.html`, serta memperbarui catatan gambar di `README.md` dan `README.id.md`.
-- **Berkas berubah (8):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `A` `app/img/founder-fadhli.jpg`
-  - `A` `app/img/founder-febri.jpg`
-  - `A` `app/img/founder-grego.jpg`
-  - `M` `app/index.php`
-  - `M` `app/style.css`
-  - `M` `index.html`
+- **Tombol tema bundar beranimasi (`app/index.php`, `app/style.css`, `index.html`):** Mengganti `.theme-toggle` dan ikon `<i class="fas fa-moon">` dengan `.theme-btn` bundar 40×40 berisi SVG `.icon-moon` dan `.icon-sun` inline, status `aria-pressed`, efek riak cincin (`theme-ripple`), dan dukungan `prefers-reduced-motion`.
+- **Penyelarasan offset sidebar (`index.html`):** Menambahkan fungsi `syncSbTop()` pada saat mulai sesi, `scroll`, dan `resize` agar `top` milik `.sidebar` selalu sejajar dengan tepi bawah `<header>` yang lengket.
+- **Perombakan catatan perubahan (`CHANGELOG.md`, `CHANGELOG.id.md`):** Mengisi commit `7c469fe`, menambahkan daftar isi `## Daftar Isi` / `## Contents` yang dapat diklik, ringkasan naratif, poin `### Ringkasan perubahan`, serta keterangan pada setiap berkas.
 
-## `b21bcff` · 2026-11-11 — Memperbarui README mengikuti struktur folder app/ dan demo statis
+### Berkas berubah (5)
 
-- **Ringkasan:** Memperbarui `README.md` dan `README.id.md` agar sesuai dengan susunan folder `app/`, `data/`, dan `guide/` serta mendokumentasikan demo statis browser.
-- **Berkas berubah (2):**
-  - `M` `README.id.md`
-  - `M` `README.md`
+- `M` `CHANGELOG.id.md` — Menulis ulang catatan perubahan bahasa Indonesia dengan daftar isi, pengisian `7c469fe`, ringkasan naratif, dan penjelasan berkas
+- `M` `CHANGELOG.md` — Menulis ulang catatan perubahan bahasa Inggris dengan daftar isi, pengisian `7c469fe`, ringkasan naratif, dan penjelasan berkas
+- `M` `app/index.php` — Mengganti markup dan handler JS tombol tema Font Awesome menjadi `.theme-btn` SVG bundar dengan `aria-pressed`
+- `M` `app/style.css` — Mengganti gaya `.theme-toggle` dengan `.theme-btn`, `.theme-icons`, animasi riak, dan aturan `prefers-reduced-motion`
+- `M` `index.html` — Menyelaraskan markup/gaya/JS `.theme-btn` dan menambahkan `syncSbTop()` agar `.sidebar` sejajar di bawah header lengket
 
-## `27a54e6` · 2026-11-11 — Memindahkan aplikasi PHP ke app/ dan menambahkan demo statis GitHub Pages
+## `7c469fe` (2026-12-06): Menambahkan catatan perubahan dwibahasa dan menautkannya dari README
 
-- **Ringkasan:** Memindahkan berkas sumber PHP/SQL/CSS ke `app/`, memindahkan `Data & Norm data.xlsx` ke `data/` dan `User Guideline.pdf` ke `guide/`, serta menambahkan `.nojekyll` dan `index.html` untuk GitHub Pages.
+Menambahkan catatan perubahan awal per commit dalam bahasa Inggris dan Indonesia serta menautkannya dari bagian struktur proyek pada kedua README.
+
+### Ringkasan perubahan
+
+- **Catatan perubahan awal (`CHANGELOG.md`, `CHANGELOG.id.md`):** Membuat catatan perubahan dwibahasa yang merangkum riwayat commit dari `d0a8c52` hingga `6a8fa78`.
+- **Navigasi di README (`README.md`, `README.id.md`):** Mencantumkan `CHANGELOG.md` dan `CHANGELOG.id.md` pada struktur direktori serta menambahkan tautan di bawahnya.
+
+### Berkas berubah (4)
+
+- `A` `CHANGELOG.id.md` — Menambahkan catatan perubahan awal per commit dalam bahasa Indonesia
+- `A` `CHANGELOG.md` — Menambahkan catatan perubahan awal per commit dalam bahasa Inggris
+- `M` `README.id.md` — Mencantumkan dan menautkan `CHANGELOG.id.md` pada README bahasa Indonesia
+- `M` `README.md` — Mencantumkan dan menautkan `CHANGELOG.md` pada README bahasa Inggris
+
+## `6a8fa78` (2026-11-30): Memperbaiki bug sidebar ponsel dan formulir, merapikan CSS, serta menerjemahkan komentar
+
+Memperbaiki perilaku sidebar pada layar ponsel dan sejumlah bug validasi formulir di seluruh aplikasi PHP, menghapus aturan CSS tak terpakai di `app/style.css` dan `index.html`, menerjemahkan komentar internal ke bahasa Inggris, serta menyelaraskan perbaikan tersebut ke demo statis.
+
+### Ringkasan perubahan
+
+- **Sidebar dan navigasi ponsel (`app/index.php`, `app/style.css`, `index.html`):** Memperbaiki logika klik tautan navigasi di ponsel agar memakai kelas `.collapsed`/`.expanded` alih-alih kelas usang `.open`/`.shifted`, dan menghapus aturan media query lama.
+- **Validasi formulir dan pembaruan DOM aman (`app/add.php`, `app/edit.php`, `app/edit_customer.php`, `app/edit_transaction.php`, `app/index.php`):** Menambahkan batas `min="0"` pada stok/harga, menyertakan `keterangan` dalam validasi klien, memakai `createTextNode` untuk pesan duplikat kode obat, mengosongkan kolom saat obat tidak ditemukan, dan menetapkan `<html lang="id">`.
+- **Pembersihan CSS dan komentar Inggris (`app/*.php`, `app/style.css`, `index.html`):** Menghapus `--content-margin`, `.founder-title`, aturan `header img`, serta aturan tabel duplikat di media query, lalu menerjemahkan komentar internal PHP/CSS/JS ke bahasa Inggris.
+
 <details>
-<summary>Berkas berubah (23)</summary>
+<summary>Berkas berubah (18)</summary>
 
-- `A` `.nojekyll`
-- `R` `add.php` -> `app/add.php`
-- `R` `check_medicine_code.php` -> `app/check_medicine_code.php`
-- `R` `database.sql` -> `app/database.sql`
-- `R` `db_connect.php` -> `app/db_connect.php`
-- `R` `delete.php` -> `app/delete.php`
-- `R` `delete_customer.php` -> `app/delete_customer.php`
-- `R` `delete_transaction.php` -> `app/delete_transaction.php`
-- `R` `edit.php` -> `app/edit.php`
-- `R` `edit_customer.php` -> `app/edit_customer.php`
-- `R` `edit_transaction.php` -> `app/edit_transaction.php`
-- `R` `get_medicine.php` -> `app/get_medicine.php`
-- `R` `index.php` -> `app/index.php`
-- `R` `insert.php` -> `app/insert.php`
-- `R` `login.php` -> `app/login.php`
-- `R` `logout.php` -> `app/logout.php`
-- `R` `process_purchase.php` -> `app/process_purchase.php`
-- `R` `signup.php` -> `app/signup.php`
-- `R` `style.css` -> `app/style.css`
-- `R` `update.php` -> `app/update.php`
-- `R` `Data & Norm data.xlsx` -> `data/Data & Norm data.xlsx`
-- `R` `User Guideline.pdf` -> `guide/User Guideline.pdf`
-- `A` `index.html`
+- `M` `app/add.php` — Menambahkan batas `min="0"`, validasi wajib `keterangan`, pesan galat aman via `createTextNode`, `<html lang="id">`, dan komentar Inggris
+- `M` `app/db_connect.php` — Menerjemahkan komentar helper dan skema basis data ke bahasa Inggris
+- `M` `app/delete.php` — Menerjemahkan komentar internal dan pemeriksaan akses ke bahasa Inggris
+- `M` `app/delete_customer.php` — Menerjemahkan komentar penghapusan pengguna ke bahasa Inggris
+- `M` `app/delete_transaction.php` — Menerjemahkan komentar penghapusan transaksi ke bahasa Inggris
+- `M` `app/edit.php` — Merapikan gaya formulir, menetapkan `<html lang="id">`, dan menerjemahkan komentar ke bahasa Inggris
+- `M` `app/edit_customer.php` — Menghapus aturan CSS `textarea`/`select`/`number` tak terpakai, menetapkan `<html lang="id">`, dan menerjemahkan komentar
+- `M` `app/edit_transaction.php` — Menghapus aturan CSS `textarea`/`select` tak terpakai, menetapkan `<html lang="id">`, dan menerjemahkan komentar
+- `M` `app/get_medicine.php` — Menerjemahkan komentar pencarian AJAX obat ke bahasa Inggris
+- `M` `app/index.php` — Memperbaiki perilaku tutup sidebar ponsel, mengosongkan input saat obat tidak ditemukan, memakai `KATEGORI_OPTIONS`, dan menerjemahkan komentar
+- `M` `app/insert.php` — Menerjemahkan komentar handler penambahan obat ke bahasa Inggris
+- `M` `app/login.php` — Memperbarui `<html lang="id">` dan menerjemahkan komentar login ke bahasa Inggris
+- `M` `app/logout.php` — Menerjemahkan komentar penghapusan sesi ke bahasa Inggris
+- `M` `app/process_purchase.php` — Menerjemahkan komentar pemrosesan pembelian ke bahasa Inggris
+- `M` `app/signup.php` — Menghapus baris kosong berlebih pada halaman pendaftaran
+- `M` `app/style.css` — Menghapus `--content-margin`, `.founder-title`, `.sidebar.open`, dan aturan tabel duplikat serta menerjemahkan komentar CSS
+- `M` `app/update.php` — Menerjemahkan komentar pembaruan data obat ke bahasa Inggris
+- `M` `index.html` — Menyelaraskan pembersihan CSS, perbaikan sidebar, perbaikan formulir, dan komentar Inggris pada demo statis
 
 </details>
 
-## `d2b55c6` · 2026-11-06 — Mengunggah pembaruan README.md dan README.id.md
+## `025b99a` (2026-11-13): Memperbarui keterangan kartu pendiri pada demo statis
 
-- **Ringkasan:** Mengunggah dokumentasi `README.md` dan `README.id.md` versi terbaru.
-- **Berkas berubah (2):**
-  - `A` `README.id.md`
-  - `A` `README.md`
+Menghapus baris subjudul peran (`.founder-title`) dari ketiga kartu pendiri di `index.html` agar tampilan demo statis konsisten dengan aplikasi PHP.
 
-## `68480bd` · 2026-11-06 — Menghapus README.md sebelumnya menjelang pembaruan
+### Berkas berubah (1)
 
-- **Ringkasan:** Menghapus `README.md` sebelum mengunggah dokumentasi terbaru.
-- **Berkas berubah (1):**
-  - `D` `README.md`
+- `M` `index.html` — Menghapus baris subjudul peran dari ketiga kartu pendiri
 
-## `4f15cb8` · 2026-11-06 — Menghapus README.id.md sebelumnya menjelang pembaruan
+## `0138d4c` (2026-11-13): Menambahkan foto pendiri serta memperbarui fitur aplikasi dan dokumentasi
 
-- **Ringkasan:** Menghapus `README.id.md` sebelum mengunggah dokumentasi terbaru.
-- **Berkas berubah (1):**
-  - `D` `README.id.md`
+Mengganti avatar placeholder pada bagian "Our Founders" dengan foto potret asli (`app/img/founder-*.jpg`), menyesuaikan rasio aspek gambar kartu pendiri, dan memperbarui catatan gambar di kedua README.
 
-## `d0a8c52` · 2026-11-06 — Unggahan awal aplikasi web database apotek PHP & MySQL
+### Ringkasan perubahan
 
-- **Ringkasan:** Mengunggah seluruh modul PHP (`index.php`, `add.php`, `edit.php`, `delete.php`, `process_purchase.php`, autentikasi dan helper AJAX), `database.sql`, `style.css`, `Data & Norm data.xlsx`, `User Guideline.pdf`, serta kedua README awal.
+- **Foto profil pendiri (`app/img/founder-*.jpg`, `app/index.php`, `index.html`):** Menambahkan foto potret ketiga anggota tim serta memperbarui kartu pendiri dengan elemen `<img>` *lazy-loading* dan nama masing-masing.
+- **Pembingkaian gambar dan dokumentasi (`app/style.css`, `index.html`, `README.md`, `README.id.md`):** Mengatur `.founder-image` ke `aspect-ratio: 4 / 3` dengan `object-fit: contain` serta memperbarui catatan teknis pada kedua README agar merujuk ke `app/img/`.
+
+### Berkas berubah (8)
+
+- `M` `README.id.md` — Memperbarui dokumentasi foto kartu pendiri agar merujuk ke `app/img/`
+- `M` `README.md` — Memperbarui dokumentasi foto kartu pendiri agar merujuk ke `app/img/`
+- `A` `app/img/founder-fadhli.jpg` — Menambahkan foto profil Muhamad Fadhli Alfarizi
+- `A` `app/img/founder-febri.jpg` — Menambahkan foto profil Febrianggi Caesar Immanuel
+- `A` `app/img/founder-grego.jpg` — Menambahkan foto profil Gregorius Adiyatma Pradana
+- `M` `app/index.php` — Mengganti placeholder SVG dengan elemen `<img>` foto pendiri beserta namanya
+- `M` `app/style.css` — Menyesuaikan ukuran `.founder-image` ke rasio `4 / 3` dengan `object-fit: contain`
+- `M` `index.html` — Menyelaraskan foto pendiri, nama, dan aturan CSS `.founder-image` pada demo statis
+
+## `b21bcff` (2026-11-11): Memperbarui README untuk struktur folder app baru dan demo statis
+
+Memperbarui kedua README dwibahasa untuk mendokumentasikan demo statis GitHub Pages, akun demo, penyimpanan `localStorage`, serta susunan direktori `app/`, `data/`, dan `guide/`.
+
+### Ringkasan perubahan
+
+- **Panduan demo langsung (`README.md`, `README.id.md`):** Menambahkan URL GitHub Pages, kredensial akun `demo` dan `admin`, serta penjelasan penyimpanan status di `localStorage` browser.
+- **Struktur folder terbaru (`README.md`, `README.id.md`):** Memperbarui pohon berkas dan panduan instalasi XAMPP mengikuti pemindahan berkas PHP/SQL ke `app/`.
+
+### Berkas berubah (2)
+
+- `M` `README.id.md` — Mendokumentasikan demo statis, akun demo, dan tata letak `app/`/`data/`/`guide/` dalam bahasa Indonesia
+- `M` `README.md` — Mendokumentasikan demo statis, akun demo, dan tata letak `app/`/`data/`/`guide/` dalam bahasa Inggris
+
+## `27a54e6` (2026-11-11): Memindahkan aplikasi PHP ke folder app dan menambahkan demo statis GitHub Pages
+
+Menata ulang struktur repositori dengan memindahkan aplikasi PHP dan MySQL ke `app/` serta berkas pendukung ke `data/` dan `guide/`, sekaligus menambahkan demo statis mandiri di direktori akar untuk GitHub Pages.
+
+### Ringkasan perubahan
+
+- **Penataan direktori (`app/`, `data/`, `guide/`):** Memindahkan seluruh 19 berkas sumber PHP, SQL, dan CSS ke `app/`, berkas Excel normalisasi ke `data/`, dan panduan pengguna PDF ke `guide/`.
+- **Demo statis GitHub Pages (`index.html`, `.nojekyll`):** Menambahkan `.nojekyll` dan membangun `index.html` sebagai simulasi antarmuka apotek GFF Farma berbasis `localStorage` di sisi klien.
+
 <details>
 <summary>Berkas berubah (23)</summary>
 
-- `A` `Data & Norm data.xlsx`
-- `A` `README.id.md`
-- `A` `README.md`
-- `A` `User Guideline.pdf`
-- `A` `add.php`
-- `A` `check_medicine_code.php`
-- `A` `database.sql`
-- `A` `db_connect.php`
-- `A` `delete.php`
-- `A` `delete_customer.php`
-- `A` `delete_transaction.php`
-- `A` `edit.php`
-- `A` `edit_customer.php`
-- `A` `edit_transaction.php`
-- `A` `get_medicine.php`
-- `A` `index.php`
-- `A` `insert.php`
-- `A` `login.php`
-- `A` `logout.php`
-- `A` `process_purchase.php`
-- `A` `signup.php`
-- `A` `style.css`
-- `A` `update.php`
+- `A` `.nojekyll` — Menambahkan berkas penanda untuk menonaktifkan pemrosesan Jekyll di GitHub Pages
+- `R` `add.php` -> `app/add.php` — Memindahkan halaman tambah obat ke folder `app/`
+- `R` `check_medicine_code.php` -> `app/check_medicine_code.php` — Memindahkan endpoint AJAX cek kode obat ke folder `app/`
+- `R` `database.sql` -> `app/database.sql` — Memindahkan skema SQL dan data contoh ke folder `app/`
+- `R` `db_connect.php` -> `app/db_connect.php` — Memindahkan berkas koneksi basis data dan fungsi bantu ke folder `app/`
+- `R` `delete.php` -> `app/delete.php` — Memindahkan handler hapus obat ke folder `app/`
+- `R` `delete_customer.php` -> `app/delete_customer.php` — Memindahkan handler hapus pengguna ke folder `app/`
+- `R` `delete_transaction.php` -> `app/delete_transaction.php` — Memindahkan handler hapus transaksi ke folder `app/`
+- `R` `edit.php` -> `app/edit.php` — Memindahkan halaman edit obat ke folder `app/`
+- `R` `edit_customer.php` -> `app/edit_customer.php` — Memindahkan halaman edit pengguna ke folder `app/`
+- `R` `edit_transaction.php` -> `app/edit_transaction.php` — Memindahkan halaman edit transaksi ke folder `app/`
+- `R` `get_medicine.php` -> `app/get_medicine.php` — Memindahkan endpoint AJAX ambil data obat ke folder `app/`
+- `R` `index.php` -> `app/index.php` — Memindahkan halaman dasbor utama ke folder `app/`
+- `R` `insert.php` -> `app/insert.php` — Memindahkan handler simpan obat baru ke folder `app/`
+- `R` `login.php` -> `app/login.php` — Memindahkan halaman masuk ke folder `app/`
+- `R` `logout.php` -> `app/logout.php` — Memindahkan handler keluar sesi ke folder `app/`
+- `R` `process_purchase.php` -> `app/process_purchase.php` — Memindahkan handler transaksi pembelian ke folder `app/`
+- `R` `signup.php` -> `app/signup.php` — Memindahkan halaman pendaftaran pelanggan ke folder `app/`
+- `R` `style.css` -> `app/style.css` — Memindahkan lembar gaya utama ke folder `app/`
+- `R` `update.php` -> `app/update.php` — Memindahkan handler pembaruan obat ke folder `app/`
+- `R` `Data & Norm data.xlsx` -> `data/Data & Norm data.xlsx` — Memindahkan buku kerja normalisasi data ke folder `data/`
+- `R` `User Guideline.pdf` -> `guide/User Guideline.pdf` — Memindahkan panduan pengguna PDF ke folder `guide/`
+- `A` `index.html` — Menambahkan demo statis mandiri berbasis browser untuk GitHub Pages
+
+</details>
+
+## `d2b55c6` (2026-11-06): Mengunggah pembaruan README.md dan README.id.md
+
+Mengunggah ulang dokumentasi `README.md` dan `README.id.md` yang telah ditulis ulang untuk menjelaskan skema, fitur, langkah pemasangan, dan keamanan aplikasi GFF Farma.
+
+### Berkas berubah (2)
+
+- `A` `README.id.md` — Mengunggah dokumentasi README bahasa Indonesia versi terbaru
+- `A` `README.md` — Mengunggah dokumentasi README bahasa Inggris versi terbaru
+
+## `68480bd` (2026-11-06): Menghapus README.md sebelumnya menjelang pembaruan
+
+Menghapus berkas `README.md` versi sebelumnya sebelum mengunggah dokumentasi dwibahasa yang diperbarui.
+
+### Berkas berubah (1)
+
+- `D` `README.md` — Menghapus berkas README bahasa Inggris versi awal
+
+## `4f15cb8` (2026-11-06): Menghapus README.id.md sebelumnya menjelang pembaruan
+
+Menghapus berkas `README.id.md` versi sebelumnya sebelum mengunggah dokumentasi dwibahasa yang diperbarui.
+
+### Berkas berubah (1)
+
+- `D` `README.id.md` — Menghapus berkas README bahasa Indonesia versi awal
+
+## `d0a8c52` (2026-11-06): Unggahan awal aplikasi web apotek PHP dan MySQL
+
+Mengunggah aplikasi web manajemen inventaris obat, akun pelanggan, dan transaksi apotek GFF Farma berbasis PHP dan MySQL beserta modul autentikasi, helper AJAX, skema SQL, data Excel normalisasi, panduan PDF, dan kedua README awal.
+
+### Ringkasan perubahan
+
+- **Aplikasi inti PHP (`index.php`, `db_connect.php`, `style.css`, modul CRUD dan autentikasi):** Menambahkan inisialisasi tabel otomatis (`users`, `obat`, `transactions`), autentikasi `password_hash`, pencarian dan filter obat, validasi stok pembelian, serta halaman pengelolaan admin.
+- **Basis data, data, dan dokumentasi (`database.sql`, `Data & Norm data.xlsx`, `User Guideline.pdf`, `README*.md`):** Menyertakan data awal SQL, buku kerja normalisasi UNF hingga 3NF, panduan pengguna PDF, serta README awal dwibahasa.
+
+<details>
+<summary>Berkas berubah (23)</summary>
+
+- `A` `Data & Norm data.xlsx` — Menambahkan dataset Excel dan tahapan normalisasi basis data UNF sampai 3NF
+- `A` `README.id.md` — Menambahkan README awal proyek dalam bahasa Indonesia
+- `A` `README.md` — Menambahkan README awal proyek dalam bahasa Inggris
+- `A` `User Guideline.pdf` — Menambahkan buku panduan pengguna aplikasi apotek dalam format PDF
+- `A` `add.php` — Menambahkan formulir admin untuk menambah data obat baru
+- `A` `check_medicine_code.php` — Menambahkan endpoint AJAX untuk memeriksa duplikasi kode obat
+- `A` `database.sql` — Menambahkan skema MySQL dan 12 contoh data obat
+- `A` `db_connect.php` — Menambahkan koneksi MySQL, pembuatan tabel/admin otomatis, dan fungsi bantu
+- `A` `delete.php` — Menambahkan handler admin untuk menghapus data obat
+- `A` `delete_customer.php` — Menambahkan handler admin untuk menghapus akun pelanggan/pengguna
+- `A` `delete_transaction.php` — Menambahkan handler admin untuk menghapus transaksi dan mengembalikan stok
+- `A` `edit.php` — Menambahkan formulir admin untuk mengubah data obat
+- `A` `edit_customer.php` — Menambahkan formulir admin untuk mengubah data dan peran pengguna
+- `A` `edit_transaction.php` — Menambahkan formulir admin untuk mengubah jumlah transaksi beserta pengecekan stok
+- `A` `get_medicine.php` — Menambahkan endpoint AJAX untuk mengambil nama dan harga obat berdasarkan kode
+- `A` `index.php` — Menambahkan dasbor utama apotek berisi tabel obat, transaksi, dan pengguna
+- `A` `insert.php` — Menambahkan handler POST untuk menyimpan data obat baru
+- `A` `login.php` — Menambahkan halaman masuk pengguna dan inisialisasi sesi
+- `A` `logout.php` — Menambahkan handler keluar dan penghapusan sesi
+- `A` `process_purchase.php` — Menambahkan handler pembelian yang mencatat transaksi dan mengurangi stok
+- `A` `signup.php` — Menambahkan halaman pendaftaran akun pelanggan baru
+- `A` `style.css` — Menambahkan lembar gaya aplikasi lengkap dengan variabel tema terang dan gelap
+- `A` `update.php` — Menambahkan handler POST untuk memperbarui data obat
 
 </details>

@@ -135,8 +135,11 @@ $rows = db_all($kon, $query, $types, $params);
     <div class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <span>Menu</span>
-        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
-          <i class="fas fa-moon"></i>
+        <button type="button" class="theme-btn" id="themeToggle" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle Dark Mode">
+          <span class="theme-icons" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          </span>
         </button>
       </div>
       <div class="sidebar-content">
@@ -486,24 +489,18 @@ $rows = db_all($kon, $query, $types, $params);
     
     themeToggle.addEventListener('click', () => {
       body.classList.toggle('dark-mode');
-      const icon = themeToggle.querySelector('i');
-      if (body.classList.contains('dark-mode')) {
-        icon.classList.remove('fa-moon');
-        icon.classList.add('fa-sun');
-        localStorage.setItem('darkMode', 'enabled');
-      } else {
-        icon.classList.remove('fa-sun');
-        icon.classList.add('fa-moon');
-        localStorage.setItem('darkMode', 'disabled');
-      }
+      const isDark = body.classList.contains('dark-mode');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.classList.remove('is-animating');
+      void themeToggle.offsetWidth;
+      themeToggle.classList.add('is-animating');
+      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
     });
     
     document.addEventListener('DOMContentLoaded', () => {
       if (localStorage.getItem('darkMode') === 'enabled') {
         body.classList.add('dark-mode');
-        const icon = themeToggle.querySelector('i');
-        icon.classList.remove('fa-moon');
-        icon.classList.add('fa-sun');
+        themeToggle.setAttribute('aria-pressed', 'true');
       }
     });
     

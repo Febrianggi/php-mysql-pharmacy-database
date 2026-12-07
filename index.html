@@ -283,14 +283,74 @@ nav a.active::after {
   margin-right: 10px;
 }
 
-.theme-toggle {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 20px;
+.theme-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8f8f8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  padding: 5px;
-  margin-left: 10px;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.06);
+}
+
+.theme-btn:active {
+  transform: scale(0.94);
+}
+
+.theme-btn::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-btn.is-animating::after {
+  animation: theme-ripple 460ms ease-out;
+}
+
+@keyframes theme-ripple {
+  0% { transform: scale(0.75); opacity: 0.5; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+.theme-icons {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.theme-icons svg {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 240ms ease;
+}
+
+.theme-icons .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-icons .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.42); }
+body.dark-mode .theme-icons .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.42); }
+body.dark-mode .theme-icons .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-btn, .theme-icons svg { transition: none !important; animation: none !important; }
 }
 
 /* Content Container */
@@ -830,7 +890,7 @@ footer.expanded {
   </header>
   <div class="main-content">
     <div class="sidebar" id="sidebar">
-      <div class="sidebar-header"><span>Menu</span><button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button></div>
+      <div class="sidebar-header"><span>Menu</span><button type="button" class="theme-btn" id="themeToggle" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle Dark Mode"><span class="theme-icons" aria-hidden="true"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button></div>
       <div class="sidebar-content">
         <h3>Database Tables</h3>
         <ul id="tblMenu"></ul>
@@ -936,18 +996,20 @@ $('#signForm').onsubmit=e=>{e.preventDefault();const u=$('#su').value.trim();
   $('#signErr').textContent='';authMode(false);$('#lu').value=u;$('#lp').value='';toast('Akun dibuat. Silakan masuk.')};
 function startSession(u){const x=user(u);me={u:x.u,nama:x.nama,admin:x.admin};try{sessionStorage.setItem('gff-me',u)}catch(e){}
   $('#auth').style.display='none';$('#app').style.display='flex';view={table:'medicine',filter:'all',search:''};$('#searchInput').value='';
-  $('#hello').textContent='Hello, '+me.nama;render();window.scrollTo(0,0)}
+  $('#hello').textContent='Hello, '+me.nama;render();syncSbTop();window.scrollTo(0,0)}
 $('#logoutLink').onclick=e=>{e.preventDefault();me=null;try{sessionStorage.removeItem('gff-me')}catch(e){}$('#app').style.display='none';$('#auth').style.display='flex';$('#lp').value=''};
 $('#resetDemo').onclick=()=>{db=fresh();save();if(me&&!user(me.u)){$('#logoutLink').click()}else if(me)render();toast('Data demo dikembalikan ke awal')};
 
 /* sidebar, theme, scroll */
 const sb=$('#sidebar'),mc=$('#mainContainer'),ft=$('#footer');
+function syncSbTop(){const h=$('header');if(h)sb.style.top=Math.max(0,Math.round(h.getBoundingClientRect().bottom))+'px'}
+window.addEventListener('scroll',syncSbTop,{passive:true});window.addEventListener('resize',syncSbTop);
 function setSb(c){sb.classList.toggle('collapsed',c);mc.classList.toggle('expanded',c);ft.classList.toggle('expanded',c)}
 $('#sidebarToggle').onclick=()=>{setSb(!sb.classList.contains('collapsed'));try{localStorage.setItem('gff-sb',sb.classList.contains('collapsed'))}catch(e){}};
 try{if(localStorage.getItem('gff-sb')==='true')setSb(true)}catch(e){}
 if(innerWidth<=768)setSb(true);
-function theme(d){document.body.classList.toggle('dark-mode',d);$('#themeToggle i').className='fas '+(d?'fa-sun':'fa-moon');try{localStorage.setItem('gff-dark',d)}catch(e){}}
-$('#themeToggle').onclick=()=>theme(!document.body.classList.contains('dark-mode'));
+function theme(d){document.body.classList.toggle('dark-mode',d);$('#themeToggle').setAttribute('aria-pressed',String(d));try{localStorage.setItem('gff-dark',d)}catch(e){}}
+$('#themeToggle').onclick=()=>{const b=$('#themeToggle');theme(!document.body.classList.contains('dark-mode'));b.classList.remove('is-animating');void b.offsetWidth;b.classList.add('is-animating')};
 try{if(localStorage.getItem('gff-dark')==='true')theme(true)}catch(e){}
 $('#heroSection').style.backgroundImage="url('https://ihpl.llu.edu/sites/ihpl.llu.edu/files/field/image/GettyImages-1217730390.jpg'),linear-gradient(135deg,#3a4a34,#6a654f)";
 $('#discover').onclick=e=>{e.preventDefault();$('#foundersSection').scrollIntoView({behavior:'smooth'})};
