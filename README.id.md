@@ -2,7 +2,7 @@
 
 Bahasa: [English](README.md) | Bahasa Indonesia
 
-> Catatan: tampilan website, data Excel, dan user guideline ditulis dalam Bahasa Indonesia. README ini tersedia dalam bahasa Inggris dan Indonesia.
+> Catatan: demo browser dan panduan pengguna tersedia dalam bahasa Indonesia dan Inggris (pakai **ID / EN** di bar atas demo). Versi PHP dan MySQL serta data Excel berbahasa Indonesia.
 
 *Ad Veritatem per Caritatem*
 
@@ -12,7 +12,9 @@ GFF Farma adalah aplikasi web berbasis PHP dan MySQL untuk mengelola stok obat, 
 
 Demo statis berjalan di GitHub Pages: https://febrianggi.github.io/php-mysql-pharmacy-database/
 
-Demo ini salinan tampilan yang hanya berjalan di browser, tanpa PHP dan MySQL. Data contoh ada di dalam `index.html`, dan semua perubahan yang kamu buat (pembelian, obat baru, edit, akun baru) tersimpan di browsermu sendiri lewat localStorage. Tombol "Reset data demo" mengembalikan data ke awal.
+Demo ini salinan tampilan yang hanya berjalan di browser, tanpa PHP dan MySQL. Demo dibuka di beranda yang menjelaskan isi database; **Buka database obat** (atau **Masuk** di kanan atas) menuju form masuk, dan **Keluar** kembali ke beranda. Bar atas berisi pengalih bahasa (**ID / EN**) dan mode gelap. Data contoh ada di dalam `index.html`, dan semua perubahan yang kamu buat (pembelian, obat baru, edit, akun baru) tersimpan di browsermu sendiri lewat localStorage. Tombol **Reset data demo** mengembalikan data ke awal.
+
+Panduan langkah demi langkah dengan tangkapan layar: [User Guideline.pdf](guide/User%20Guideline.pdf) (bahasa Indonesia) dan [User Guideline (EN).pdf](guide/User%20Guideline%20(EN).pdf) (bahasa Inggris).
 
 | Peran | Username | Password |
 |---|---|---|
@@ -29,7 +31,7 @@ Apotek skala UMKM punya kewajiban pelaporan pajak yang sama dengan perusahaan be
 
 Semua pengguna (wajib login atau sign up):
 - Sign up dengan username, nama lengkap, nomor telepon, dan password. Password di-hash dengan `password_hash`.
-- Melihat daftar obat, mencari, dan memfilter berdasarkan jenis (Kapsul, Tablet, Suntik, Cair) atau kategori (Flu & Batuk, Nyeri & Demam, Alergi, Jantung, dan lainnya).
+- Melihat daftar obat, mencari (di demo browser tabel langsung tersaring saat mengetik dan menampilkan jumlah baris), dan memfilter berdasarkan jenis (Kapsul, Tablet, Suntik, Cair) atau kategori (Flu & Batuk, Nyeri & Demam, Alergi, Jantung, dan lainnya).
 - Membeli obat. Stok divalidasi dan transaksi tercatat.
 
 Khusus admin:
@@ -83,7 +85,7 @@ users (1) ────< transactions >──── (1) obat
 │   ├── style.css
 │   └── database.sql            # Opsional: skema dan contoh data obat (impor manual)
 ├── data/                   # Data Excel dan tahapan normalisasi (UNF sampai 3NF)
-├── guide/                  # User guideline (PDF)
+├── guide/                  # Panduan pengguna (PDF, bahasa Indonesia dan Inggris)
 ├── README.md / README.id.md
 ├── CHANGELOG.md / CHANGELOG.id.md
 └── .gitignore

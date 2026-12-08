@@ -1,3 +1,9 @@
+/* Custom cursor (SVG data URI, falls back to the system cursor). Touch screens never show it. */
+:root { --cur: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%23fffdf8%22 stroke=%22%232c2b27%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22rotate(-40 21 21)%22%3E%3Crect x=%2215%22 y=%2217.5%22 width=%2212%22 height=%227%22 rx=%223.5%22 fill=%22%23fffdf8%22 stroke=%22%232c2b27%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M21 17.5h2.5a3.5 3.5 0 0 1 0 7H21z%22 fill=%22%234b5733%22/%3E%3C/g%3E%3C/svg%3E") 3 2, auto; --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%234b5733%22 stroke=%22%23fffdf8%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22rotate(-40 21 21)%22%3E%3Crect x=%2215%22 y=%2217.5%22 width=%2212%22 height=%227%22 rx=%223.5%22 fill=%22%234b5733%22 stroke=%22%23fffdf8%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M21 17.5h2.5a3.5 3.5 0 0 1 0 7H21z%22 fill=%22%23e0a43a%22/%3E%3C/g%3E%3C/svg%3E") 3 2, pointer; }
+html { cursor: var(--cur); }
+a[href], button:not(:disabled), select, summary, label[for], [role="button"], [role="tab"], [role="switch"], [role="option"], input[type="checkbox"], input[type="radio"], input[type="range"] { cursor: var(--cur-pointer); }
+input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="button"],[type="submit"],[type="color"]), textarea, [contenteditable="true"] { cursor: text; }
+
 /* CSS Variables */
 :root {
   --primary-color: #4b5733;
@@ -74,7 +80,7 @@ header {
   border: none;
   color: white;
   font-size: 24px;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   padding: 5px 10px;
   margin-right: 15px;
   display: flex;
@@ -295,7 +301,7 @@ nav a.active::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -409,7 +415,7 @@ body.dark-mode .theme-icons .icon-sun { opacity: 1; transform: rotate(0deg) scal
   color: white;
   border: none;
   border-radius: 4px;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
 }
 
 /* Table Styles */
@@ -595,7 +601,7 @@ footer.expanded {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   border: none;
 }
 
@@ -708,7 +714,7 @@ footer.expanded {
   color: #aaa;
   font-size: 28px;
   font-weight: bold;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition: color 0.3s;
 }
 

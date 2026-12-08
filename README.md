@@ -2,7 +2,7 @@
 
 Language: English | [Bahasa Indonesia](README.id.md)
 
-> Note: the website interface, the Excel data and the user guideline are written in Indonesian. This README is available in English and Indonesian.
+> Note: the browser demo and the user guide are available in Indonesian and English (use **ID / EN** in the demo's top bar). The PHP and MySQL version and the Excel data are in Indonesian.
 
 *Ad Veritatem per Caritatem*
 
@@ -12,7 +12,9 @@ GFF Farma is a PHP and MySQL web application for managing a small pharmacy's med
 
 A static demo runs on GitHub Pages: https://febrianggi.github.io/php-mysql-pharmacy-database/
 
-The demo is a browser-only copy of the interface. It has no PHP and no MySQL. The sample data lives in `index.html`, and every change you make (purchases, new medicines, edits, new accounts) is saved in your own browser with localStorage. The "Reset data demo" button restores the original data.
+The demo is a browser-only copy of the interface. It has no PHP and no MySQL. It opens on a home page that explains the database; **Open the medicine database** (or **Sign in** at the top right) leads to the sign-in form, and **Sign out** returns to the home page. The top bar switches the language (**ID / EN**) and the dark mode. The sample data lives in `index.html`, and every change you make (purchases, new medicines, edits, new accounts) is saved in your own browser with localStorage. The **Reset demo data** button restores the original data.
+
+Step-by-step guide with screenshots: [User Guideline.pdf](guide/User%20Guideline.pdf) (Indonesian) and [User Guideline (EN).pdf](guide/User%20Guideline%20(EN).pdf) (English).
 
 | Role | Username | Password |
 |---|---|---|
@@ -29,7 +31,7 @@ Small pharmacies (UMKM) have the same tax-reporting obligations as large compani
 
 All users (login or sign up required):
 - Sign up with a username, full name, phone number and password. Passwords are hashed with `password_hash`.
-- Browse the medicine list, search it, and filter by form (Capsule, Tablet, Injection, Liquid) or category (Flu & Cough, Pain & Fever, Allergy, Heart and others).
+- Browse the medicine list, search it (in the browser demo the table filters as you type and shows the row count), and filter by form (Capsule, Tablet, Injection, Liquid) or category (Flu & Cough, Pain & Fever, Allergy, Heart and others).
 - Buy medicine. Stock is validated and the transaction is recorded.
 
 Admin only:
@@ -83,7 +85,7 @@ users (1) ────< transactions >──── (1) obat
 │   ├── style.css
 │   └── database.sql            # Optional schema and sample medicines (manual import)
 ├── data/                   # Excel data and normalization steps (UNF to 3NF)
-├── guide/                  # User guideline (PDF)
+├── guide/                  # User guide (PDF, Indonesian and English)
 ├── README.md / README.id.md
 ├── CHANGELOG.md / CHANGELOG.id.md
 └── .gitignore

@@ -88,6 +88,7 @@ if (isset($_GET['error']) && $_GET['error'] == 'kode_exists') {
       display: <?= $error ? 'block' : 'none' ?>;
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 <body>
   <div class="container">

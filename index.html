@@ -4,285 +4,97 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GFF Farma - Demo</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 <style>
-/* CSS Variables */
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+/* GFF Farma demo. Direction: a pharmacy counter tool for staff and customers.
+   Olive stays the brand colour (from the original app); paper-white surfaces replace the old grey;
+   amber is the single accent and only marks stock that needs attention. Dials: ENERGY 1 / RHYTHM 1 / MOTION 1. */
 :root {
-  --primary-color: #4b5733;
-  --secondary-color: #526746;
-  --text-color: #4e4b45;
-  --bg-color: #d9dbd8;
-  --sidebar-bg: #526746;
-  --sidebar-text: #d9dbd8;
-  --table-bg: #f8f8f8;
-  --table-header: #4b5733;
-  --table-hover: #e8e8e8;
-  --hero-text: #d9dbd8;
-  --footer-width: 100%;
-  --accent-light: #b9ad9b;
-  --accent-dark: #6a654f;
+  --primary-color: #3f4f2a;
+  --primary-hover: #33411f;
+  --secondary-color: #3f4f2a;
+  --text-color: #2c2b27;
+  --muted: #625f56;
+  --bg-color: #f3f1ea;
+  --surface: #fffdf8;
+  --line: #ddd8cb;
+  --sidebar-bg: #2f3b20;
+  --sidebar-text: #e8e5da;
+  --table-bg: #fffdf8;
+  --table-header: #ebe7da;
+  --table-hover: #f6f3ea;
+  --hero-text: #fffdf8;
+  --accent-light: #ebe7da;
+  --accent-dark: #c9c2ae;
+  --warn: #a35a00;
+  --warn-bg: #fbecd4;
+  --danger: #b3261e;
+  --radius: 8px;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-
-/* Dark mode */
 .dark-mode {
-  --primary-color: #4b5733;
-  --secondary-color: #3a4a34;
-  --text-color: #d5c9b9;
-  --bg-color: #2a2a2a;
-  --sidebar-bg: #3a4a34;
-  --sidebar-text: #d5c9b9;
-  --table-bg: #333333;
-  --table-header: #2d3a24;
-  --table-hover: #3d3d3d;
-  --hero-text: #d5c9b9;
-  --accent-light: #6a654f;
-  --accent-dark: #4b5733;
+  --primary-color: #a9c27c;
+  --primary-hover: #bfd497;
+  --secondary-color: #a9c27c;
+  --text-color: #ebe7dc;
+  --muted: #b3ad9e;
+  --bg-color: #191a16;
+  --surface: #23241f;
+  --line: #3a3b33;
+  --sidebar-bg: #1f251a;
+  --sidebar-text: #e2dfd3;
+  --table-bg: #23241f;
+  --table-header: #2c2e27;
+  --table-hover: #2a2c25;
+  --accent-light: #2c2e27;
+  --accent-dark: #4a4c41;
+  --warn: #f0b35a;
+  --warn-bg: #3a2e1b;
+  --danger: #f2a199;
 }
+* { box-sizing: border-box; }
+/* Custom cursor (SVG data URI, falls back to the system cursor). Touch screens never show it. */
+:root { --cur: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%23fffdf8%22 stroke=%22%232c2b27%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22rotate(-40 21 21)%22%3E%3Crect x=%2215%22 y=%2217.5%22 width=%2212%22 height=%227%22 rx=%223.5%22 fill=%22%23fffdf8%22 stroke=%22%232c2b27%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M21 17.5h2.5a3.5 3.5 0 0 1 0 7H21z%22 fill=%22%233f4f2a%22/%3E%3C/g%3E%3C/svg%3E") 3 2, auto; --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%233f4f2a%22 stroke=%22%23fffdf8%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22rotate(-40 21 21)%22%3E%3Crect x=%2215%22 y=%2217.5%22 width=%2212%22 height=%227%22 rx=%223.5%22 fill=%22%233f4f2a%22 stroke=%22%23fffdf8%22 stroke-width=%221.3%22/%3E%3Cpath d=%22M21 17.5h2.5a3.5 3.5 0 0 1 0 7H21z%22 fill=%22%23e0a43a%22/%3E%3C/g%3E%3C/svg%3E") 3 2, pointer; }
+html { cursor: var(--cur); }
+a[href], button:not(:disabled), select, summary, label[for], [role="button"], [role="tab"], [role="switch"], [role="option"], input[type="checkbox"], input[type="radio"], input[type="range"] { cursor: var(--cur-pointer); }
+input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="button"],[type="submit"],[type="color"]), textarea, [contenteditable="true"] { cursor: text; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font: 15px/1.55 var(--font); background: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Base Styles */
-body {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
+/* Header: flat brand colour (the old two-olive gradient added nothing). */
+header { position: sticky; top: 0; z-index: 1000; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: #2f3b20; color: #fffdf8; }
+.header-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.sidebar-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius); background: transparent; color: inherit; cursor: var(--cur-pointer); }
+.sidebar-toggle:hover { background: rgba(255,255,255,.1); }
+.sidebar-toggle .hamburger { display: grid; gap: 4px; }
+.sidebar-toggle .line { width: 20px; height: 2px; border-radius: 2px; background: currentColor; }
+.logo-link { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; min-width: 0; }
+.logo-link h1 { margin: 0; font-size: 1.2rem; font-weight: 700; white-space: nowrap; }
+.logo-mark { width: 30px; height: 30px; flex: none; }
+nav { display: flex; align-items: center; gap: 2px; }
+nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: var(--radius); color: #e8e5da; text-decoration: none; font-weight: 600; font-size: .92rem; }
+nav a:hover { background: rgba(255,255,255,.1); color: #fff; }
 
-html {
-  scroll-behavior: smooth;
-}
-
-/* Header Styles */
-header {
-  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-  padding: 15px 20px;
-  color: white;
-  display: flex;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-  height: 80px;
-  box-sizing: border-box;
-}
-
-.header-left {
-  display: flex;
-  align-items: center;
-  flex: 1;
-}
-
-.sidebar-toggle {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  padding: 5px 10px;
-  margin-right: 15px;
-  display: flex;
-  align-items: center;
-}
-
-.sidebar-toggle .hamburger {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.sidebar-toggle .line {
-  width: 25px;
-  height: 3px;
-  background-color: white;
-  border-radius: 3px;
-}
-
-nav a {
-  margin: 0 15px;
-  text-decoration: none;
-  color: white;
-  font-weight: bold;
-  position: relative;
-}
-
-nav a.active::after {
-  content: '';
-  position: absolute;
-  bottom: -5px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: white;
-  animation: underline 0.3s ease;
-}
-
-@keyframes underline {
-  from { width: 0; }
-  to { width: 100%; }
-}
-
-/* Hero Section */
-.hero {
-  position: relative;
-  height: 100vh;
-  color: var(--hero-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  margin-top: -80px;
-  width: 100vw;
-  left: 0;
-  background-attachment: fixed;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 40px;
-  border-radius: 10px;
-  max-width: 800px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  justify-content: center;
-}
-
-.hero h1 {
-  font-size: 48px;
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.hero h2 {
-  font-size: 24px;
-  font-weight: normal;
-  margin: 10px 0 30px;
-}
-
-.hero .discover-btn {
-  background-color: var(--primary-color);
-  color: white;
-  padding: 12px 30px;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 4px;
-  transition: background-color 0.3s;
-  margin-bottom: 30px;
-}
-
-.hero .discover-btn:hover {
-  background-color: var(--accent-dark);
-}
-
-/* Layout Main Content */
-.main-content {
-  display: flex;
-  flex: 1;
-  position: relative;
-  margin-top: 0;
-  flex-direction: column;
-}
-
-/* Sidebar Styles */
-.sidebar {
-  width: 250px;
-  background-color: var(--sidebar-bg);
-  color: var(--sidebar-text);
-  padding: 0;
-  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-  transition: all 0.3s ease;
-  position: fixed;
-  top: 80px;
-  bottom: 0;
-  left: 0;
-  z-index: 100;
-  overflow-y: auto;
-  transform: translateX(0);
-}
-
-.sidebar.collapsed {
-  transform: translateX(-250px);
-}
-
-.sidebar-header {
-  padding: 15px 20px;
-  background-color: var(--sidebar-bg);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-}
-
-.sidebar-content {
-  padding: 0 20px 20px 20px;
-}
-
-.sidebar h3 {
-  color: var(--accent-light);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
-  padding-bottom: 10px;
-  margin-bottom: 15px;
-  margin-top: 15px;
-}
-
-.sidebar ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.sidebar li {
-  margin-bottom: 10px;
-}
-
-.sidebar a {
-  color: var(--sidebar-text);
-  text-decoration: none;
-  display: block;
-  padding: 8px;
-  border-radius: 4px;
-  transition: all 0.3s;
-}
-
-.sidebar a:hover, .sidebar a.active {
-  background-color: rgba(255,255,255,0.1);
-  transform: translateX(5px);
-}
-
-.sidebar i {
-  margin-right: 10px;
-}
-
+/* Sidebar */
+.main-content { display: flex; flex: 1; flex-direction: column; position: relative; }
+.sidebar { position: fixed; top: 64px; bottom: 0; left: 0; z-index: 900; width: 248px; overflow-y: auto; background: var(--sidebar-bg); color: var(--sidebar-text); transition: transform .25s cubic-bezier(.22,1,.36,1); }
+.sidebar.collapsed { transform: translateX(-100%); }
+.sidebar-header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--sidebar-bg); border-bottom: 1px solid rgba(255,255,255,.1); font-weight: 600; }
+.sidebar-content { padding: 4px 12px 24px; }
+.sidebar h3 { margin: 18px 8px 6px; color: #b8bda4; font-size: .8rem; font-weight: 600; letter-spacing: .02em; }
+.sidebar ul { list-style: none; margin: 0; padding: 0; }
+.sidebar a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: var(--radius); color: var(--sidebar-text); text-decoration: none; font-size: .93rem; }
+.sidebar a:hover { background: rgba(255,255,255,.08); }
+.sidebar a.active { background: #e8e5da; color: #2f3b20; font-weight: 600; }
+.sidebar i { width: 18px; text-align: center; opacity: .85; }
+.sb-backdrop { display: none; }
 .theme-btn {
   position: relative;
   width: 40px;
@@ -293,11 +105,11 @@ nav a.active::after {
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.24);
   background: rgba(255, 255, 255, 0.08);
-  color: #f8f8f8;
+  color: #fffdf8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: var(--cur-pointer);
   transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -354,622 +166,379 @@ body.dark-mode .theme-icons .icon-sun { opacity: 1; transform: rotate(0deg) scal
 }
 
 /* Content Container */
-.container {
-  padding: 40px 60px;
-  flex: 1;
-  transition: all 0.3s;
-  margin-left: 250px;
-  width: calc(100% - 250px);
-}
 
-.container.expanded {
-  margin-left: 0;
-  width: 100%;
-  padding-left: 20px;
-  padding-right: 20px;
-}
+/* Main column */
+.container { flex: 1; margin-left: 248px; padding: 32px clamp(16px, 3vw, 40px) 48px; transition: margin-left .25s cubic-bezier(.22,1,.36,1); min-width: 0; }
+.container.expanded { margin-left: 0; }
+.content-wrapper { position: relative; scroll-margin-top: 80px; }
 
-.content-wrapper {
-  position: relative;
-}
+/* Hero: a contained banner instead of a full-viewport photo that overflowed the page. */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: 320px; padding: 32px; border-radius: 12px; overflow: hidden; color: var(--hero-text); background: #2f3b20 center / cover no-repeat; scroll-margin-top: 80px; }
+.hero::before { content: ""; position: absolute; inset: 0; background: rgba(20, 24, 14, .62); }
+.hero-content { position: relative; max-width: 640px; }
+.hero h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 700; }
+.hero h2 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 500; }
+.hero p { margin: 0 0 20px; color: #d8d6cb; font-style: italic; }
+.hero .discover-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--radius); background: #fffdf8; color: #2f3b20; font-weight: 700; text-decoration: none; transition: transform .2s ease, background-color .2s ease; }
+.hero .discover-btn:hover { background: #ebe7da; transform: translateY(-1px); }
 
-/* Search Container */
-.search-container {
-  margin: 40px 60px 20px 60px;
-  display: flex;
-  position: relative;
-  z-index: 2;
-  background-color: var(--accent-light);
-  padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  align-items: center;
-  justify-content: space-between;
-}
+/* Founders */
+.founders-section { margin: 40px 0; scroll-margin-top: 80px; }
+.founders-section h2, .section-title { margin: 0 0 16px; font-size: 1.3rem; }
+.founders-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.founder-card { padding: 12px 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: transform .2s ease, border-color .2s ease; }
+.founder-card:hover { transform: translateY(-2px); border-color: var(--accent-dark); }
+.founder-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--accent-light); }
+.founder-name { margin: 12px 0 2px; font-size: 1rem; }
+.founder-card p { margin: 0; color: var(--muted); font-size: .9rem; }
 
-.search-form {
-  display: flex;
-  gap: 10px;
-  flex: 1;
-  max-width: 600px;
-  align-items: center;
-  margin-right: 20px;
-}
+/* Toolbar + table */
+.search-container { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 12px; }
+.search-form { display: flex; flex: 1 1 320px; gap: 8px; }
+.search-container input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.search-container input:focus { border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 22%, transparent); }
+.search-container button { min-height: 44px; }
+.result-count { margin: 0 0 8px; color: var(--muted); font-size: .88rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--table-bg); }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; color: var(--text-color); }
+th { position: sticky; top: 0; background: var(--table-header); font-size: .82rem; font-weight: 700; white-space: nowrap; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--table-hover); }
+.stok-0 { color: var(--danger); font-weight: 700; }
+.stok-low { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.medicine-image-container { position: relative; width: 64px; height: 64px; overflow: hidden; border-radius: var(--radius); background: var(--accent-light); }
+.medicine-image { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.medicine-image-overlay { display: none; }
+tr:hover .medicine-image { transform: scale(1.06); }
+.empty { padding: 32px; text-align: center; color: var(--muted); }
 
-.search-container input {
-  padding: 10px 15px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  flex: 1;
-  background-color: var(--table-bg);
-  color: var(--text-color);
-}
+/* Footer: contact and opening hours only (social icons pointed nowhere). */
+footer { display: flex; flex-wrap: wrap; gap: 24px 48px; margin-left: 248px; padding: 28px clamp(16px, 3vw, 40px); border-top: 1px solid var(--line); background: var(--surface); color: var(--text-color); transition: margin-left .25s cubic-bezier(.22,1,.36,1); scroll-margin-top: 80px; }
+footer.expanded { margin-left: 0; }
+.footer-section { min-width: 220px; }
+.footer-section h3 { margin: 0 0 10px; font-size: .95rem; }
+.footer-section p { margin: 2px 0; color: var(--muted); font-size: .92rem; }
+.contact-info { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; color: var(--muted); font-size: .92rem; }
+.contact-info i { width: 16px; color: var(--primary-color); }
 
-.search-container button {
-  padding: 10px 15px;
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
+/* Buttons */
+.btn-add, .btn-edit, .btn-delete, .btn-submit, .btn-cancel { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--radius); font-weight: 600; font-size: .9rem; text-decoration: none; cursor: var(--cur-pointer); transition: background-color .2s ease, transform .2s ease; }
+.btn-add, .btn-submit { background: var(--primary-color); color: var(--surface); }
+.btn-add:hover, .btn-submit:hover { background: var(--primary-hover); transform: translateY(-1px); }
+.btn-cancel { background: transparent; border-color: var(--line); color: var(--text-color); }
+.btn-cancel:hover { background: var(--table-hover); }
+.btn-edit { min-height: 34px; padding: 0 10px; background: transparent; border-color: var(--line); color: var(--text-color); }
+.btn-edit:hover { border-color: var(--primary-color); color: var(--primary-color); }
+.btn-delete { min-height: 34px; padding: 0 10px; background: transparent; border-color: transparent; color: var(--danger); }
+.btn-delete:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.row-actions { white-space: nowrap; }
+.row-actions > * + * { margin-left: 6px; }
 
-/* Table Styles */
-table {
-  width: calc(100% - 120px);
-  border-collapse: collapse;
-  background-color: var(--table-bg);
-  margin: 20px 60px;
-  position: relative;
-  z-index: 2;
-}
+/* Forms and modals */
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; margin-bottom: 4px; font-size: .88rem; font-weight: 600; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.form-group input[readonly] { background: var(--accent-light); color: var(--muted); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-color); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 22%, transparent); }
+.form-group textarea { min-height: 90px; resize: vertical; }
+.modal { display: none; position: fixed; inset: 0; z-index: 1050; overflow: auto; padding: 6vh 16px; background: rgba(20, 22, 16, .55); }
+.modal-content { position: relative; width: min(560px, 100%); margin: 0 auto; padding: 22px 24px; border-radius: 12px; background: var(--surface); box-shadow: 0 18px 48px rgba(0,0,0,.25); animation: modalopen .25s cubic-bezier(.22,1,.36,1); }
+@keyframes modalopen { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .modal-content { animation: none; } .sidebar, .container, footer { transition: none; } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.modal-header h3 { margin: 0; font-size: 1.15rem; }
+.close-modal { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius); background: transparent; color: var(--muted); font-size: 24px; line-height: 1; cursor: var(--cur-pointer); }
+.close-modal:hover { background: var(--table-hover); color: var(--text-color); }
+.modal-body { padding: 4px 0; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.confirmation-modal .modal-content { width: min(420px, 100%); text-align: center; }
+.confirmation-buttons { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
 
-th, td {
-  border: 1px solid var(--accent-dark);
-  padding: 12px;
-  text-align: center;
-  color: var(--text-color);
-}
+/* Demo bar, auth, toast */
+.demo-bar { position: relative; z-index: 1100; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; padding: 8px 14px; background: #f3e3bd; color: #4f3f10; font-size: .85rem; }
+.demo-bar button { min-height: 32px; padding: 0 10px; border: 1px solid #4f3f10; border-radius: 6px; background: transparent; color: inherit; font-size: .8rem; cursor: var(--cur-pointer); }
+.demo-bar a { color: inherit; font-weight: 700; }
+#auth { display: none; flex: 1; justify-content: center; align-items: center; padding: 32px 16px; }
+.auth-wrap { width: 100%; max-width: 400px; }
+.back-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 8px; color: var(--primary-color); font-weight: 600; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.auth-card { width: 100%; max-width: 400px; padding: 32px 28px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 10px 30px rgba(40, 38, 28, .08); }
+.auth-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.auth-brand .logo-mark { width: 36px; height: 36px; }
+.auth-card h1 { margin: 0; font-size: 1.5rem; color: var(--text-color); }
+.auth-card p.sub { margin: 0 0 20px; color: var(--muted); font-size: .92rem; }
+.auth-card .btn-submit { width: 100%; min-height: 44px; margin-top: 4px; }
+.auth-err { min-height: 1.3em; margin: 4px 0; color: var(--danger); font-size: .88rem; }
+.cred { margin-top: 18px; padding: 12px 14px; border-radius: var(--radius); background: var(--accent-light); font-size: .86rem; line-height: 1.9; }
+.cred button { margin-left: 6px; min-height: 30px; padding: 0 8px; border: 1px solid var(--primary-color); border-radius: 6px; background: transparent; color: var(--primary-color); font-size: .8rem; font-weight: 600; cursor: var(--cur-pointer); }
+.cred button:hover { background: var(--primary-color); color: var(--surface); }
+.auth-switch { margin-top: 14px; text-align: center; font-size: .9rem; }
+.auth-switch a { color: var(--primary-color); font-weight: 700; }
+#app { display: none; flex-direction: column; flex: 1; }
+.app-intro { margin: 0 0 20px; }
+.app-intro h2 { margin: 0 0 4px; font-size: 1.5rem; }
+.app-intro p { margin: 0; color: var(--muted); }
 
-th {
-  background-color: var(--table-header);
-  color: white;
-}
+/* Landing page: the first thing a visitor sees, before signing in. */
+#landing { flex: 1; }
+.landing-main { max-width: 1120px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 40px) 48px; }
+#landing .hero { min-height: 440px; align-items: center; padding: clamp(24px, 5vw, 56px); }
+.hero-kicker { margin: 0 0 10px !important; color: #d8d6cb; font-style: normal !important; font-size: .9rem; font-weight: 600; }
+#landing .hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); max-width: 18ch; }
+.hero-lead { max-width: 56ch; margin: 12px 0 24px !important; color: #ecebe4 !important; font-style: normal !important; font-size: 1.05rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ghost-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,253,248,.55); border-radius: var(--radius); color: #fffdf8; font-weight: 600; text-decoration: none; transition: background-color .2s ease; }
+.ghost-btn:hover { background: rgba(255,253,248,.12); }
+.hero-motto { margin: 22px 0 0 !important; font-size: .85rem; }
+.nav-cta { display: inline-flex; align-items: center; min-height: 40px; margin-left: 6px; padding: 0 14px; border-radius: var(--radius); background: #fffdf8; color: #2f3b20; font-weight: 700; font-size: .92rem; text-decoration: none; }
+.nav-cta:hover { background: #ebe7da; }
+.features { margin: 48px 0 8px; scroll-margin-top: 80px; }
+.feature-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.feature { padding-top: 16px; border-top: 2px solid var(--primary-color); }
+.feature i { color: var(--primary-color); font-size: 1.2rem; }
+.feature h3 { margin: 10px 0 6px; font-size: 1.05rem; }
+.feature p { margin: 0; color: var(--muted); font-size: .94rem; }
+#landing footer { margin-left: 0; justify-content: center; }
+#landing footer .footer-section { min-width: 260px; }
 
-tr:hover {
-  background-color: var(--table-hover);
-}
+/* Language and theme controls live in the demo bar, so they work on every view. */
+.bar-tools { display: inline-flex; align-items: center; gap: 8px; }
+.lang-pill { display: inline-flex; padding: 2px; border: 1px solid #4f3f10; border-radius: 999px; }
+.lang-pill button { min-width: 40px; min-height: 30px; border: 0; border-radius: 999px; background: transparent; color: inherit; font-size: .8rem; font-weight: 700; cursor: var(--cur-pointer); }
+.lang-pill button[aria-pressed="true"] { background: #4f3f10; color: #f3e3bd; }
+.demo-bar .theme-btn { width: 34px; height: 34px; min-width: 34px; min-height: 34px; border-color: rgba(79,63,16,.4); background: transparent; color: #4f3f10; }
+.demo-bar .theme-btn:hover { background: rgba(79,63,16,.1); }
+@media (max-width: 900px) { .feature-list { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { #landing nav .nav-link { display: none; } #landing .hero { min-height: 380px; } }
+.toast { position: fixed; bottom: 22px; left: 50%; z-index: 2000; display: none; padding: 10px 18px; border-radius: var(--radius); background: #2c2b27; color: #fffdf8; font-size: .9rem; transform: translateX(-50%); }
 
-/* Medicine Image Styles */
-.medicine-image-container {
-  position: relative;
-  width: 180px;
-  height: 180px;
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 8px;
-  background-color: var(--accent-light);
+/* Mobile: sidebar becomes a drawer over the content. */
+@media (max-width: 900px) {
+  .container, footer { margin-left: 0; }
+  .sidebar { box-shadow: 8px 0 32px rgba(0,0,0,.25); }
+  .sb-backdrop { position: fixed; inset: 64px 0 0; z-index: 899; background: rgba(20,22,16,.4); }
+  .sidebar:not(.collapsed) ~ .sb-backdrop { display: block; }
+  .founders-grid { grid-template-columns: 1fr; }
+  .founder-image { aspect-ratio: 16 / 10; }
 }
-
-.medicine-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s;
+@media (max-width: 640px) {
+  .demo-bar { gap: 4px 8px; padding: 6px 10px; font-size: .76rem; }
+  .demo-bar > span:first-child { flex-basis: 100%; text-align: center; }
+  #app nav a:not(#logoutLink) { display: none; }
+  nav a#logoutLink span { display: none; }
+  .hero { min-height: 260px; padding: 22px; }
+  .search-container > .btn-add { flex: 1; }
 }
-
-.medicine-image-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
-  padding: 10px;
-  color: white;
-  text-align: center;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.medicine-image-container:hover .medicine-image-overlay {
-  opacity: 1;
-}
-
-.medicine-image-container:hover .medicine-image {
-  transform: scale(1.05);
-}
-
-/* Founders Section */
-.founders-section {
-  margin: 40px 60px;
-  padding: 30px;
-  background-color: var(--accent-light);
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
-
-.founders-section h2 {
-  text-align: center;
-  margin-bottom: 30px;
-  color: var(--primary-color);
-}
-
-.founders-grid {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.founder-card {
-  flex: 1;
-  min-width: 250px;
-  max-width: 320px;
-  text-align: center;
-  background-color: var(--table-bg);
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  transition: transform 0.3s;
-}
-
-.founder-card:hover {
-  transform: translateY(-5px);
-}
-
-.founder-image {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: contain;
-  margin: 0 auto 15px;
-  border-radius: 8px;
-  border: 3px solid var(--primary-color);
-}
-
-.founder-name {
-  font-size: 18px;
-  font-weight: bold;
-  margin-bottom: 5px;
-  color: var(--primary-color);
-}
-
-/* Footer Styles */
-footer {
-  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
-  padding: 30px 60px;
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  width: var(--footer-width);
-  transition: all 0.3s ease;
-  margin-left: 250px;
-  position: relative;
-  z-index: 2;
-}
-
-footer.expanded {
-  margin-left: 0;
-  width: 100%;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-.footer-section {
-  flex: 1;
-  min-width: 250px;
-  margin: 10px 20px;
-}
-
-.footer-section h3 {
-  border-bottom: 2px solid var(--accent-light);
-  padding-bottom: 10px;
-  margin-bottom: 15px;
-}
-
-.contact-info {
-  display: flex;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.contact-info i {
-  margin-right: 10px;
-  color: var(--accent-light);
-}
-
-.social-links a {
-  color: white;
-  margin-right: 15px;
-  font-size: 20px;
-  text-decoration: none;
-}
-
-/* Button Styles */
-.btn-add, .btn-edit, .btn-delete, .btn-submit, .btn-cancel {
-  padding: 8px 16px;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: all 0.3s;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: pointer;
-  border: none;
-}
-
-.btn-add {
-  background-color: var(--primary-color);
-  color: white;
-  margin: 20px 60px;
-}
-
-.btn-edit {
-  background-color: #4CAF50;
-  color: white;
-}
-
-.btn-delete {
-  background-color: #f44336;
-  color: white;
-}
-
-.btn-submit {
-  background-color: var(--primary-color);
-  color: white;
-}
-
-.btn-cancel {
-  background-color: #757575;
-  color: white;
-}
-
-.btn-add:hover, .btn-edit:hover, .btn-delete:hover, 
-.btn-submit:hover, .btn-cancel:hover {
-  opacity: 0.8;
-  transform: translateY(-2px);
-}
-
-/* Form Styles */
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
-}
-
-.form-group input[type="text"],
-.form-group input[type="number"],
-.form-group select,
-.form-group textarea {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid var(--accent-dark);
-  border-radius: 4px;
-  background-color: var(--table-bg);
-  color: var(--text-color);
-}
-
-.form-group textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-/* Modal Styles */
-.modal {
-  display: none;
-  position: fixed;
-  z-index: 1050;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0,0,0,0.5);
-}
-
-.modal-content {
-  background-color: var(--table-bg);
-  margin: 5% auto;
-  padding: 25px;
-  border-radius: 8px;
-  width: 60%;
-  max-width: 700px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  animation: modalopen 0.4s;
-  position: relative;
-}
-
-@keyframes modalopen {
-  from {opacity: 0; transform: translateY(-50px);}
-  to {opacity: 1; transform: translateY(0);}
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--accent-dark);
-  padding-bottom: 15px;
-  margin-bottom: 20px;
-}
-
-.modal-header h3 {
-  margin: 0;
-  color: var(--primary-color);
-  font-size: 1.5rem;
-}
-
-.close-modal {
-  color: #aaa;
-  font-size: 28px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: color 0.3s;
-}
-
-.close-modal:hover {
-  color: var(--text-color);
-}
-
-.modal-body {
-  padding: 15px 0;
-}
-
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 20px;
-  border-top: 1px solid var(--accent-dark);
-  padding-top: 15px;
-}
-
-.confirmation-modal .modal-content {
-  width: 40%;
-  text-align: center;
-}
-
-.confirmation-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.logo-link {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: white;
-}
-
-.logo-link:hover {
-  opacity: 0.8;
-}
-
-/* Responsive Styles */
-@media (max-width: 768px) {
-  .container {
-    margin-left: 0 !important;
-    width: 100% !important;
-    padding: 20px;
-  }
-  
-  footer {
-    margin-left: 0 !important;
-    width: 100% !important;
-    padding: 20px;
-  }
-  
-  .hero {
-    height: 100vh;
-    margin-top: 0;
-  }
-  
-  .hero h1 {
-    font-size: 36px;
-  }
-  
-  .hero h2 {
-    font-size: 18px;
-  }
-  
-  header {
-    flex-wrap: wrap;
-    height: auto;
-  }
-  
-  nav {
-    width: 100%;
-    margin-top: 10px;
-  }
-  
-  .search-container {
-    margin: 20px;
-  }
-  
-  table {
-    width: calc(100% - 40px);
-    margin: 20px;
-  }
-  
-  .founders-grid {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .founder-card {
-    width: 100%;
-    max-width: none;
-  }
-  
-  .founders-section {
-    margin-left: 20px;
-    margin-right: 20px;
-  }
-
-  .modal-content,
-  .confirmation-modal .modal-content {
-    width: 90%;
-    margin: 10% auto;
-  }
-}
-.demo-bar{background:#f0e3b8;color:#5b4a14;font-size:.85rem;padding:8px 14px;text-align:center;position:relative;z-index:1100}
-.demo-bar button{margin-left:10px;border:1px solid #5b4a14;background:transparent;color:inherit;border-radius:4px;padding:2px 10px;cursor:pointer;font-size:.8rem}
-.demo-bar a{color:inherit;font-weight:bold}
-#auth{display:flex;justify-content:center;align-items:center;flex:1;padding:30px 14px}
-.auth-card{background:var(--table-bg);padding:34px;border-radius:8px;box-shadow:0 0 20px rgba(0,0,0,.15);width:100%;max-width:420px;box-sizing:border-box}
-.auth-card h1{color:var(--primary-color);margin:0 0 4px;text-align:center}
-.auth-card p.sub{text-align:center;margin:0 0 20px;font-size:.9rem}
-.auth-card .form-group input{width:100%;box-sizing:border-box}
-.auth-card .btn-submit{width:100%;margin-top:6px}
-.auth-err{color:#b3261e;font-size:.9rem;min-height:1.2em;margin:6px 0}
-.cred{background:rgba(75,87,51,.12);border-radius:6px;padding:10px 12px;margin-top:16px;font-size:.85rem;line-height:1.6}
-.cred button{border:1px solid var(--primary-color);background:transparent;color:var(--primary-color);border-radius:4px;padding:2px 8px;cursor:pointer;font-size:.8rem;margin-left:6px}
-.auth-switch{text-align:center;margin-top:14px;font-size:.9rem}
-.auth-switch a{color:var(--primary-color);font-weight:bold;cursor:pointer}
-.empty{text-align:center;padding:28px;opacity:.7}
-.stok-0{color:#b3261e;font-weight:bold}
-#app{display:none;flex-direction:column;flex:1}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:6px;z-index:2000;font-size:.9rem;display:none}
-.row-actions{white-space:nowrap}
-.modal .form-group select,.modal .form-group textarea,.modal .form-group input{width:100%;box-sizing:border-box}
-.table-wrap{overflow-x:auto}
 </style>
 </head>
 <body>
-<div class="demo-bar">Versi demo. Data hanya tersimpan di browser kamu dan tidak dikirim ke server mana pun.
-  <button id="resetDemo" type="button">Reset data demo</button>
-  <a href="https://github.com/Febrianggi/php-mysql-pharmacy-database/tree/main/app" target="_blank" rel="noopener noreferrer">Lihat versi lengkap (PHP dan MySQL)</a></div>
+<div class="demo-bar"><span data-i18n="demoNote">Versi demo. Data hanya tersimpan di browser kamu dan tidak dikirim ke server mana pun.</span>
+  <button id="resetDemo" type="button" data-i18n="reset">Reset data demo</button>
+  <a href="https://github.com/Febrianggi/php-mysql-pharmacy-database/tree/main/app" target="_blank" rel="noopener noreferrer" data-i18n="fullVersion">Lihat versi lengkap (PHP dan MySQL)</a>
+  <span class="bar-tools"><span class="lang-pill" role="group" data-i18n-aria="langL" aria-label="Bahasa"><button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button></span><button type="button" class="theme-btn" id="themeToggle" aria-pressed="false" data-i18n-aria="themeL" aria-label="Mode gelap"><span class="theme-icons" aria-hidden="true"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button></span></div>
+
+<!-- Landing page: what visitors see first -->
+<div id="landing">
+  <header>
+    <div class="header-left">
+      <a href="#heroSection" class="logo-link"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8e5da"/><g transform="rotate(-40 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fffdf8" stroke="#2f3b20" stroke-width="1.6"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#3f4f2a"/></g></svg><h1>GFF Farma</h1></a>
+    </div>
+    <nav>
+      <a href="#features" class="nav-link" data-i18n="navFeatures">Fitur</a>
+      <a href="#team" class="nav-link" data-i18n="navTeam">Tim</a>
+      <a href="#contact" class="nav-link" data-i18n="navContact">Kontak</a>
+      <a href="#" class="nav-cta enter-db" data-i18n="enterShort">Masuk</a>
+    </nav>
+  </header>
+  <main class="landing-main">
+    <section class="hero" id="heroSection">
+      <div class="hero-content">
+        <p class="hero-kicker" data-i18n="kicker">Database apotek GFF Farma, est. 2025</p>
+        <h1 data-i18n="heroTitle">Cari obat, cek stok, dan catat pembelian di satu tempat</h1>
+        <p class="hero-lead" data-i18n="heroLead">Daftar obat lengkap dengan kandungan, kategori, harga, dan stok. Pelanggan bisa membeli, admin mengelola obat, transaksi, dan pengguna.</p>
+        <div class="hero-actions"><a href="#" class="discover-btn enter-db" data-i18n="enterDb">Buka database obat</a><a href="#features" class="ghost-btn" data-i18n="seeFeatures">Lihat fitur</a></div>
+        <p class="hero-motto">ad veritatem per caritatem</p>
+      </div>
+    </section>
+    <section class="features" id="features">
+      <h2 class="section-title" data-i18n="featTitle">Yang bisa dilakukan di database ini</h2>
+      <div class="feature-list">
+        <div class="feature"><i class="fas fa-search" aria-hidden="true"></i><h3 data-i18n="f1t">Cari dan saring obat</h3><p data-i18n="f1d">Ketik nama, kode, atau kandungan; tabel langsung tersaring. Saring juga menurut jenis (kapsul, tablet, cair) atau kategori. Stok di bawah 20 diberi tanda Menipis.</p></div>
+        <div class="feature"><i class="fas fa-shopping-cart" aria-hidden="true"></i><h3 data-i18n="f2t">Beli obat (pelanggan)</h3><p data-i18n="f2d">Pilih kode obat dan jumlah, total harga dihitung otomatis, stok diperiksa sebelum transaksi dicatat. Di demo ini pembayaran hanya simulasi.</p></div>
+        <div class="feature"><i class="fas fa-clipboard-list" aria-hidden="true"></i><h3 data-i18n="f3t">Kelola data (admin)</h3><p data-i18n="f3d">Tambah, ubah, dan hapus obat, transaksi, serta pengguna. Menghapus transaksi mengembalikan stok obatnya.</p></div>
+      </div>
+    </section>
+    <section class="founders-section" id="team">
+      <h2 class="section-title" data-i18n="teamTitle">Tim pendiri</h2>
+      <div class="founders-grid">
+        <div class="founder-card"><img src="app/img/founder-febri.jpg" alt="Febrianggi Caesar Immanuel" class="founder-image" loading="lazy"><h3 class="founder-name">Febrianggi Caesar Immanuel</h3><p>Vanitas vanitatum. Et omnia vanitas.</p></div>
+        <div class="founder-card"><img src="app/img/founder-fadhli.jpg" alt="Muhamad Fadhli Alfarizi" class="founder-image" loading="lazy"><h3 class="founder-name">Muhamad Fadhli Alfarizi</h3><p>bonjour.</p></div>
+        <div class="founder-card"><img src="app/img/founder-grego.jpg" alt="Gregorius Adiyatma Pradana" class="founder-image" loading="lazy"><h3 class="founder-name">Gregorius Adiyatma Pradana</h3><p>Safe choices never made history.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="footer-section"><h3 data-i18n="contactTitle">Kontak</h3>
+      <div class="contact-info"><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span data-i18n="address">Alamat contoh, Indonesia</span></div>
+      <div class="contact-info"><i class="fas fa-envelope" aria-hidden="true"></i><span>info@gfffarma.example</span></div></div>
+    <div class="footer-section"><h3 data-i18n="hoursTitle">Jam operasional</h3><p data-i18n="h1">Senin - Jumat: 08.00 - 21.00</p><p data-i18n="h2">Sabtu: 08.00 - 18.00</p><p data-i18n="h3">Minggu: 09.00 - 15.00</p></div>
+  </footer>
+</div>
 
 <div id="auth">
-  <div class="auth-card">
-    <h1>GFF Farma</h1>
-    <p class="sub" id="authSub">Masuk untuk melihat database obat</p>
-    <form id="loginForm">
-      <div class="form-group"><label for="lu">Username</label><input id="lu" autocomplete="username" required></div>
-      <div class="form-group"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required></div>
-      <div class="auth-err" id="loginErr"></div>
-      <button class="btn-submit" type="submit">Masuk</button>
-    </form>
-    <form id="signForm" hidden>
-      <div class="form-group"><label for="su">Username</label><input id="su" required></div>
-      <div class="form-group"><label for="sn">Nama lengkap</label><input id="sn" required></div>
-      <div class="form-group"><label for="st">Telepon</label><input id="st" required></div>
-      <div class="form-group"><label for="sp">Password</label><input id="sp" type="password" required></div>
-      <div class="auth-err" id="signErr"></div>
-      <button class="btn-submit" type="submit">Daftar</button>
-    </form>
-    <div class="auth-switch"><span id="swTxt">Belum punya akun?</span> <a id="swLink">Daftar</a></div>
-    <div class="cred" id="cred">Akun demo:<br>
-      Pelanggan: <b>demo</b> / <b>demo123</b> <button type="button" data-u="demo" data-p="demo123">Isi otomatis</button><br>
-      Admin: <b>admin</b> / <b>admin123</b> <button type="button" data-u="admin" data-p="admin123">Isi otomatis</button></div>
+  <div class="auth-wrap">
+    <a href="#" class="back-link" id="backHome" data-i18n="backHome">← Kembali ke beranda</a>
+    <div class="auth-card">
+      <div class="auth-brand"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8e5da"/><g transform="rotate(-40 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fffdf8" stroke="#2f3b20" stroke-width="1.6"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#3f4f2a"/></g></svg><h1>GFF Farma</h1></div>
+      <p class="sub" id="authSub"></p>
+      <form id="loginForm">
+        <div class="form-group"><label for="lu">Username</label><input id="lu" autocomplete="username" required></div>
+        <div class="form-group"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required></div>
+        <div class="auth-err" id="loginErr"></div>
+        <button class="btn-submit" type="submit" data-i18n="login">Masuk</button>
+      </form>
+      <form id="signForm" hidden>
+        <div class="form-group"><label for="su">Username</label><input id="su" required></div>
+        <div class="form-group"><label for="sn" data-i18n="fullName">Nama lengkap</label><input id="sn" required></div>
+        <div class="form-group"><label for="st" data-i18n="phone">Telepon</label><input id="st" required></div>
+        <div class="form-group"><label for="sp">Password</label><input id="sp" type="password" required></div>
+        <div class="auth-err" id="signErr"></div>
+        <button class="btn-submit" type="submit" data-i18n="signup">Daftar</button>
+      </form>
+      <div class="auth-switch"><span id="swTxt"></span> <a id="swLink" href="#"></a></div>
+      <div class="cred" id="cred"><span data-i18n="demoAccounts">Akun demo:</span><br>
+        <span data-i18n="customer">Pelanggan</span>: <b>demo</b> / <b>demo123</b> <button type="button" data-u="demo" data-p="demo123" data-i18n="autofill">Isi otomatis</button><br>
+        Admin: <b>admin</b> / <b>admin123</b> <button type="button" data-u="admin" data-p="admin123" data-i18n="autofill">Isi otomatis</button></div>
+    </div>
   </div>
 </div>
 
 <div id="app">
   <header>
     <div class="header-left">
-      <button class="sidebar-toggle" id="sidebarToggle"><div class="hamburger"><div class="line"></div><div class="line"></div><div class="line"></div></div></button>
-      <a href="#heroSection" class="logo-link" style="display:flex;align-items:center;text-decoration:none;color:white"><i class="fas fa-clinic-medical" style="font-size:34px"></i><h1 style="margin-left:16px">GFF Farma</h1></a>
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" data-i18n-aria="menuL" aria-label="Buka atau tutup menu" aria-controls="sidebar" aria-expanded="true"><div class="hamburger"><div class="line"></div><div class="line"></div><div class="line"></div></div></button>
+      <a href="#" class="logo-link go-home"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#e8e5da"/><g transform="rotate(-40 16 16)"><rect x="6" y="11.5" width="20" height="9" rx="4.5" fill="#fffdf8" stroke="#2f3b20" stroke-width="1.6"/><path d="M16 11.5h5.5a4.5 4.5 0 0 1 0 9H16z" fill="#3f4f2a"/></g></svg><h1>GFF Farma</h1></a>
     </div>
     <nav>
-      <a href="#heroSection" class="nav-link">Home</a>
-      <a href="#foundersSection" class="nav-link">Tentang</a>
-      <a href="#medicineTableSection" class="nav-link">Tabel</a>
-      <a href="#footer" class="nav-link">Kontak</a>
-      <a href="#" class="nav-link" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      <a href="#" class="nav-link go-home" data-i18n="navHome">Beranda</a>
+      <a href="#" class="nav-link" id="logoutLink" data-i18n-aria="logout" aria-label="Keluar"><i class="fas fa-sign-out-alt" aria-hidden="true"></i> <span data-i18n="logout">Keluar</span></a>
     </nav>
   </header>
   <div class="main-content">
     <div class="sidebar" id="sidebar">
-      <div class="sidebar-header"><span>Menu</span><button type="button" class="theme-btn" id="themeToggle" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle Dark Mode"><span class="theme-icons" aria-hidden="true"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span></button></div>
       <div class="sidebar-content">
-        <h3>Database Tables</h3>
+        <h3 data-i18n="sbTables">Tabel database</h3>
         <ul id="tblMenu"></ul>
-        <h3>Navigasi Obat</h3>
+        <h3 data-i18n="sbForms">Jenis obat</h3>
         <ul>
-          <li><a data-f="all" class="filter-link"><i class="fas fa-tablets"></i> Semua Obat</a></li>
-          <li><a data-f="kapsul" class="filter-link"><i class="fas fa-capsules"></i> Kapsul</a></li>
-          <li><a data-f="tablet" class="filter-link"><i class="fas fa-pills"></i> Tablet</a></li>
-          <li><a data-f="suntik" class="filter-link"><i class="fas fa-syringe"></i> Suntik</a></li>
-          <li><a data-f="cair" class="filter-link"><i class="fas fa-thermometer"></i> Obat Cair</a></li>
+          <li><a href="#medicineTableSection" data-f="all" class="filter-link"><i class="fas fa-tablets"></i> <span data-i18n="allMeds">Semua obat</span></a></li>
+          <li><a href="#medicineTableSection" data-f="kapsul" class="filter-link"><i class="fas fa-capsules"></i> <span data-i18n="j_Kapsul">Kapsul</span></a></li>
+          <li><a href="#medicineTableSection" data-f="tablet" class="filter-link"><i class="fas fa-pills"></i> <span data-i18n="j_Tablet">Tablet</span></a></li>
+          <li><a href="#medicineTableSection" data-f="suntik" class="filter-link"><i class="fas fa-syringe"></i> <span data-i18n="j_Suntik">Suntik</span></a></li>
+          <li><a href="#medicineTableSection" data-f="cair" class="filter-link"><i class="fas fa-prescription-bottle"></i> <span data-i18n="j_Cair">Cair</span></a></li>
         </ul>
-        <h3>Kategori</h3>
+        <h3 data-i18n="sbCats">Kategori</h3>
         <ul id="katMenu"></ul>
       </div>
     </div>
+    <div class="sb-backdrop" id="sbBackdrop"></div>
     <div class="container" id="mainContainer">
-      <section class="hero" id="heroSection">
-        <div class="hero-content">
-          <h1 id="hello"></h1>
-          <h2>Database GFF Farma<br>est. 2025</h2>
-          <p>ad veritatem per caritatem</p>
-          <a href="#" class="discover-btn" id="discover">Discover More</a>
-        </div>
-      </section>
-      <section class="founders-section" id="foundersSection">
-        <h2>Our Founders</h2>
-        <div class="founders-grid">
-          <div class="founder-card"><img src="app/img/founder-febri.jpg" alt="Febrianggi Caesar Immanuel" class="founder-image" loading="lazy"><h3 class="founder-name">Febrianggi Caesar Immanuel</h3><p>Vanitas vanitatum. Et omnia vanitas.</p></div>
-          <div class="founder-card"><img src="app/img/founder-fadhli.jpg" alt="Muhamad Fadhli Alfarizi" class="founder-image" loading="lazy"><h3 class="founder-name">Muhamad Fadhli Alfarizi</h3><p>bonjour.</p></div>
-          <div class="founder-card"><img src="app/img/founder-grego.jpg" alt="Gregorius Adiyatma Pradana" class="founder-image" loading="lazy"><h3 class="founder-name">Gregorius Adiyatma Pradana</h3><p>Safe choices never made history.</p></div>
-        </div>
-      </section>
+      <div class="app-intro"><h2 id="hello"></h2><p id="helloSub"></p></div>
       <div class="content-wrapper" id="medicineTableSection">
         <div class="search-container">
-          <form class="search-form" id="searchForm"><input type="text" id="searchInput" placeholder="Cari data..."><button type="submit"><i class="fas fa-search"></i> Cari</button></form>
-          <button id="openPurchase" class="btn-add" type="button"><i class="fas fa-shopping-cart"></i> Beli Obat</button>
-          <button id="addMed" class="btn-add" type="button"><i class="fas fa-plus"></i> Tambah Obat</button>
+          <form class="search-form" id="searchForm" role="search"><label class="sr-only" for="searchInput" data-i18n="searchL">Cari data</label><input type="search" id="searchInput" data-i18n-ph="searchPh" placeholder="Cari nama, kode, atau kandungan" autocomplete="off"><button type="submit" class="btn-cancel"><i class="fas fa-search" aria-hidden="true"></i> <span data-i18n="search">Cari</span></button></form>
+          <button id="openPurchase" class="btn-add" type="button"><i class="fas fa-shopping-cart" aria-hidden="true"></i> <span data-i18n="buy">Beli obat</span></button>
+          <button id="addMed" class="btn-add" type="button"><i class="fas fa-plus" aria-hidden="true"></i> <span data-i18n="addMed">Tambah obat</span></button>
         </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
         <div class="table-wrap"><table id="theTable"></table></div>
       </div>
     </div>
   </div>
-  <footer id="footer">
-    <div class="footer-section"><h3>Kontak Kami</h3>
-      <div class="contact-info"><i class="fas fa-map-marker-alt"></i><span>Alamat contoh, Indonesia</span></div>
-      <div class="contact-info"><i class="fas fa-phone"></i><span>(081) 234567890</span></div>
-      <div class="contact-info"><i class="fas fa-envelope"></i><span>info@gfffarma.example</span></div></div>
-    <div class="footer-section"><h3>Jam Operasional</h3><p>Senin - Jumat: 08.00 - 21.00</p><p>Sabtu: 08.00 - 18.00</p><p>Minggu: 09.00 - 15.00</p></div>
-    <div class="footer-section"><h3>Media Sosial</h3><div class="social-links"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-whatsapp"></i></a></div><p>Ikuti kami untuk info terbaru dan promo</p></div>
-  </footer>
 </div>
 
-<div id="purchaseModal" class="modal"><div class="modal-content">
-  <div class="modal-header"><h3>Form Pembelian Obat</h3><span class="close-modal">&times;</span></div>
+<div id="purchaseModal" class="modal"><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-header"><h3 id="pmTitle" data-i18n="buyTitle">Form pembelian obat</h3><button type="button" class="close-modal" data-i18n-aria="close" aria-label="Tutup">&times;</button></div>
   <div class="modal-body"><form id="purchaseForm">
-    <div class="form-group"><label for="pk">Kode Obat</label><input id="pk" list="kodeList" required autocomplete="off"><datalist id="kodeList"></datalist></div>
-    <div class="form-group"><label for="pn">Nama Obat</label><input id="pn" readonly></div>
-    <div class="form-group"><label for="ph">Harga Satuan</label><input id="ph" readonly></div>
-    <div class="form-group"><label for="pj">Jumlah</label><input id="pj" type="number" min="1" required></div>
-    <div class="form-group"><label for="pt">Total Harga</label><input id="pt" readonly></div>
+    <div class="form-group"><label for="pk" data-i18n="code">Kode obat</label><input id="pk" list="kodeList" required autocomplete="off"><datalist id="kodeList"></datalist></div>
+    <div class="form-group"><label for="pn" data-i18n="name">Nama obat</label><input id="pn" readonly></div>
+    <div class="form-group"><label for="ph" data-i18n="unitPrice">Harga satuan</label><input id="ph" readonly></div>
+    <div class="form-group"><label for="pj" data-i18n="qty">Jumlah</label><input id="pj" type="number" min="1" required></div>
+    <div class="form-group"><label for="pt" data-i18n="totalPrice">Total harga</label><input id="pt" readonly></div>
     <div class="auth-err" id="purchErr"></div>
-    <div class="modal-footer"><button type="button" class="btn-cancel">Batal</button><button type="submit" class="btn-submit">Proses Pembelian</button></div>
+    <div class="modal-footer"><button type="button" class="btn-cancel" data-i18n="cancel">Batal</button><button type="submit" class="btn-submit" data-i18n="processBuy">Proses pembelian</button></div>
   </form></div></div></div>
-<div id="paymentModal" class="modal confirmation-modal"><div class="modal-content">
-  <div class="modal-header"><h3>Instruksi Pembayaran</h3></div>
+<div id="paymentModal" class="modal confirmation-modal"><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="modal-header"><h3 id="payTitle" data-i18n="payTitle">Instruksi pembayaran</h3></div>
   <div class="modal-body"><p id="payTxt"></p></div>
-  <div class="confirmation-buttons"><button type="button" class="btn-submit" id="confirmPay">Saya Sudah Bayar</button></div></div></div>
-<div id="repurchaseModal" class="modal confirmation-modal"><div class="modal-content">
-  <div class="modal-header"><h3>Pembelian Berhasil</h3></div>
-  <div class="modal-body"><p>Pesanan Anda sedang diproses. Apakah ingin membeli lagi?</p></div>
-  <div class="confirmation-buttons"><button type="button" class="btn-submit" id="yesAgain">Ya</button><button type="button" class="btn-cancel" id="noAgain">Tidak</button></div></div></div>
-<div id="formModal" class="modal"><div class="modal-content">
-  <div class="modal-header"><h3 id="fmTitle"></h3><span class="close-modal">&times;</span></div>
+  <div class="confirmation-buttons"><button type="button" class="btn-submit" id="confirmPay" data-i18n="paid">Saya sudah bayar</button></div></div></div>
+<div id="repurchaseModal" class="modal confirmation-modal"><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="rpTitle">
+  <div class="modal-header"><h3 id="rpTitle" data-i18n="doneTitle">Pembelian berhasil</h3></div>
+  <div class="modal-body"><p data-i18n="doneTxt">Pesanan sedang diproses. Ingin membeli lagi?</p></div>
+  <div class="confirmation-buttons"><button type="button" class="btn-submit" id="yesAgain" data-i18n="yes">Ya</button><button type="button" class="btn-cancel" id="noAgain" data-i18n="no">Tidak</button></div></div></div>
+<div id="formModal" class="modal"><div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+  <div class="modal-header"><h3 id="fmTitle"></h3><button type="button" class="close-modal" data-i18n-aria="close" aria-label="Tutup">&times;</button></div>
   <div class="modal-body"><form id="fmForm"><div id="fmFields"></div><div class="auth-err" id="fmErr"></div>
-    <div class="modal-footer"><button type="button" class="btn-cancel">Batal</button><button type="submit" class="btn-submit">Simpan</button></div></form></div></div></div>
-<div class="toast" id="toast"></div>
+    <div class="modal-footer"><button type="button" class="btn-cancel" data-i18n="cancel">Batal</button><button type="submit" class="btn-submit" data-i18n="save">Simpan</button></div></form></div></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const SEED={"obat": [{"kode": "001", "nama": "Intunal", "harga": 5000, "jenis": "Tablet", "ket": "Tidak perlu resep", "gambar": "https://d3bbrrd0qs69m4.cloudfront.net/images/product/apotek_online_k24klik_20201222093945359225_INTUNAL-KAP.jpg", "kand": "Paracetamol, Phenylpropanolamine, Guaifenesin", "kat": "Flu & Batuk", "stok": 151}, {"kode": "002", "nama": "Betadine 5ml", "harga": 8000, "jenis": "Cair", "ket": "Tidak perlu resep", "gambar": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRrD3Q34A5cRZPy_5tMR60X_aeI8GjyOfjqBmxQMs8nUCeGPSCG-azu6ZxUk-Y3knTXfYjBJw4QPKvm5c1O2yt6qQ2mvrZEpwVUXEiVAiRg5Th9GlOluNkE", "kand": "Povidone Iodine", "kat": "Luka luar", "stok": 49}, {"kode": "003", "nama": "Bodrex", "harga": 11500, "jenis": "Tablet", "ket": "Tidak perlu resep", "gambar": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTrbNl_3x8RMxL2E6AgEN2bERqUuZTwdxeoBeQSvQmL1B_OxY794DHEXrJbfJb07lMBnUEhe7SZissU9qBsMRstQomtlLuQIPkvFfbl4m7tHxMaWS4f3TSrqQ", "kand": "Paracetamol, Caffein", "kat": "Nyeri & Demam", "stok": 35}, {"kode": "004", "nama": "Amlodipine 5mg", "harga": 5500, "jenis": "Tablet", "ket": "Perlu resep", "gambar": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/medium/catalog-image/100/MTA-181812628/amlodipine_amlodipine_full01.jpg", "kand": "Diuretik Thiazide", "kat": "Jantung", "stok": 11}, {"kode": "005", "nama": "Zyrtec", "harga": 285000, "jenis": "Kapsul", "ket": "Perlu resep", "gambar": "https://dev.spirit.com.kw/storage/product/1145/1737033413_31_0.webp", "kand": "Cetirizine Dihydrochloride", "kat": "Alergi", "stok": 5}, {"kode": "006", "nama": "Tempra Forte", "harga": 50000, "jenis": "Cair", "ket": "Perlu resep", "gambar": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQ4KmTl3ImJMoizP4MfioQrap8pIE7vS9wCKujEJYIU_zDfTEfDjDnAKscuIXN5YNQkg-apNoARHzR-izh3_hQfqhriTBK3u7aOdewKOh3_0qaJN3LvURGm", "kand": "Paracetamol", "kat": "Nyeri & Demam", "stok": 9}, {"kode": "007", "nama": "Panadol", "harga": 13000, "jenis": "Tablet", "ket": "Tidak perlu resep", "gambar": "https://d2qjkwm11akmwu.cloudfront.net/products/695343_19-11-2024_13-42-19.png", "kand": "Paracetamol", "kat": "Nyeri & Demam", "stok": 37}, {"kode": "008", "nama": "Cetirizine", "harga": 55500, "jenis": "Tablet", "ket": "Perlu resep", "gambar": "https://d3bbrrd0qs69m4.cloudfront.net/images/product/apotek_online_k24klik_20230406105349359225_CETIRIZINE-KF.png", "kand": "Hydrochloride", "kat": "Alergi", "stok": 17}, {"kode": "009", "nama": "OBH Combi", "harga": 16000, "jenis": "Cair", "ket": "Tidak perlu resep", "gambar": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/104/MTA-96823535/obh_obat-batuk-obh-combi-reguler-100ml_full01.jpg", "kand": "Succus Liquiritiae, Paracetamol, Ammonium Chloride", "kat": "Flu & Batuk", "stok": 54}, {"kode": "010", "nama": "Promag", "harga": 9000, "jenis": "Tablet", "ket": "Tidak perlu resep", "gambar": "https://d3bbrrd0qs69m4.cloudfront.net/images/product/0101a0147.jpg", "kand": "Magnesium Hidroksida, Hydrotalcite", "kat": "Nyeri & Demam", "stok": 43}, {"kode": "011", "nama": "Ampicilin 500mg", "harga": 12500, "jenis": "Tablet", "ket": "Perlu resep", "gambar": "https://d3bbrrd0qs69m4.cloudfront.net/images/product/apotek_online_k24klik_201608180558471922_726-Ampicillin.jpg", "kand": "Ampicillin", "kat": "Antibiotik", "stok": 7}, {"kode": "012", "nama": "Clobazam", "harga": 30000, "jenis": "Tablet", "ket": "Perlu resep", "gambar": "https://kalbemed.com/storage/images/products/a3e4db7dec789c91465d604c62040956.jpg", "kand": "Clobazam", "kat": "Saraf", "stok": 0}], "users": [{"u": "admin", "nama": "Admin GFF", "tel": "0812-0000-0000", "pw": "admin123", "admin": true}, {"u": "demo", "nama": "Pelanggan Demo", "tel": "0812-0000-0001", "pw": "demo123", "admin": false}, {"u": "budi", "nama": "Budi Santoso", "tel": "0812-0000-0002", "pw": "demo123", "admin": false}, {"u": "siti", "nama": "Siti Rahma", "tel": "0812-0000-0003", "pw": "demo123", "admin": false}, {"u": "andi", "nama": "Andi Wijaya", "tel": "0812-0000-0004", "pw": "demo123", "admin": false}, {"u": "dewi", "nama": "Dewi Lestari", "tel": "0812-0000-0005", "pw": "demo123", "admin": false}, {"u": "rina", "nama": "Rina Putri", "tel": "0812-0000-0006", "pw": "demo123", "admin": false}, {"u": "agus", "nama": "Agus Pratama", "tel": "0812-0000-0007", "pw": "demo123", "admin": false}, {"u": "maya", "nama": "Maya Sari", "tel": "0812-0000-0008", "pw": "demo123", "admin": false}, {"u": "dimas", "nama": "Dimas Prakoso", "tel": "0812-0000-0009", "pw": "demo123", "admin": false}, {"u": "nadia", "nama": "Nadia Kusuma", "tel": "0812-0000-0010", "pw": "demo123", "admin": false}, {"u": "fajar", "nama": "Fajar Nugroho", "tel": "0812-0000-0011", "pw": "demo123", "admin": false}], "tr": [{"id": 3, "u": "nadia", "kode": "007", "jml": 1, "tgl": "2025-06-18"}, {"id": 4, "u": "andi", "kode": "001", "jml": 3, "tgl": "2025-06-18"}, {"id": 5, "u": "budi", "kode": "002", "jml": 15, "tgl": "2025-06-18"}, {"id": 6, "u": "budi", "kode": "003", "jml": 15, "tgl": "2025-06-18"}, {"id": 7, "u": "dewi", "kode": "003", "jml": 7, "tgl": "2025-06-18"}, {"id": 8, "u": "dewi", "kode": "006", "jml": 1, "tgl": "2025-06-18"}, {"id": 9, "u": "agus", "kode": "012", "jml": 1, "tgl": "2025-06-18"}, {"id": 10, "u": "agus", "kode": "007", "jml": 2, "tgl": "2025-06-18"}, {"id": 11, "u": "agus", "kode": "002", "jml": 1, "tgl": "2025-06-18"}, {"id": 12, "u": "maya", "kode": "002", "jml": 21, "tgl": "2025-06-18"}, {"id": 13, "u": "maya", "kode": "003", "jml": 7, "tgl": "2025-06-18"}, {"id": 14, "u": "maya", "kode": "009", "jml": 19, "tgl": "2025-06-18"}, {"id": 15, "u": "dimas", "kode": "011", "jml": 1, "tgl": "2025-06-18"}, {"id": 16, "u": "fajar", "kode": "008", "jml": 2, "tgl": "2025-06-18"}, {"id": 17, "u": "fajar", "kode": "002", "jml": 1, "tgl": "2025-06-18"}, {"id": 18, "u": "rina", "kode": "001", "jml": 1, "tgl": "2025-06-19"}, {"id": 19, "u": "rina", "kode": "009", "jml": 2, "tgl": "2025-06-19"}, {"id": 20, "u": "rina", "kode": "003", "jml": 1, "tgl": "2025-06-19"}, {"id": 21, "u": "rina", "kode": "002", "jml": 3, "tgl": "2025-06-19"}, {"id": 22, "u": "siti", "kode": "004", "jml": 1, "tgl": "2025-06-19"}, {"id": 23, "u": "siti", "kode": "008", "jml": 1, "tgl": "2025-06-19"}], "nextTr": 24};
+/* ---------- language ---------- */
+const I18N={
+id:{demoNote:'Versi demo. Data hanya tersimpan di browser kamu dan tidak dikirim ke server mana pun.',reset:'Reset data demo',fullVersion:'Lihat versi lengkap (PHP dan MySQL)',langL:'Bahasa',themeL:'Mode gelap',
+navFeatures:'Fitur',navTeam:'Tim',navContact:'Kontak',enterShort:'Masuk',openDb:'Buka database',kicker:'Database apotek GFF Farma, est. 2025',heroTitle:'Cari obat, cek stok, dan catat pembelian di satu tempat',
+heroLead:'Daftar obat lengkap dengan kandungan, kategori, harga, dan stok. Pelanggan bisa membeli, admin mengelola obat, transaksi, dan pengguna.',enterDb:'Buka database obat',seeFeatures:'Lihat fitur',
+featTitle:'Yang bisa dilakukan di database ini',f1t:'Cari dan saring obat',f1d:'Ketik nama, kode, atau kandungan; tabel langsung tersaring. Saring juga menurut jenis (kapsul, tablet, cair) atau kategori. Stok di bawah 20 diberi tanda Menipis.',
+f2t:'Beli obat (pelanggan)',f2d:'Pilih kode obat dan jumlah, total harga dihitung otomatis, stok diperiksa sebelum transaksi dicatat. Di demo ini pembayaran hanya simulasi.',
+f3t:'Kelola data (admin)',f3d:'Tambah, ubah, dan hapus obat, transaksi, serta pengguna. Menghapus transaksi mengembalikan stok obatnya.',teamTitle:'Tim pendiri',
+contactTitle:'Kontak',address:'Alamat contoh, Indonesia',hoursTitle:'Jam operasional',h1:'Senin - Jumat: 08.00 - 21.00',h2:'Sabtu: 08.00 - 18.00',h3:'Minggu: 09.00 - 15.00',
+backHome:'← Kembali ke beranda',login:'Masuk',signup:'Daftar',fullName:'Nama lengkap',phone:'Telepon',demoAccounts:'Akun demo:',customer:'Pelanggan',autofill:'Isi otomatis',
+subLogin:'Masuk untuk membuka database obat',subSign:'Buat akun pelanggan baru',noAcc:'Belum punya akun?',haveAcc:'Sudah punya akun?',
+errUser:'Username tidak ditemukan',errPw:'Password salah',errTaken:'Username sudah dipakai',accMade:'Akun dibuat. Silakan masuk.',
+menuL:'Buka atau tutup menu',navHome:'Beranda',logout:'Keluar',sbTables:'Tabel database',sbForms:'Jenis obat',sbCats:'Kategori',allMeds:'Semua obat',
+searchL:'Cari data',searchPh:'Cari nama, kode, atau kandungan',search:'Cari',buy:'Beli obat',addMed:'Tambah obat',hello:'Halo, {n}',
+helloCust:'Cari obat di tabel atau tekan Beli obat untuk memesan.',helloAdmin:'Kamu masuk sebagai admin: kelola obat, transaksi, dan pengguna dari menu samping.',
+tMed:'Daftar obat',tTr:'Transaksi',tUser:'Pengguna',rows:'{n} baris',matching:' cocok dengan "{q}"',empty:'Tidak ada data',
+buyTitle:'Form pembelian obat',code:'Kode obat',name:'Nama obat',unitPrice:'Harga satuan',qty:'Jumlah',totalPrice:'Total harga',cancel:'Batal',processBuy:'Proses pembelian',close:'Tutup',
+payTitle:'Instruksi pembayaran',paid:'Saya sudah bayar',doneTitle:'Pembelian berhasil',doneTxt:'Pesanan sedang diproses. Ingin membeli lagi?',yes:'Ya',no:'Tidak',save:'Simpan',
+payTxt:'Total yang harus dibayar: {t} untuk {j} × {n}. Ini simulasi: tidak ada uang yang dikirim. Tekan tombol di bawah untuk mencatat transaksi.',
+eNoMed:'Obat tidak ditemukan',eQty:'Jumlah tidak valid',eOut:'Stok habis',eLow:'Stok tidak mencukupi',stockChanged:'Stok berubah, pembelian dibatalkan',resetDone:'Data demo dikembalikan ke awal',
+fAdd:'Tambah obat',fEditMed:'Edit obat',fEditTr:'Edit transaksi',fEditUser:'Edit pengguna',stock:'Stok',price:'Harga',form:'Jenis',note:'Keterangan',img:'URL gambar (opsional)',ingr:'Kandungan',cat:'Kategori',
+date:'Tanggal',codeTaken:'Kode obat sudah ada',medUsed:'Obat ini dipakai di transaksi, hapus transaksinya dulu',userUsed:'Pengguna ini punya transaksi, hapus transaksinya dulu',confirmDel:'Yakin ingin menghapus?',
+custName:'Nama pelanggan',total:'Total',action:'Aksi',picture:'Gambar',role:'Peran',edit:'Edit',del:'Hapus',out:'Habis',lowBadge:'Menipis',admin:'Admin',
+j_Tablet:'Tablet',j_Kapsul:'Kapsul',j_Suntik:'Suntik',j_Cair:'Cair',j_Salep:'Salep'},
+en:{demoNote:'Demo version. Data stays in your browser and is never sent to a server.',reset:'Reset demo data',fullVersion:'See the full version (PHP and MySQL)',langL:'Language',themeL:'Dark mode',
+navFeatures:'Features',navTeam:'Team',navContact:'Contact',enterShort:'Sign in',openDb:'Open database',kicker:'GFF Farma pharmacy database, est. 2025',heroTitle:'Find medicines, check stock, and record purchases in one place',
+heroLead:'A medicine list with ingredients, categories, prices, and stock. Customers can buy; admins manage medicines, transactions, and users.',enterDb:'Open the medicine database',seeFeatures:'See the features',
+featTitle:'What you can do in this database',f1t:'Search and filter medicines',f1d:'Type a name, code, or ingredient and the table filters as you type. Filter by form (capsule, tablet, liquid) or category. Stock below 20 is marked Low.',
+f2t:'Buy medicine (customers)',f2d:'Pick a medicine code and a quantity; the total is calculated for you and the stock is checked before the transaction is recorded. Payment in this demo is a simulation.',
+f3t:'Manage data (admins)',f3d:'Add, edit, and delete medicines, transactions, and users. Deleting a transaction returns its stock.',teamTitle:'Founding team',
+contactTitle:'Contact',address:'Sample address, Indonesia',hoursTitle:'Opening hours',h1:'Monday - Friday: 08:00 - 21:00',h2:'Saturday: 08:00 - 18:00',h3:'Sunday: 09:00 - 15:00',
+backHome:'← Back to the home page',login:'Sign in',signup:'Sign up',fullName:'Full name',phone:'Phone',demoAccounts:'Demo accounts:',customer:'Customer',autofill:'Fill in',
+subLogin:'Sign in to open the medicine database',subSign:'Create a new customer account',noAcc:'No account yet?',haveAcc:'Already have an account?',
+errUser:'Username not found',errPw:'Wrong password',errTaken:'Username already taken',accMade:'Account created. Please sign in.',
+menuL:'Open or close the menu',navHome:'Home',logout:'Sign out',sbTables:'Database tables',sbForms:'Medicine form',sbCats:'Categories',allMeds:'All medicines',
+searchL:'Search data',searchPh:'Search by name, code, or ingredient',search:'Search',buy:'Buy medicine',addMed:'Add medicine',hello:'Hello, {n}',
+helloCust:'Search the table or press Buy medicine to order.',helloAdmin:'You are signed in as admin: manage medicines, transactions, and users from the side menu.',
+tMed:'Medicines',tTr:'Transactions',tUser:'Users',rows:'{n} rows',matching:' matching "{q}"',empty:'No data',
+buyTitle:'Purchase form',code:'Medicine code',name:'Medicine name',unitPrice:'Unit price',qty:'Quantity',totalPrice:'Total price',cancel:'Cancel',processBuy:'Place order',close:'Close',
+payTitle:'Payment instructions',paid:'I have paid',doneTitle:'Purchase complete',doneTxt:'Your order is being processed. Buy something else?',yes:'Yes',no:'No',save:'Save',
+payTxt:'Amount to pay: {t} for {j} × {n}. This is a simulation: no money is sent. Press the button below to record the transaction.',
+eNoMed:'Medicine not found',eQty:'Invalid quantity',eOut:'Out of stock',eLow:'Not enough stock',stockChanged:'Stock changed, the purchase was cancelled',resetDone:'Demo data restored',
+fAdd:'Add medicine',fEditMed:'Edit medicine',fEditTr:'Edit transaction',fEditUser:'Edit user',stock:'Stock',price:'Price',form:'Form',note:'Note',img:'Image URL (optional)',ingr:'Ingredients',cat:'Category',
+date:'Date',codeTaken:'That medicine code already exists',medUsed:'This medicine is used in transactions; delete those transactions first',userUsed:'This user has transactions; delete those transactions first',confirmDel:'Delete this item?',
+custName:'Customer name',total:'Total',action:'Actions',picture:'Picture',role:'Role',edit:'Edit',del:'Delete',out:'Out',lowBadge:'Low',admin:'Admin',
+j_Tablet:'Tablet',j_Kapsul:'Capsule',j_Suntik:'Injection',j_Cair:'Liquid',j_Salep:'Ointment'}};
+/* data values are stored in Indonesian; these maps only change what is shown */
+const VAL_EN={'Perlu resep':'Prescription required','Tidak perlu resep':'No prescription needed','Alergi':'Allergy','Antibiotik':'Antibiotic','Flu & Batuk':'Flu & cough','Jantung':'Heart','Luka luar':'Wounds','Nyeri & Demam':'Pain & fever','Saraf':'Nervous system'};
+let lang;try{lang=localStorage.getItem('gff-lang')}catch(e){}
+if(!I18N[lang])lang=/^id/i.test(navigator.language)?'id':'en';
+const t=(k,v)=>{let s=I18N[lang][k]??I18N.id[k]??k;if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+const val=s=>lang==='en'?(I18N.en['j_'+s]||VAL_EN[s]||s):s;
+
 const KEY='gff-farma-demo-v1',rp=n=>'Rp '+Number(n).toLocaleString('id-ID'),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" rx="8" fill="#d9dbd8"/><g transform="rotate(-35 40 40)"><rect x="14" y="28" width="52" height="24" rx="12" fill="#fff" stroke="#4b5733" stroke-width="3"/><path d="M40 28h14a12 12 0 0 1 0 24H40z" fill="#4b5733"/></g></svg>');
@@ -977,114 +546,142 @@ let db=load(),me=null,view={table:'medicine',filter:'all',search:''};
 function fresh(){return JSON.parse(JSON.stringify(SEED))}
 function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
 const user=u=>db.users.find(x=>x.u===u),med=k=>db.obat.find(x=>x.kode===k);
 const isAdmin=()=>me&&me.admin;
 
-/* auth */
+/* ---------- views: landing first, then sign-in, then the database ---------- */
+let current='landing';
+function show(v,anchor){current=v;['landing','auth','app'].forEach(x=>$('#'+x).style.display=x===v?(x==='landing'?'block':'flex'):'none');
+  if(v==='app'){render();syncSbTop()}
+  if(anchor){const el=$(anchor);if(el)el.scrollIntoView()}else window.scrollTo(0,0)}
+function enterDb(e){if(e)e.preventDefault();if(me)show('app');else{authMode(false);show('auth');setTimeout(()=>$('#lu').focus(),30)}}
+$$('.enter-db').forEach(a=>a.onclick=enterDb);
+$$('.go-home').forEach(a=>a.onclick=e=>{e.preventDefault();show('landing')});
+$('#backHome').onclick=e=>{e.preventDefault();show('landing')};
+$$('#landing nav a[href^="#"]:not(.enter-db), #landing .ghost-btn').forEach(a=>a.onclick=e=>{e.preventDefault();const el=$(a.getAttribute('href'));if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+/* ---------- auth ---------- */
 let signMode=false;
-function authMode(m){signMode=m;$('#loginForm').hidden=m;$('#signForm').hidden=!m;$('#authSub').textContent=m?'Buat akun pelanggan baru':'Masuk untuk melihat database obat';$('#swTxt').textContent=m?'Sudah punya akun?':'Belum punya akun?';$('#swLink').textContent=m?'Masuk':'Daftar';$('#cred').hidden=m}
-$('#swLink').onclick=()=>authMode(!signMode);
+function authMode(m){signMode=m;$('#loginForm').hidden=m;$('#signForm').hidden=!m;$('#authSub').textContent=t(m?'subSign':'subLogin');$('#swTxt').textContent=t(m?'haveAcc':'noAcc');$('#swLink').textContent=t(m?'login':'signup');$('#cred').hidden=m;$('#loginErr').textContent=$('#signErr').textContent=''}
+$('#swLink').onclick=e=>{e.preventDefault();authMode(!signMode)};
 $$('#cred button').forEach(b=>b.onclick=()=>{$('#lu').value=b.dataset.u;$('#lp').value=b.dataset.p});
 $('#loginForm').onsubmit=e=>{e.preventDefault();const u=user($('#lu').value.trim());
-  if(!u)return $('#loginErr').textContent='Username tidak ditemukan';
-  if(u.pw!==$('#lp').value)return $('#loginErr').textContent='Password salah';
-  $('#loginErr').textContent='';startSession(u.u)};
+  if(!u)return $('#loginErr').textContent=t('errUser');
+  if(u.pw!==$('#lp').value)return $('#loginErr').textContent=t('errPw');
+  $('#loginErr').textContent='';startSession(u.u);show('app')};
 $('#signForm').onsubmit=e=>{e.preventDefault();const u=$('#su').value.trim();
-  if(user(u))return $('#signErr').textContent='Username sudah dipakai';
+  if(user(u))return $('#signErr').textContent=t('errTaken');
   db.users.push({u,nama:$('#sn').value.trim(),tel:$('#st').value.trim(),pw:$('#sp').value,admin:false});save();
-  $('#signErr').textContent='';authMode(false);$('#lu').value=u;$('#lp').value='';toast('Akun dibuat. Silakan masuk.')};
+  $('#signErr').textContent='';authMode(false);$('#lu').value=u;$('#lp').value='';toast(t('accMade'))};
 function startSession(u){const x=user(u);me={u:x.u,nama:x.nama,admin:x.admin};try{sessionStorage.setItem('gff-me',u)}catch(e){}
-  $('#auth').style.display='none';$('#app').style.display='flex';view={table:'medicine',filter:'all',search:''};$('#searchInput').value='';
-  $('#hello').textContent='Hello, '+me.nama;render();syncSbTop();window.scrollTo(0,0)}
-$('#logoutLink').onclick=e=>{e.preventDefault();me=null;try{sessionStorage.removeItem('gff-me')}catch(e){}$('#app').style.display='none';$('#auth').style.display='flex';$('#lp').value=''};
-$('#resetDemo').onclick=()=>{db=fresh();save();if(me&&!user(me.u)){$('#logoutLink').click()}else if(me)render();toast('Data demo dikembalikan ke awal')};
+  view={table:'medicine',filter:'all',search:''};$('#searchInput').value='';greet();updateEnter()}
+function greet(){if(!me)return;$('#hello').textContent=t('hello',{n:me.nama});$('#helloSub').textContent=t(me.admin?'helloAdmin':'helloCust')}
+function updateEnter(){$$('#landing nav .enter-db').forEach(a=>a.textContent=t(me?'openDb':'enterShort'))}
+$('#logoutLink').onclick=e=>{e.preventDefault();me=null;try{sessionStorage.removeItem('gff-me')}catch(e){}$('#lp').value='';updateEnter();show('landing')};
+$('#resetDemo').onclick=()=>{db=fresh();save();if(me&&!user(me.u)){$('#logoutLink').click()}else if(me&&current==='app')render();toast(t('resetDone'))};
 
-/* sidebar, theme, scroll */
-const sb=$('#sidebar'),mc=$('#mainContainer'),ft=$('#footer');
-function syncSbTop(){const h=$('header');if(h)sb.style.top=Math.max(0,Math.round(h.getBoundingClientRect().bottom))+'px'}
+/* ---------- language switch ---------- */
+function applyLang(){document.documentElement.lang=lang;document.title=lang==='en'?'GFF Farma - Demo':'GFF Farma - Demo';
+  $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  $$('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  $$('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  authMode(signMode);greet();updateEnter();if(current==='app')render()}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('gff-lang',lang)}catch(e){}applyLang()});
+
+/* ---------- sidebar, theme ---------- */
+const sb=$('#sidebar'),mc=$('#mainContainer');
+function syncSbTop(){const h=$('#app header');if(h)sb.style.top=Math.max(0,Math.round(h.getBoundingClientRect().bottom))+'px'}
 window.addEventListener('scroll',syncSbTop,{passive:true});window.addEventListener('resize',syncSbTop);
-function setSb(c){sb.classList.toggle('collapsed',c);mc.classList.toggle('expanded',c);ft.classList.toggle('expanded',c)}
+function setSb(c){sb.classList.toggle('collapsed',c);$('#sidebarToggle').setAttribute('aria-expanded',String(!c));mc.classList.toggle('expanded',c)}
 $('#sidebarToggle').onclick=()=>{setSb(!sb.classList.contains('collapsed'));try{localStorage.setItem('gff-sb',sb.classList.contains('collapsed'))}catch(e){}};
 try{if(localStorage.getItem('gff-sb')==='true')setSb(true)}catch(e){}
-if(innerWidth<=768)setSb(true);
+const narrow=()=>innerWidth<=900;if(narrow())setSb(true);
+$('#sbBackdrop').onclick=()=>setSb(true);
 function theme(d){document.body.classList.toggle('dark-mode',d);$('#themeToggle').setAttribute('aria-pressed',String(d));try{localStorage.setItem('gff-dark',d)}catch(e){}}
 $('#themeToggle').onclick=()=>{const b=$('#themeToggle');theme(!document.body.classList.contains('dark-mode'));b.classList.remove('is-animating');void b.offsetWidth;b.classList.add('is-animating')};
 try{if(localStorage.getItem('gff-dark')==='true')theme(true)}catch(e){}
-$('#heroSection').style.backgroundImage="url('https://ihpl.llu.edu/sites/ihpl.llu.edu/files/field/image/GettyImages-1217730390.jpg'),linear-gradient(135deg,#3a4a34,#6a654f)";
-$('#discover').onclick=e=>{e.preventDefault();$('#foundersSection').scrollIntoView({behavior:'smooth'})};
-$$('.nav-link[href^="#"]').forEach(a=>{if(a.id==='logoutLink')return;a.onclick=e=>{e.preventDefault();const t=$(a.getAttribute('href'));if(t)scrollTo({top:t.getBoundingClientRect().top+pageYOffset-$('header').offsetHeight,behavior:'smooth'})}});
-document.addEventListener('error',e=>{const t=e.target;if(t.classList&&t.classList.contains('medicine-image')&&t.src!==PH)t.src=PH},true);
+$('#heroSection').style.backgroundImage="url('https://ihpl.llu.edu/sites/ihpl.llu.edu/files/field/image/GettyImages-1217730390.jpg')";
+document.addEventListener('error',e=>{const x=e.target;if(x.classList&&x.classList.contains('medicine-image')&&x.src!==PH)x.src=PH},true);
 
-/* modals */
-const open=id=>$(id).style.display='block',close=id=>$(id).style.display='none';
-$$('.close-modal,.btn-cancel').forEach(b=>b.onclick=()=>$$('.modal').forEach(m=>{if(m.id!=='paymentModal'&&m.id!=='repurchaseModal')m.style.display='none'}));
-$$('.modal').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m&&m.id!=='paymentModal'&&m.id!=='repurchaseModal')m.style.display='none'}));
+/* ---------- modals ---------- */
+let lastFocus=null;
+const open=id=>{lastFocus=document.activeElement;$(id).style.display='block';setTimeout(()=>{const f=$(id).querySelector('input:not([readonly]),select,textarea')||$(id).querySelector('.confirmation-buttons button,button');if(f)f.focus()},30)},close=id=>{$(id).style.display='none';if(lastFocus&&lastFocus.isConnected)lastFocus.focus()};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const m=$$('.modal').find(x=>x.style.display==='block');if(m&&m.id!=='paymentModal')close('#'+m.id);else if(!m&&narrow()&&!sb.classList.contains('collapsed'))setSb(true)});
+$$('.close-modal,.modal .btn-cancel').forEach(b=>b.onclick=()=>$$('.modal').forEach(m=>{if(m.id!=='paymentModal'&&m.id!=='repurchaseModal'&&m.style.display==='block')close('#'+m.id)}));
+$$('.modal').forEach(m=>m.addEventListener('mousedown',e=>{if(e.target===m&&m.id!=='paymentModal'&&m.id!=='repurchaseModal')close('#'+m.id)}));
 
-/* purchase */
+/* ---------- purchase ---------- */
 let pend=null;
 function fillPurchase(){const m=med($('#pk').value.trim());$('#pn').value=m?m.nama:'';$('#ph').value=m?rp(m.harga):'';const j=+$('#pj').value||0;$('#pt').value=m&&j?rp(m.harga*j):''}
 $('#openPurchase').onclick=()=>{$('#purchaseForm').reset();$('#purchErr').textContent='';$('#kodeList').innerHTML=db.obat.map(o=>'<option value="'+esc(o.kode)+'">'+esc(o.nama)+'</option>').join('');open('#purchaseModal')};
 $('#pk').oninput=fillPurchase;$('#pj').oninput=fillPurchase;
 $('#purchaseForm').onsubmit=e=>{e.preventDefault();const m=med($('#pk').value.trim()),j=Math.floor(+$('#pj').value);
-  if(!m)return $('#purchErr').textContent='Obat tidak ditemukan';if(j<1)return $('#purchErr').textContent='Jumlah tidak valid';
-  if(m.stok===0)return $('#purchErr').textContent='Stok habis';if(m.stok<j)return $('#purchErr').textContent='Stok tidak mencukupi';
-  pend={kode:m.kode,jml:j};$('#payTxt').textContent='Silakan lakukan pembayaran ke nomor 081234567890 sebesar '+rp(m.harga*j)+'. Apabila sudah melakukan pembayaran, silakan tunggu konfirmasi dari kami ya.';close('#purchaseModal');open('#paymentModal')};
-$('#confirmPay').onclick=()=>{const m=med(pend.kode);if(!m||m.stok<pend.jml){close('#paymentModal');return toast('Stok berubah, pembelian dibatalkan')}
-  m.stok-=pend.jml;db.tr.push({id:db.nextTr++,u:me.u,kode:pend.kode,jml:pend.jml,tgl:new Date().toISOString().slice(0,10)});save();pend=null;close('#paymentModal');open('#repurchaseModal');render()};
-$('#yesAgain').onclick=()=>{close('#repurchaseModal');$('#openPurchase').click()};$('#noAgain').onclick=()=>close('#repurchaseModal');
+  if(!m)return $('#purchErr').textContent=t('eNoMed');if(j<1)return $('#purchErr').textContent=t('eQty');
+  if(m.stok===0)return $('#purchErr').textContent=t('eOut');if(m.stok<j)return $('#purchErr').textContent=t('eLow');
+  pend={kode:m.kode,jml:j};$('#payTxt').textContent=t('payTxt',{t:rp(m.harga*j),j,n:m.nama});$('#purchaseModal').style.display='none';open('#paymentModal')};
+$('#confirmPay').onclick=()=>{const m=med(pend.kode);if(!m||m.stok<pend.jml){close('#paymentModal');return toast(t('stockChanged'))}
+  m.stok-=pend.jml;db.tr.push({id:db.nextTr++,u:me.u,kode:pend.kode,jml:pend.jml,tgl:new Date().toISOString().slice(0,10)});save();pend=null;$('#paymentModal').style.display='none';open('#repurchaseModal');render()};
+$('#yesAgain').onclick=()=>{$('#repurchaseModal').style.display='none';$('#openPurchase').click()};$('#noAgain').onclick=()=>close('#repurchaseModal');
 
-/* admin forms */
+/* ---------- admin forms ---------- */
 const JENIS=['Tablet','Kapsul','Suntik','Cair','Salep'];
 function openForm(title,fields,vals,onSave){$('#fmTitle').textContent=title;$('#fmErr').textContent='';
   $('#fmFields').innerHTML=fields.map(f=>{const v=vals[f.k]==null?'':vals[f.k],id='f_'+f.k,ro=f.ro?' readonly':'';let inp;
-    if(f.t==='select')inp='<select id="'+id+'">'+f.o.map(o=>'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>';
+    if(f.t==='select')inp='<select id="'+id+'">'+f.o.map(o=>'<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(f.show?f.show(o):o)+'</option>').join('')+'</select>';
     else if(f.t==='textarea')inp='<textarea id="'+id+'" rows="3">'+esc(v)+'</textarea>';
     else inp='<input id="'+id+'" type="'+(f.t||'text')+'" value="'+esc(v)+'"'+ro+(f.req?' required':'')+(f.min!=null?' min="'+f.min+'"':'')+'>';
     return '<div class="form-group"><label for="'+id+'">'+esc(f.l)+'</label>'+inp+'</div>'}).join('');
   $('#fmForm').onsubmit=e=>{e.preventDefault();const o={};fields.forEach(f=>o[f.k]=$('#f_'+f.k).value);const err=onSave(o);if(err)return $('#fmErr').textContent=err;save();close('#formModal');render()};open('#formModal')}
-const medFields=add=>[{k:'kode',l:'Kode Obat',req:1,ro:!add},{k:'nama',l:'Nama Obat',req:1},{k:'stok',l:'Stok',t:'number',min:0,req:1},{k:'harga',l:'Harga',t:'number',min:0,req:1},{k:'jenis',l:'Jenis',t:'select',o:JENIS},{k:'ket',l:'Keterangan',t:'textarea'},{k:'gambar',l:'URL gambar (opsional)'},{k:'kand',l:'Kandungan',req:1},{k:'kat',l:'Kategori',req:1}];
-$('#addMed').onclick=()=>openForm('Tambah Obat',medFields(true),{jenis:'Tablet'},o=>{o.kode=o.kode.trim();if(med(o.kode))return 'Kode obat sudah ada';db.obat.push({...o,stok:+o.stok,harga:+o.harga});});
-function editMed(k){const m=med(k);openForm('Edit Obat',medFields(false),m,o=>{Object.assign(m,o,{stok:+o.stok,harga:+o.harga,kode:k})})}
-function delMed(k){if(db.tr.some(t=>t.kode===k))return toast('Obat ini dipakai di transaksi, hapus transaksinya dulu');if(confirm('Yakin ingin menghapus?')){db.obat=db.obat.filter(o=>o.kode!==k);save();render()}}
-function editTr(id){const t=db.tr.find(x=>x.id===id);openForm('Edit Transaksi',[{k:'u',l:'Username',t:'select',o:db.users.map(x=>x.u)},{k:'kode',l:'Kode Obat',t:'select',o:db.obat.map(x=>x.kode)},{k:'jml',l:'Jumlah',t:'number',min:1,req:1},{k:'tgl',l:'Tanggal',t:'date',req:1}],t,o=>{Object.assign(t,{u:o.u,kode:o.kode,jml:+o.jml,tgl:o.tgl})})}
-function delTr(id){if(confirm('Yakin ingin menghapus?')){const t=db.tr.find(x=>x.id===id);if(t){const m=med(t.kode);if(m)m.stok+=t.jml}db.tr=db.tr.filter(x=>x.id!==id);save();render()}}
-function editUser(u){const x=user(u);openForm('Edit User',[{k:'u',l:'Username',ro:1},{k:'nama',l:'Nama Lengkap',req:1},{k:'tel',l:'Telepon',req:1},{k:'pw',l:'Password',req:1}],x,o=>{Object.assign(x,{nama:o.nama,tel:o.tel,pw:o.pw})})}
-function delUser(u){if(db.tr.some(t=>t.u===u))return toast('User ini punya transaksi, hapus transaksinya dulu');if(confirm('Yakin ingin menghapus?')){db.users=db.users.filter(x=>x.u!==u);save();render()}}
+const medFields=add=>[{k:'kode',l:t('code'),req:1,ro:!add},{k:'nama',l:t('name'),req:1},{k:'stok',l:t('stock'),t:'number',min:0,req:1},{k:'harga',l:t('price'),t:'number',min:0,req:1},{k:'jenis',l:t('form'),t:'select',o:JENIS,show:val},{k:'ket',l:t('note'),t:'textarea'},{k:'gambar',l:t('img')},{k:'kand',l:t('ingr'),req:1},{k:'kat',l:t('cat'),req:1}];
+$('#addMed').onclick=()=>openForm(t('fAdd'),medFields(true),{jenis:'Tablet'},o=>{o.kode=o.kode.trim();if(med(o.kode))return t('codeTaken');db.obat.push({...o,stok:+o.stok,harga:+o.harga});});
+function editMed(k){const m=med(k);openForm(t('fEditMed'),medFields(false),m,o=>{Object.assign(m,o,{stok:+o.stok,harga:+o.harga,kode:k})})}
+function delMed(k){if(db.tr.some(x=>x.kode===k))return toast(t('medUsed'));if(confirm(t('confirmDel'))){db.obat=db.obat.filter(o=>o.kode!==k);save();render()}}
+function editTr(id){const x=db.tr.find(r=>r.id===id);openForm(t('fEditTr'),[{k:'u',l:'Username',t:'select',o:db.users.map(r=>r.u)},{k:'kode',l:t('code'),t:'select',o:db.obat.map(r=>r.kode)},{k:'jml',l:t('qty'),t:'number',min:1,req:1},{k:'tgl',l:t('date'),t:'date',req:1}],x,o=>{Object.assign(x,{u:o.u,kode:o.kode,jml:+o.jml,tgl:o.tgl})})}
+function delTr(id){if(confirm(t('confirmDel'))){const x=db.tr.find(r=>r.id===id);if(x){const m=med(x.kode);if(m)m.stok+=x.jml}db.tr=db.tr.filter(r=>r.id!==id);save();render()}}
+function editUser(u){const x=user(u);openForm(t('fEditUser'),[{k:'u',l:'Username',ro:1},{k:'nama',l:t('fullName'),req:1},{k:'tel',l:t('phone'),req:1},{k:'pw',l:'Password',req:1}],x,o=>{Object.assign(x,{nama:o.nama,tel:o.tel,pw:o.pw})})}
+function delUser(u){if(db.tr.some(r=>r.u===u))return toast(t('userUsed'));if(confirm(t('confirmDel'))){db.users=db.users.filter(x=>x.u!==u);save();render()}}
 
-/* render */
-const KATICON={'Flu & Batuk':'head-side-cough','Nyeri & Demam':'tooth','Alergi':'allergies','Jantung':'heart'};
+/* ---------- render ---------- */
+const KATICON={'Flu & Batuk':'head-side-cough','Nyeri & Demam':'thermometer-half','Alergi':'allergies','Jantung':'heart'};
 $('#searchForm').onsubmit=e=>{e.preventDefault();view.search=$('#searchInput').value.trim();render()};
+let searchT;$('#searchInput').oninput=()=>{clearTimeout(searchT);searchT=setTimeout(()=>{view.search=$('#searchInput').value.trim();render()},160)};
 function side(){
-  const T=[['medicine','pills','Daftar Obat']];if(isAdmin())T.push(['transaction','receipt','Transaksi'],['customer','users','User']);
-  $('#tblMenu').innerHTML=T.map(t=>'<li><a data-t="'+t[0]+'" class="'+(view.table===t[0]?'active':'')+'"><i class="fas fa-'+t[1]+'"></i> '+t[2]+'</a></li>').join('');
+  const T=[['medicine','pills','tMed']];if(isAdmin())T.push(['transaction','receipt','tTr'],['customer','users','tUser']);
+  $('#tblMenu').innerHTML=T.map(x=>'<li><a href="#medicineTableSection" data-t="'+x[0]+'" class="'+(view.table===x[0]?'active':'')+'"><i class="fas fa-'+x[1]+'"></i> '+esc(t(x[2]))+'</a></li>').join('');
   const kats=[...new Set([...Object.keys(KATICON),...db.obat.map(o=>o.kat)])];
-  $('#katMenu').innerHTML=kats.map(k=>'<li><a data-f="'+esc(k)+'" class="filter-link"><i class="fas fa-'+(KATICON[k]||'notes-medical')+'"></i> '+esc(k)+'</a></li>').join('');
-  $$('#tblMenu a').forEach(a=>a.onclick=()=>{view.table=a.dataset.t;view.filter='all';view.search='';$('#searchInput').value='';render()});
-  $$('.filter-link').forEach(a=>{a.classList.toggle('active',view.table==='medicine'&&a.dataset.f===view.filter);a.onclick=()=>{view.table='medicine';view.filter=a.dataset.f;render();$('#medicineTableSection').scrollIntoView({behavior:'smooth'})}})}
+  $('#katMenu').innerHTML=kats.map(k=>'<li><a href="#medicineTableSection" data-f="'+esc(k)+'" class="filter-link"><i class="fas fa-'+(KATICON[k]||'notes-medical')+'"></i> '+esc(val(k))+'</a></li>').join('');
+  $$('#tblMenu a').forEach(a=>a.onclick=e=>{e.preventDefault();if(narrow())setSb(true);view.table=a.dataset.t;view.filter='all';view.search='';$('#searchInput').value='';render()});
+  $$('.filter-link').forEach(a=>{a.classList.toggle('active',view.table==='medicine'&&a.dataset.f===view.filter);a.onclick=e=>{e.preventDefault();if(narrow())setSb(true);view.table='medicine';view.filter=a.dataset.f;render();$('#medicineTableSection').scrollIntoView({behavior:'smooth'})}})}
 function match(vals){const q=view.search.toLowerCase();return !q||vals.some(v=>String(v).toLowerCase().includes(q))}
-function tbl(head,rows,empty){return '<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.join(''):'<tr><td class="empty" colspan="'+head.length+'">'+empty+'</td></tr>')+'</tbody>'}
+/* head: [label, numeric?] */
+function tbl(head,rows){$('#resultCount').textContent=t('rows',{n:rows.length})+(view.search?t('matching',{q:view.search}):'');return '<thead><tr>'+head.map(h=>'<th scope="col"'+(h[1]?' class="num"':'')+'>'+esc(h[0])+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.join(''):'<tr><td class="empty" colspan="'+head.length+'">'+esc(t('empty'))+'</td></tr>')+'</tbody>'}
+const actions=(kind,id,canDel=true)=>'<td class="row-actions"><button type="button" class="btn-edit" data-e="'+kind+'" data-id="'+esc(id)+'">'+esc(t('edit'))+'</button>'+(canDel?' <button type="button" class="btn-delete" data-d="'+kind+'" data-id="'+esc(id)+'">'+esc(t('del'))+'</button>':'')+'</td>';
 function render(){
+  if(!me)return;
   if(!isAdmin())view.table='medicine';side();
   $('#openPurchase').style.display=isAdmin()?'none':'';$('#addMed').style.display=isAdmin()&&view.table==='medicine'?'':'none';
   const ad=isAdmin();let h;
   if(view.table==='transaction'){
-    const rows=db.tr.slice().sort((a,b)=>a.id-b.id).map(t=>({t,u:user(t.u),m:med(t.kode)})).filter(r=>r.u&&r.m&&match([r.t.u,r.u.nama,r.t.kode,r.m.nama]))
-      .map(r=>'<tr><td>'+r.t.id+'</td><td>'+esc(r.t.u)+'</td><td>'+esc(r.u.nama)+'</td><td>'+esc(r.t.kode)+'</td><td>'+esc(r.m.nama)+'</td><td>'+esc(r.t.tgl)+'</td><td>'+r.t.jml+'</td><td>'+rp(r.m.harga)+'</td><td>'+rp(r.m.harga*r.t.jml)+'</td><td class="row-actions"><a class="btn-edit" data-e="tr" data-id="'+r.t.id+'">Edit</a> <a class="btn-delete" data-d="tr" data-id="'+r.t.id+'">Hapus</a></td></tr>');
-    h=tbl(['ID','Username','Nama Pelanggan','Kode Obat','Nama Obat','Tanggal','Jumlah','Harga Satuan','Total','Aksi'],rows,'Tidak ada data')}
+    const rows=db.tr.slice().sort((a,b)=>a.id-b.id).map(x=>({x,u:user(x.u),m:med(x.kode)})).filter(r=>r.u&&r.m&&match([r.x.u,r.u.nama,r.x.kode,r.m.nama]))
+      .map(r=>'<tr><td class="num">'+r.x.id+'</td><td>'+esc(r.x.u)+'</td><td>'+esc(r.u.nama)+'</td><td>'+esc(r.x.kode)+'</td><td>'+esc(r.m.nama)+'</td><td>'+esc(r.x.tgl)+'</td><td class="num">'+r.x.jml+'</td><td class="num">'+rp(r.m.harga)+'</td><td class="num">'+rp(r.m.harga*r.x.jml)+'</td>'+actions('tr',r.x.id)+'</tr>');
+    h=tbl([['ID',1],['Username'],[t('custName')],[t('code')],[t('name')],[t('date')],[t('qty'),1],[t('unitPrice'),1],[t('total'),1],[t('action')]],rows)}
   else if(view.table==='customer'){
-    const rows=db.users.slice().sort((a,b)=>a.u.localeCompare(b.u)).filter(x=>match([x.u,x.nama,x.tel])).map(x=>'<tr><td>'+esc(x.u)+'</td><td>'+esc(x.nama)+'</td><td>'+esc(x.tel)+'</td><td>'+(x.admin?'Admin':'Pelanggan')+'</td><td class="row-actions"><a class="btn-edit" data-e="user" data-id="'+esc(x.u)+'">Edit</a>'+(x.u==='admin'?'':' <a class="btn-delete" data-d="user" data-id="'+esc(x.u)+'">Hapus</a>')+'</td></tr>');
-    h=tbl(['Username','Nama Lengkap','Telepon','Peran','Aksi'],rows,'Tidak ada data')}
+    const rows=db.users.slice().sort((a,b)=>a.u.localeCompare(b.u)).filter(x=>match([x.u,x.nama,x.tel])).map(x=>'<tr><td>'+esc(x.u)+'</td><td>'+esc(x.nama)+'</td><td>'+esc(x.tel)+'</td><td>'+esc(x.admin?t('admin'):t('customer'))+'</td>'+actions('user',x.u,x.u!=='admin')+'</tr>');
+    h=tbl([['Username'],[t('fullName')],[t('phone')],[t('role')],[t('action')]],rows)}
   else{
     const f=view.filter.toLowerCase();
     const rows=db.obat.slice().sort((a,b)=>a.kode.localeCompare(b.kode)).filter(o=>match([o.nama,o.kode,o.kand])&&(f==='all'||o.jenis.toLowerCase()===f||o.kat.toLowerCase()===f))
-      .map(o=>'<tr><td>'+esc(o.kode)+'</td><td>'+esc(o.nama)+'</td><td class="'+(o.stok===0?'stok-0':'')+'">'+o.stok+'</td><td>'+esc(o.jenis)+'</td><td>'+esc(o.ket)+'</td><td><div class="medicine-image-container"><img src="'+esc(o.gambar||PH)+'" alt="'+esc(o.nama)+'" class="medicine-image" loading="lazy" referrerpolicy="no-referrer"><div class="medicine-image-overlay">'+esc(o.nama)+'</div></div></td><td>'+esc(o.kand)+'</td><td>'+esc(o.kat)+'</td><td>'+rp(o.harga)+'</td>'+(ad?'<td class="row-actions"><a class="btn-edit" data-e="med" data-id="'+esc(o.kode)+'">Edit</a> <a class="btn-delete" data-d="med" data-id="'+esc(o.kode)+'">Hapus</a></td>':'')+'</tr>');
-    h=tbl(['Kode Obat','Nama Obat','Stock','Jenis','Keterangan','Gambar','Kandungan','Kategori','Harga'].concat(ad?['Aksi']:[]),rows,'Tidak ada data')}
+      .map(o=>'<tr><td>'+esc(o.kode)+'</td><td>'+esc(o.nama)+'</td><td class="num'+(o.stok===0?' stok-0':'')+'">'+o.stok+(o.stok===0?' <span class="stok-low">'+esc(t('out'))+'</span>':o.stok<20?' <span class="stok-low">'+esc(t('lowBadge'))+'</span>':'')+'</td><td>'+esc(val(o.jenis))+'</td><td>'+esc(val(o.ket))+'</td><td><div class="medicine-image-container"><img src="'+esc(o.gambar||PH)+'" alt="'+esc(o.nama)+'" class="medicine-image" loading="lazy" referrerpolicy="no-referrer"></div></td><td>'+esc(o.kand)+'</td><td>'+esc(val(o.kat))+'</td><td class="num">'+rp(o.harga)+'</td>'+(ad?actions('med',o.kode):'')+'</tr>');
+    h=tbl([[t('code')],[t('name')],[t('stock'),1],[t('form')],[t('note')],[t('picture')],[t('ingr')],[t('cat')],[t('price'),1]].concat(ad?[[t('action')]]:[]),rows)}
   $('#theTable').innerHTML=h;
   $$('#theTable [data-e]').forEach(a=>a.onclick=()=>({med:editMed,tr:id=>editTr(+id),user:editUser})[a.dataset.e](a.dataset.id));
   $$('#theTable [data-d]').forEach(a=>a.onclick=()=>({med:delMed,tr:id=>delTr(+id),user:delUser})[a.dataset.d](a.dataset.id))}
-/* restore session */
+
+/* ---------- start: restore the session but always open on the landing page ---------- */
 try{const s=sessionStorage.getItem('gff-me');if(s&&user(s))startSession(s)}catch(e){}
+applyLang();show('landing');
 </script>
 </body>
 </html>

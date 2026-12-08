@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Menyeragamkan tombol tema gelap, memperbaiki offset sidebar, dan merombak catatan perubahan](#2026-12-07-menyeragamkan-tombol-tema-gelap-memperbaiki-offset-sidebar-dan-merombak-catatan-perubahan)
+- [2026-12-08 — Beranda di awal, versi bahasa Inggris, demo yang didesain ulang, dan panduan pengguna baru](#2026-12-08-beranda-di-awal-versi-bahasa-inggris-demo-yang-didesain-ulang-dan-panduan-pengguna-baru)
+- [`7e4a36c` · 2026-12-07 — Menyeragamkan tombol tema gelap, memperbaiki offset sidebar, dan merombak catatan perubahan](#7e4a36c-2026-12-07-menyeragamkan-tombol-tema-gelap-memperbaiki-offset-sidebar-dan-merombak-catatan-perubahan)
 - [`7c469fe` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan menautkannya dari README](#7c469fe-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-menautkannya-dari-readme)
 - [`6a8fa78` · 2026-11-30 — Memperbaiki bug sidebar ponsel dan formulir, merapikan CSS, serta menerjemahkan komentar](#6a8fa78-2026-11-30-memperbaiki-bug-sidebar-ponsel-dan-formulir-merapikan-css-serta-menerjemahkan-komentar)
 - [`025b99a` · 2026-11-13 — Memperbarui keterangan kartu pendiri pada demo statis](#025b99a-2026-11-13-memperbarui-keterangan-kartu-pendiri-pada-demo-statis)
@@ -20,7 +21,46 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`4f15cb8` · 2026-11-06 — Menghapus README.id.md sebelumnya menjelang pembaruan](#4f15cb8-2026-11-06-menghapus-readmeidmd-sebelumnya-menjelang-pembaruan)
 - [`d0a8c52` · 2026-11-06 — Unggahan awal aplikasi web apotek PHP dan MySQL](#d0a8c52-2026-11-06-unggahan-awal-aplikasi-web-apotek-php-dan-mysql)
 
-## 2026-12-07: Menyeragamkan tombol tema gelap, memperbaiki offset sidebar, dan merombak catatan perubahan
+## 2026-12-08: Beranda di awal, versi bahasa Inggris, demo yang didesain ulang, dan panduan pengguna baru
+
+Demo browser kini dibuka di beranda dan masuk ke database obat lewat form masuk, berjalan dalam bahasa Indonesia atau Inggris, memakai stylesheet baru yang memperbaiki halaman yang melebar melewati layar, dan dilengkapi panduan pengguna baru dalam dua bahasa. Aplikasi PHP mendapat favicon, kursor, dan tautan yang dirapikan.
+
+### Ringkasan perubahan
+
+- **Beranda di awal (`index.html`):** pengunjung masuk ke beranda (hero, tiga fitur, tim pendiri, kontak, jam operasional). **Buka database obat** dan **Masuk** menuju form masuk (dengan **Kembali ke beranda**); setelah masuk, database langsung terbuka di tabel obat, dan **Keluar** kembali ke beranda. Sesi yang dipulihkan tetap dibuka di beranda.
+- **Bahasa Inggris (`index.html`):** pengalih **ID / EN** di bar demo menerjemahkan semua label, pesan, judul kolom, form, modal, dan notifikasi, serta menampilkan nilai data berbahasa Indonesia (jenis, keterangan resep, kategori) dalam bahasa Inggris. Pilihan diingat; kunjungan pertama mengikuti bahasa browser.
+- **Tata letak dan sistem visual (`index.html`):** demo selebar 1810px pada jendela 1440px dan 505px pada ponsel 390px; stylesheet ditulis ulang (Figtree, olive di atas permukaan putih kertas, amber khusus lencana stok **Menipis** dan **Habis**, kolom angka rata kanan, thumbnail 64px, laci sidebar dengan latar di layar sempit). Kontrol tema dan bahasa pindah ke bar demo agar berlaku di semua tampilan.
+- **Interaksi (`index.html`):** tabel tersaring saat mengetik dan menampilkan jumlah baris; Esc menutup modal dan mengembalikan fokus; kolom pertama difokuskan saat modal terbuka; entri sidebar dan Edit/Hapus menjadi tautan dan tombol sungguhan; modal memakai role dialog.
+- **Konten jujur (`index.html`, `app/index.php`):** ikon media sosial yang menaut ke `#` dan nomor telepon karangan di demo dihapus; teks pembayaran demo menyebut bahwa ini simulasi; **Discover More** menjadi **Lihat tim pendiri** di aplikasi PHP.
+- **Panduan pengguna (`guide/User Guideline.pdf`, `guide/User Guideline (EN).pdf`):** panduan Canva menjelaskan alur lama; kini diganti panduan 13 halaman dengan tangkapan layar demo yang baru (beranda, masuk dan daftar, pencarian dan pembelian pelanggan, tabel dan form admin, bahasa, mode gelap, tampilan ponsel) serta catatan perbedaan dengan versi PHP, dalam bahasa Indonesia dan Inggris. Berkas lama tetap ada di riwayat git.
+- **Aplikasi PHP (`app/*.php`, `app/style.css`, `app/favicon.svg`):** favicon di setiap halaman dan kursor kapsul. Desain ulang penuh halaman PHP belum termasuk karena tidak bisa diuji tanpa MySQL.
+- **Dokumen (`README.md`, `README.id.md`):** menjelaskan beranda, pengalih bahasa, pencarian langsung, dan menautkan kedua panduan.
+
+<details><summary>Berkas berubah (17)</summary>
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `M` `README.id.md` — Beranda, pengalih bahasa, pencarian langsung, tautan panduan
+- `M` `README.md` — Beranda, pengalih bahasa, pencarian langsung, tautan panduan
+- `M` `app/add.php` — Tautan favicon
+- `M` `app/edit.php` — Tautan favicon
+- `M` `app/edit_customer.php` — Tautan favicon
+- `M` `app/edit_transaction.php` — Tautan favicon
+- `A` `app/favicon.svg` — Favicon kapsul untuk aplikasi PHP
+- `M` `app/index.php` — Tautan favicon, tautan media sosial mati dihapus, teks tombol hero lebih jelas
+- `M` `app/login.php` — Tautan favicon
+- `M` `app/signup.php` — Tautan favicon
+- `M` `app/style.css` — Variabel kursor kapsul; aturan pointer memakainya
+- `A` `favicon.svg` — Favicon kapsul untuk demo
+- `A` `guide/User Guideline (EN).pdf` — Panduan pengguna bahasa Inggris dengan tangkapan layar demo
+- `M` `guide/User Guideline.pdf` — Panduan pengguna bahasa Indonesia dibuat ulang untuk alur demo yang baru
+- `M` `index.html` — Beranda di awal, pengalih ID/EN, stylesheet baru, perbaikan overflow, pencarian langsung, lencana stok, perbaikan keyboard dan modal, kontak dan teks pembayaran jujur
+
+</details>
+
+---
+
+## `7e4a36c` (2026-12-07): Menyeragamkan tombol tema gelap, memperbaiki offset sidebar, dan merombak catatan perubahan
 
 Mengganti tombol mode gelap Font Awesome yang lama dengan tombol `.theme-btn` bundar beranimasi bulan/matahari di aplikasi PHP maupun demo statis, memperbaiki posisi vertikal `.sidebar` terhadap header lengket di demo statis, serta merombak kedua catatan perubahan.
 

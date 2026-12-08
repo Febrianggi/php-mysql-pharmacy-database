@@ -105,6 +105,7 @@ $rows = db_all($kon, $query, $types, $params);
   <title>GFF Farma - Database Obat</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
 
 <body>
@@ -178,7 +179,7 @@ $rows = db_all($kon, $query, $types, $params);
           <h1>Hello, <?= htmlspecialchars($_SESSION['user']['fullname']) ?></h1>
           <h2>Database GFF Farma<br>est. 2025</h2>
           <p>ad veritatem per caritatem</p>
-          <a href="#" class="discover-btn">Discover More</a>
+          <a href="#" class="discover-btn">Lihat tim pendiri</a>
         </div>
       </section>
 
@@ -437,16 +438,6 @@ $rows = db_all($kon, $query, $types, $params);
       <p>Minggu: 09.00 - 15.00</p>
     </div>
     
-    <div class="footer-section">
-      <h3>Media Sosial</h3>
-      <div class="social-links">
-        <a href="#"><i class="fab fa-facebook"></i></a>
-        <a href="#"><i class="fab fa-instagram"></i></a>
-        <a href="#"><i class="fab fa-twitter"></i></a>
-        <a href="#"><i class="fab fa-whatsapp"></i></a>
-      </div>
-      <p>Ikuti kami untuk info terbaru dan promo</p>
-    </div>
   </footer>
 
   <script>

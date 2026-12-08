@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07 — Standardize dark-mode toggle, fix sidebar offset, and overhaul changelogs](#2026-12-07-standardize-dark-mode-toggle-fix-sidebar-offset-and-overhaul-changelogs)
+- [2026-12-08 — Landing page first, English version, redesigned demo, and new user guide](#2026-12-08-landing-page-first-english-version-redesigned-demo-and-new-user-guide)
+- [`7e4a36c` · 2026-12-07 — Standardize dark-mode toggle, fix sidebar offset, and overhaul changelogs](#7e4a36c-2026-12-07-standardize-dark-mode-toggle-fix-sidebar-offset-and-overhaul-changelogs)
 - [`7c469fe` · 2026-12-06 — Add bilingual changelogs and link from READMEs](#7c469fe-2026-12-06-add-bilingual-changelogs-and-link-from-readmes)
 - [`6a8fa78` · 2026-11-30 — Fix mobile sidebar and form bugs, clean CSS, and translate comments](#6a8fa78-2026-11-30-fix-mobile-sidebar-and-form-bugs-clean-css-and-translate-comments)
 - [`025b99a` · 2026-11-13 — Revise founder card captions in static demo](#025b99a-2026-11-13-revise-founder-card-captions-in-static-demo)
@@ -20,7 +21,46 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`4f15cb8` · 2026-11-06 — Remove earlier README.id.md before upload](#4f15cb8-2026-11-06-remove-earlier-readmeidmd-before-upload)
 - [`d0a8c52` · 2026-11-06 — Initial upload of PHP and MySQL pharmacy web application](#d0a8c52-2026-11-06-initial-upload-of-php-and-mysql-pharmacy-web-application)
 
-## 2026-12-07: Standardize dark-mode toggle, fix sidebar offset, and overhaul changelogs
+## 2026-12-08: Landing page first, English version, redesigned demo, and new user guide
+
+The browser demo now opens on a home page and reaches the medicine database through sign-in, runs in Indonesian or English, has a rewritten stylesheet that fixes the page overflowing the screen, and comes with a new user guide in both languages. The PHP app gets the favicon, the cursor, and cleaned-up links.
+
+### What changed
+
+- **Home page first (`index.html`):** visitors land on a home page (hero, three features, founding team, contact, opening hours). **Buka database obat / Open the medicine database** and **Masuk / Sign in** lead to the sign-in form (with **Kembali ke beranda / Back to the home page**); after sign-in the database opens directly on the medicine table, and **Keluar / Sign out** returns to the home page. A restored session still opens on the home page.
+- **English (`index.html`):** an **ID / EN** switch in the demo bar translates every label, message, table header, form, modal, and toast, and shows the stored Indonesian values (form, prescription note, category) in English. The choice is remembered; the first visit follows the browser language.
+- **Layout and visual system (`index.html`):** the demo measured 1810px wide at a 1440px window and 505px on a 390px phone; the stylesheet was rewritten (Figtree, olive brand on paper-white surfaces, amber only for **Menipis / Low** and **Habis / Out** stock badges, numeric columns right-aligned, 64px thumbnails, sidebar drawer with backdrop on narrow screens). Theme and language controls moved to the demo bar so they work on every view.
+- **Interaction (`index.html`):** the table filters while typing and shows the row count; Esc closes modals and returns focus; the first field is focused when a modal opens; sidebar entries and Edit/Delete are real links and buttons; modals carry dialog roles.
+- **Honest content (`index.html`, `app/index.php`):** removed social icons that linked to `#` and the made-up phone number in the demo; the demo payment text says it is a simulation; **Discover More** became **Lihat tim pendiri** in the PHP app.
+- **User guide (`guide/User Guideline.pdf`, `guide/User Guideline (EN).pdf`):** the Canva guide described the old flow; it is replaced by a 13-page guide with fresh screenshots of the demo (home page, sign-in and sign-up, customer search and purchase, admin tables and forms, language, dark mode, phone view) plus a note on how the PHP version differs, in Indonesian and English. The previous file stays in the git history.
+- **PHP app (`app/*.php`, `app/style.css`, `app/favicon.svg`):** favicon on every page and the capsule cursor. A full restyle of the PHP pages is not part of this change because they could not be tested without MySQL.
+- **Docs (`README.md`, `README.id.md`):** describe the home page, the language switch, the live search, and link both guides.
+
+<details><summary>Changed files (17)</summary>
+
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Backfilled the previous commit hash and added this entry (Indonesian)
+- `M` `README.id.md` — Home page, language switch, live search, guide links
+- `M` `README.md` — Home page, language switch, live search, guide links
+- `M` `app/add.php` — Favicon link
+- `M` `app/edit.php` — Favicon link
+- `M` `app/edit_customer.php` — Favicon link
+- `M` `app/edit_transaction.php` — Favicon link
+- `A` `app/favicon.svg` — Capsule favicon for the PHP app
+- `M` `app/index.php` — Favicon link, removed dead social links, clearer hero button text
+- `M` `app/login.php` — Favicon link
+- `M` `app/signup.php` — Favicon link
+- `M` `app/style.css` — Capsule cursor variables; pointer rules use them
+- `A` `favicon.svg` — Capsule favicon for the demo
+- `A` `guide/User Guideline (EN).pdf` — English user guide with screenshots of the demo
+- `M` `guide/User Guideline.pdf` — Indonesian user guide rebuilt for the new demo flow
+- `M` `index.html` — Home page first, ID/EN switch, rewritten stylesheet, overflow fix, live search, stock badges, keyboard and modal fixes, honest contact and payment text
+
+</details>
+
+---
+
+## `7e4a36c` (2026-12-07): Standardize dark-mode toggle, fix sidebar offset, and overhaul changelogs
 
 Replaced the legacy Font Awesome dark-mode button with the standardized circular animated moon/sun `.theme-btn` across both the PHP app and static demo, fixed the static demo sidebar's top offset under the sticky header, and overhauled both changelogs.
 
