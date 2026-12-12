@@ -32,8 +32,8 @@ $params = [];
 // Build query for the selected table
 if ($table == 'transaction') {
     $query = "SELECT t.id, t.username, u.fullname, t.kode_obat, o.nama_obat, 
-              DATE(t.tanggal_pembelian) as tanggal, t.jumlah, o.harga,
-              (t.jumlah * o.harga) as total
+              DATE(t.tanggal_pembelian) as tanggal, t.jumlah, t.harga_satuan,
+              (t.jumlah * t.harga_satuan) as total
               FROM transactions t
               JOIN users u ON t.username = u.username
               JOIN obat o ON t.kode_obat = o.kode_obat
@@ -173,6 +173,9 @@ $rows = db_all($kon, $query, $types, $params);
     </div>
 
     <div class="container" id="mainContainer">
+      <?php if (($_GET['status'] ?? '') === 'in_use'): ?>
+        <p role="alert">Data tidak dapat dihapus karena masih terkait dengan transaksi.</p>
+      <?php endif; ?>
       <!-- Hero Section -->
       <section class="hero" id="heroSection">
         <div class="hero-content">
@@ -296,8 +299,8 @@ $rows = db_all($kon, $query, $types, $params);
                       <td><?= htmlspecialchars($row['nama_obat']) ?></td>
                       <td><?= htmlspecialchars($row['tanggal']) ?></td>
                       <td><?= htmlspecialchars($row['jumlah']) ?></td>
-                      <td>Rp <?= number_format($row['harga'], 0, ',', '.') ?></td>
-                      <td>Rp <?= number_format($row['total'], 0, ',', '.') ?></td>
+                      <td><?= $row['harga_satuan'] === null ? 'Tidak diketahui' : 'Rp ' . number_format($row['harga_satuan'], 0, ',', '.') ?></td>
+                      <td><?= $row['total'] === null ? 'Tidak diketahui' : 'Rp ' . number_format($row['total'], 0, ',', '.') ?></td>
                       <?php if ($isAdmin): ?>
                           <td>
                               <a href='edit_transaction.php?id=<?= (int)$row['id'] ?>' class='btn-edit'>Edit</a>
@@ -649,7 +652,7 @@ $rows = db_all($kon, $query, $types, $params);
         if (data.success) {
           purchaseModal.style.display = 'none';
           document.getElementById('paymentInstruction').textContent = 
-            `Silahkan lakukan pembayaran ke Nomor: 081234567890 sebesar ${document.getElementById('purchase_total').value}. Apabila sudah melakukan pembayaran, silahkan tunggu konfirmasi dari kami ya.`;
+            `Silahkan lakukan pembayaran ke Nomor: 081234567890 sebesar ${data.total}. Apabila sudah melakukan pembayaran, silahkan tunggu konfirmasi dari kami ya.`;
           paymentModal.style.display = 'block';
         } else {
           alert(data.message || 'Terjadi kesalahan');

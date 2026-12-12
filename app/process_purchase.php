@@ -33,7 +33,7 @@ try {
     $kon->begin_transaction();
 
     // Lock the medicine row so stock cannot be oversold concurrently
-    $medicine = db_row($kon, "SELECT stok FROM obat WHERE kode_obat = ? FOR UPDATE", 's', [$kode_obat]);
+    $medicine = db_row($kon, "SELECT stok, harga FROM obat WHERE kode_obat = ? FOR UPDATE", 's', [$kode_obat]);
 
     if (!$medicine) {
         $kon->rollback();
@@ -45,11 +45,11 @@ try {
         $kon->rollback();
         echo json_encode(['success' => false, 'message' => 'Stok tidak mencukupi']);
     } else {
-        db_exec($kon, "INSERT INTO transactions (username, kode_obat, jumlah) VALUES (?, ?, ?)",
-                'ssi', [$username, $kode_obat, $jumlah]);
+        db_exec($kon, "INSERT INTO transactions (username, kode_obat, jumlah, harga_satuan) VALUES (?, ?, ?, ?)",
+                'ssii', [$username, $kode_obat, $jumlah, $medicine['harga']]);
         db_exec($kon, "UPDATE obat SET stok = stok - ? WHERE kode_obat = ?", 'is', [$jumlah, $kode_obat]);
         $kon->commit();
-        echo json_encode(['success' => true]);
+        echo json_encode(['success' => true, 'total' => 'Rp ' . number_format($medicine['harga'] * $jumlah, 0, ',', '.')]);
     }
 } catch (mysqli_sql_exception $e) {
     $kon->rollback();

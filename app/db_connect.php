@@ -42,6 +42,7 @@ $createTransactionsTableQuery = "CREATE TABLE IF NOT EXISTS transactions (
     kode_obat VARCHAR(50) NOT NULL,
     tanggal_pembelian DATETIME DEFAULT CURRENT_TIMESTAMP,
     jumlah INT NOT NULL,
+    harga_satuan INT NULL DEFAULT NULL,
     FOREIGN KEY (username) REFERENCES users(username),
     FOREIGN KEY (kode_obat) REFERENCES obat(kode_obat)
 )";
@@ -49,6 +50,20 @@ $createTransactionsTableQuery = "CREATE TABLE IF NOT EXISTS transactions (
 mysqli_query($kon, $createTableQuery);
 mysqli_query($kon, $createObatTableQuery);
 mysqli_query($kon, $createTransactionsTableQuery);
+
+// Upgrade existing databases once. Historical prices cannot be inferred.
+$hasPrice = mysqli_query($kon, "SELECT 1 FROM information_schema.columns
+    WHERE table_schema = DATABASE() AND table_name = 'transactions' AND column_name = 'harga_satuan'");
+if (!$hasPrice->num_rows) {
+    try {
+        mysqli_query($kon, "ALTER TABLE transactions ADD COLUMN harga_satuan INT NULL DEFAULT NULL");
+    } catch (mysqli_sql_exception $e) {
+        // A concurrent first request may already have added the column.
+        if ($e->getCode() !== 1060) {
+            throw $e;
+        }
+    }
+}
 
 $adminCheck = mysqli_query($kon, "SELECT 1 FROM users WHERE username = 'admingff'");
 if (mysqli_num_rows($adminCheck) == 0) {

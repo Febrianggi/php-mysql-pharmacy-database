@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-08 — Landing page first, English version, redesigned demo, and new user guide](#2026-12-08-landing-page-first-english-version-redesigned-demo-and-new-user-guide)
+- [2026-12-12: Preserve stock and purchase prices](#2026-12-12-preserve-stock-and-purchase-prices)
+- [`5514caa` · 2026-12-08 — Landing page first, English version, redesigned demo, and new user guide](#5514caa-2026-12-08-landing-page-first-english-version-redesigned-demo-and-new-user-guide)
 - [`7e4a36c` · 2026-12-07 — Standardize dark-mode toggle, fix sidebar offset, and overhaul changelogs](#7e4a36c-2026-12-07-standardize-dark-mode-toggle-fix-sidebar-offset-and-overhaul-changelogs)
 - [`7c469fe` · 2026-12-06 — Add bilingual changelogs and link from READMEs](#7c469fe-2026-12-06-add-bilingual-changelogs-and-link-from-readmes)
 - [`6a8fa78` · 2026-11-30 — Fix mobile sidebar and form bugs, clean CSS, and translate comments](#6a8fa78-2026-11-30-fix-mobile-sidebar-and-form-bugs-clean-css-and-translate-comments)
@@ -21,7 +22,34 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`4f15cb8` · 2026-11-06 — Remove earlier README.id.md before upload](#4f15cb8-2026-11-06-remove-earlier-readmeidmd-before-upload)
 - [`d0a8c52` · 2026-11-06 — Initial upload of PHP and MySQL pharmacy web application](#d0a8c52-2026-11-06-initial-upload-of-php-and-mysql-pharmacy-web-application)
 
-## 2026-12-08: Landing page first, English version, redesigned demo, and new user guide
+## 2026-12-12: Preserve stock and purchase prices
+
+Changing or cancelling a purchase now moves only the units involved. The application preserves historical unit prices and blocks account or medicine deletion while transactions refer to them.
+
+### What changed
+
+- **Stock (`index.html`)** checks the replacement quantity before changing either medicine. Cancelling returns the edited quantity.
+- **Demo seed (`index.html`)** stores the seed catalogue price on each sample transaction, so the demo table shows the same totals as before instead of **Unknown**.
+- **Purchase history (`app/db_connect.php`, `app/process_purchase.php`)** stores the price from the locked medicine row. The schema upgrade leaves missing prices unknown.
+- **Deletion (`app/delete.php`, `app/delete_customer.php`)** preserves linked transactions and leaves stock unchanged.
+
+<details><summary>Changed files (11)</summary>
+
+- `M` `CHANGELOG.id.md` — Record the update and previous hash in Indonesian.
+- `M` `CHANGELOG.md` — Record the update and previous hash in English.
+- `M` `README.id.md` — Explain stock rules and the price migration in Indonesian.
+- `M` `README.md` — Explain stock rules and the price migration in English.
+- `M` `app/database.sql` — Add a nullable unit price to new transaction tables.
+- `M` `app/db_connect.php` — Create or upgrade the table without repricing old purchases.
+- `M` `app/delete.php` — Refuse to remove medicines with transactions.
+- `M` `app/delete_customer.php` — Keep linked accounts and their purchases intact.
+- `M` `app/index.php` — Show stored prices, totals and deletion notices.
+- `M` `app/process_purchase.php` — Record the locked price and return the charged total.
+- `M` `index.html` — Correct edits and show historical or unknown prices in both languages.
+
+</details>
+
+## `5514caa` (2026-12-08): Landing page first, English version, redesigned demo, and new user guide
 
 The browser demo now opens on a home page and reaches the medicine database through sign-in, runs in Indonesian or English, has a rewritten stylesheet that fixes the page overflowing the screen, and comes with a new user guide in both languages. The PHP app gets the favicon, the cursor, and cleaned-up links.
 

@@ -2,11 +2,11 @@
 
 Bahasa: [English](README.md) | Bahasa Indonesia
 
-> Catatan: demo browser dan panduan pengguna tersedia dalam bahasa Indonesia dan Inggris (pakai **ID / EN** di bar atas demo). Versi PHP dan MySQL serta data Excel berbahasa Indonesia.
+GFF Farma mencatat persediaan apotek dan pembelian dalam satu sistem. Membeli dua unit mengurangi stok dua unit. Mengubah jumlah menjadi lima mengurangi stok tiga unit lagi. Membatalkan transaksi mengembalikan kelimanya.
 
-*Ad Veritatem per Caritatem*
+Setiap transaksi baru menyimpan harga satuan saat pembelian. Perubahan harga katalog tidak mengubah total lama. Jika harga awal tidak tercatat, harga dan total ditampilkan sebagai **Tidak diketahui** atau **Unknown** dalam demo bahasa Inggris.
 
-GFF Farma adalah aplikasi web berbasis PHP dan MySQL untuk mengelola stok obat, akun pelanggan, dan transaksi pembelian di apotek skala kecil. Proyek ini dibuat sebagai Project Akhir mata kuliah Basis Data tahun 2025.
+Gunakan **ID / EN** untuk memilih bahasa demo. Panduan tersedia dalam kedua bahasa. Aplikasi PHP dan buku kerja Excel menggunakan bahasa Indonesia.
 
 ## Demo langsung
 
@@ -23,21 +23,21 @@ Panduan langkah demi langkah dengan tangkapan layar: [User Guideline.pdf](guide/
 
 Akun ini hanya ada di demo dan terpisah dari akun admin pada versi lengkap PHP dan MySQL di `app/`.
 
-## Latar belakang
+## Aturan transaksi
 
-Apotek skala UMKM punya kewajiban pelaporan pajak yang sama dengan perusahaan besar, tetapi banyak yang hanya memakai buku tulis atau tidak mencatat sama sekali, sehingga akuntansi dan pelaporan pajak jadi sulit di kemudian hari. GFF Farma mencatat stok obat dan riwayat transaksi dalam satu database.
+Kedua versi memeriksa stok sebelum jumlah pembelian ditambah. Hanya demo yang mengizinkan penggantian obat dalam transaksi. Demo memeriksa seluruh jumlah obat pengganti sebelum mengembalikan stok obat semula. Penggantian memakai harga obat baru pada saat edit. Harga lama yang tidak diketahui tetap kosong. Kedua versi menolak penghapusan pengguna atau obat yang masih terkait dengan transaksi.
 
 ## Fitur
 
 Semua pengguna (wajib login atau sign up):
-- Sign up dengan username, nama lengkap, nomor telepon, dan password. Password di-hash dengan `password_hash`.
+- Daftar dengan nama pengguna, nama lengkap, nomor telepon, dan kata sandi. Aplikasi PHP menyimpan hash kata sandi. Gunakan data fiktif di demo.
 - Melihat daftar obat, mencari (di demo browser tabel langsung tersaring saat mengetik dan menampilkan jumlah baris), dan memfilter berdasarkan jenis (Kapsul, Tablet, Suntik, Cair) atau kategori (Flu & Batuk, Nyeri & Demam, Alergi, Jantung, dan lainnya).
 - Membeli obat. Stok divalidasi dan transaksi tercatat.
 
 Khusus admin:
 - Menambah, mengedit, dan menghapus obat (kode, nama, harga, stok, jenis, perlu atau tidak perlu resep, gambar, kandungan, kategori).
 - Melihat, mengedit, dan menghapus transaksi. Menghapus transaksi mengembalikan stok.
-- Melihat, mengedit, dan menghapus user, termasuk mengubah peran user.
+- Kelola akun pelanggan. Menghapus akun tidak membatalkan pembelian.
 - Mencari data obat, transaksi, dan user.
 
 ## Teknologi
@@ -61,9 +61,9 @@ users (1) ────< transactions >──── (1) obat
 |---|---|
 | `users` | `username` (PK), `fullname`, `phone`, `password`, `is_admin`, `created_at` |
 | `obat` | `kode_obat` (PK), `nama_obat`, `stok`, `harga`, `jenis`, `keterangan`, `gambar`, `kandungan`, `kategori` |
-| `transactions` | `id` (PK, auto increment), `username` (FK ke `users`), `kode_obat` (FK ke `obat`), `tanggal_pembelian`, `jumlah` |
+| `transactions` | `id` (PK, auto increment), `username` (FK ke `users`), `kode_obat` (FK ke `obat`), `tanggal_pembelian`, `jumlah`, `harga_satuan` (INT, NULL) |
 
-`db_connect.php` membuat tabel dan akun admin bawaan secara otomatis saat pertama kali dijalankan.
+`db_connect.php` membuat tabel dan akun admin bawaan secara otomatis saat pertama kali dijalankan. Pada akses pertama setelah pembaruan, aplikasi menambahkan kolom `harga_satuan` jika belum ada. Cadangkan data sebelum memperbarui. Migrasi ini memerlukan izin ALTER. Baris lama tetap bernilai NULL dan tidak perlu diimpor ulang.
 
 ## Struktur proyek
 
@@ -96,8 +96,8 @@ Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riway
 ## Cara menjalankan
 
 1. Pasang [XAMPP](https://www.apachefriends.org/) lalu jalankan Apache dan MySQL.
-2. Salin isi folder `app/` ke `C:\xampp\htdocs\apotek` (atau `/opt/lampp/htdocs/apotek`). File di dalam `app/` langsung masuk ke `apotek`, tanpa folder `app` tambahan.
-3. Buka phpMyAdmin (`http://localhost/phpmyadmin`) dan buat database kosong bernama `gff_farma`.
+2. Salin isi `app/` ke folder `apotek` di dalam direktori web Apache (`htdocs`).
+3. Untuk instalasi baru, buat database kosong `gff_farma` di phpMyAdmin melalui `http://localhost/phpmyadmin`. Untuk pembaruan, pertahankan database yang sudah ada dan ikuti catatan migrasi di atas.
 4. Jika kredensial MySQL berbeda dari bawaan (`root`, tanpa password), ubah `app/db_connect.php`.
 5. Buka `http://localhost/apotek/login.php`. Tabel terbentuk otomatis.
 6. Login dengan akun admin bawaan yang ada di `app/db_connect.php`, atau daftar sebagai pelanggan.
@@ -115,7 +115,7 @@ Untuk memuat 12 contoh obat tanpa input manual, impor `app/database.sql` lewat t
 - Session dan peran. Saat login, data user disimpan di `$_SESSION['user']`, dan halaman khusus admin memeriksa `is_admin`. `process_purchase.php` mengurangi stok saat pelanggan membeli, dan menghapus transaksi mengembalikannya.
 - Pemecahan masalah. `Koneksi gagal` berarti MySQL belum jalan atau kredensial di `db_connect.php` salah. Halaman kosong berarti error PHP disembunyikan, jadi aktifkan tampilan error atau cek `error.log` Apache. "Unknown database" berarti `gff_farma` belum dibuat.
 
-## Keamanan
+## Keamanan aplikasi PHP
 
 Sudah diterapkan:
 - Semua query SQL memakai prepared statement dan output di-escape, sehingga aman dari SQL injection dan XSS.

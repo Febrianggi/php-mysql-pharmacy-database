@@ -12,16 +12,13 @@ if (!csrf_valid($_GET['token'] ?? null)) {
 $kode_obat = (string)($_GET['id'] ?? '');
 
 try {
-    $kon->begin_transaction();
-    // Delete transactions associated with this medicine
-    db_exec($kon, "DELETE FROM transactions WHERE kode_obat = ?", 's', [$kode_obat]);
-    // Delete medicine record
-    db_exec($kon, "DELETE FROM obat WHERE kode_obat = ?", 's', [$kode_obat]);
-    $kon->commit();
-    header("Location: index.php?status=deleted");
+    // Keep the history and stock intact when a transaction exists.
+    $deleted = db_exec($kon, "DELETE FROM obat WHERE kode_obat = ?
+        AND NOT EXISTS (SELECT 1 FROM transactions WHERE kode_obat = ?)", 'ss', [$kode_obat, $kode_obat]);
+    $status = $deleted->affected_rows ? 'deleted' : 'in_use';
+    header("Location: index.php?table=medicine&status=" . $status);
     exit();
 } catch (mysqli_sql_exception $e) {
-    $kon->rollback();
     error_log('Delete obat failed: ' . $e->getMessage());
     die("Gagal menghapus data obat.");
 }

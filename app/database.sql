@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     kode_obat VARCHAR(50) NOT NULL,
     tanggal_pembelian DATETIME DEFAULT CURRENT_TIMESTAMP,
     jumlah INT NOT NULL,
+    harga_satuan INT NULL DEFAULT NULL,
     FOREIGN KEY (username) REFERENCES users(username),
     FOREIGN KEY (kode_obat) REFERENCES obat(kode_obat)
 );

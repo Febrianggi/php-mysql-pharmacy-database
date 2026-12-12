@@ -18,17 +18,13 @@ if ($username === 'admingff' || $username === $_SESSION['user']['username']) {
 }
 
 try {
-    $kon->begin_transaction();
-    // Restore medicine stock from this user's transactions, then delete the transactions (FK)
-    db_exec($kon, "UPDATE obat o JOIN transactions t ON t.kode_obat = o.kode_obat
-                   SET o.stok = o.stok + t.jumlah WHERE t.username = ?", 's', [$username]);
-    db_exec($kon, "DELETE FROM transactions WHERE username = ?", 's', [$username]);
-    db_exec($kon, "DELETE FROM users WHERE username = ?", 's', [$username]);
-    $kon->commit();
-    header("Location: index.php?table=customer&status=deleted");
+    // Keep the history and stock intact when a transaction exists.
+    $deleted = db_exec($kon, "DELETE FROM users WHERE username = ?
+        AND NOT EXISTS (SELECT 1 FROM transactions WHERE username = ?)", 'ss', [$username, $username]);
+    $status = $deleted->affected_rows ? 'deleted' : 'in_use';
+    header("Location: index.php?table=customer&status=" . $status);
     exit();
 } catch (mysqli_sql_exception $e) {
-    $kon->rollback();
     error_log('Delete user failed: ' . $e->getMessage());
     die("Gagal menghapus user.");
 }

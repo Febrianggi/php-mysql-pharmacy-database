@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-08 — Beranda di awal, versi bahasa Inggris, demo yang didesain ulang, dan panduan pengguna baru](#2026-12-08-beranda-di-awal-versi-bahasa-inggris-demo-yang-didesain-ulang-dan-panduan-pengguna-baru)
+- [2026-12-12: Menjaga stok dan harga pembelian](#2026-12-12-menjaga-stok-dan-harga-pembelian)
+- [`5514caa` · 2026-12-08 — Beranda di awal, versi bahasa Inggris, demo yang didesain ulang, dan panduan pengguna baru](#5514caa-2026-12-08-beranda-di-awal-versi-bahasa-inggris-demo-yang-didesain-ulang-dan-panduan-pengguna-baru)
 - [`7e4a36c` · 2026-12-07 — Menyeragamkan tombol tema gelap, memperbaiki offset sidebar, dan merombak catatan perubahan](#7e4a36c-2026-12-07-menyeragamkan-tombol-tema-gelap-memperbaiki-offset-sidebar-dan-merombak-catatan-perubahan)
 - [`7c469fe` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan menautkannya dari README](#7c469fe-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-menautkannya-dari-readme)
 - [`6a8fa78` · 2026-11-30 — Memperbaiki bug sidebar ponsel dan formulir, merapikan CSS, serta menerjemahkan komentar](#6a8fa78-2026-11-30-memperbaiki-bug-sidebar-ponsel-dan-formulir-merapikan-css-serta-menerjemahkan-komentar)
@@ -21,7 +22,34 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`4f15cb8` · 2026-11-06 — Menghapus README.id.md sebelumnya menjelang pembaruan](#4f15cb8-2026-11-06-menghapus-readmeidmd-sebelumnya-menjelang-pembaruan)
 - [`d0a8c52` · 2026-11-06 — Unggahan awal aplikasi web apotek PHP dan MySQL](#d0a8c52-2026-11-06-unggahan-awal-aplikasi-web-apotek-php-dan-mysql)
 
-## 2026-12-08: Beranda di awal, versi bahasa Inggris, demo yang didesain ulang, dan panduan pengguna baru
+## 2026-12-12: Menjaga stok dan harga pembelian
+
+Perubahan dan pembatalan transaksi kini menyesuaikan stok sesuai jumlah yang terlibat. Aplikasi mempertahankan harga pembelian dan menolak penghapusan akun atau obat yang masih terhubung dengan transaksi.
+
+### Ringkasan perubahan
+
+- **Stok (`index.html`)** diperiksa sebelum kedua persediaan berubah. Pembatalan mengembalikan jumlah terakhir.
+- **Data awal demo (`index.html`)** menyimpan harga katalog awal pada setiap transaksi contoh, sehingga tabel demo tetap menampilkan total yang sama, bukan **Tidak diketahui**.
+- **Riwayat pembelian (`app/db_connect.php`, `app/process_purchase.php`)** menyimpan harga dari baris obat yang dikunci. Migrasi mempertahankan nilai kosong pada transaksi lama.
+- **Penghapusan (`app/delete.php`, `app/delete_customer.php`)** menjaga transaksi terkait beserta stoknya.
+
+<details><summary>Berkas berubah (11)</summary>
+
+- `M` `CHANGELOG.id.md` — Mencatat perubahan dan hash sebelumnya dalam bahasa Indonesia.
+- `M` `CHANGELOG.md` — Mencatat perubahan dan hash sebelumnya dalam bahasa Inggris.
+- `M` `README.id.md` — Menjelaskan aturan stok dan migrasi harga dalam bahasa Indonesia.
+- `M` `README.md` — Menjelaskan aturan stok dan migrasi harga dalam bahasa Inggris.
+- `M` `app/database.sql` — Menambah harga satuan yang boleh kosong pada tabel transaksi baru.
+- `M` `app/db_connect.php` — Membuat atau memigrasikan tabel tanpa mengisi ulang harga lama.
+- `M` `app/delete.php` — Menolak penghapusan obat yang masih terkait dengan transaksi.
+- `M` `app/delete_customer.php` — Menjaga akun yang memiliki transaksi serta riwayatnya.
+- `M` `app/index.php` — Menampilkan harga tersimpan, total dan pemberitahuan saat penghapusan ditolak.
+- `M` `app/process_purchase.php` — Mencatat harga saat baris dikunci dan mengirim total pembelian.
+- `M` `index.html` — Memperbaiki perubahan stok dan tampilan harga historis atau tidak diketahui dalam dua bahasa.
+
+</details>
+
+## `5514caa` (2026-12-08): Beranda di awal, versi bahasa Inggris, demo yang didesain ulang, dan panduan pengguna baru
 
 Demo browser kini dibuka di beranda dan masuk ke database obat lewat form masuk, berjalan dalam bahasa Indonesia atau Inggris, memakai stylesheet baru yang memperbaiki halaman yang melebar melewati layar, dan dilengkapi panduan pengguna baru dalam dua bahasa. Aplikasi PHP mendapat favicon, kursor, dan tautan yang dirapikan.
 

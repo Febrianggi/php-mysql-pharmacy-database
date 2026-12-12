@@ -2,11 +2,11 @@
 
 Language: English | [Bahasa Indonesia](README.id.md)
 
-> Note: the browser demo and the user guide are available in Indonesian and English (use **ID / EN** in the demo's top bar). The PHP and MySQL version and the Excel data are in Indonesian.
+GFF Farma links pharmacy stock to purchases. Buying two units reduces stock by two. Changing the order to five takes three more, and cancelling it restores all five.
 
-*Ad Veritatem per Caritatem*
+Each new transaction records its unit price. Changing the catalogue price leaves previous totals intact. Older rows with no recorded price show **Unknown** in the English demo or **Tidak diketahui** in Indonesian for both price and total.
 
-GFF Farma is a PHP and MySQL web application for managing a small pharmacy's medicine inventory, customer accounts and purchase transactions. It was built as the final project of the Database (Basis Data) course in 2025.
+Use **ID / EN** to change the demo language. The user guide is available in both languages. The PHP application and workbook are in Indonesian.
 
 ## Live demo
 
@@ -23,21 +23,21 @@ Step-by-step guide with screenshots: [User Guideline.pdf](guide/User%20Guideline
 
 These accounts exist only in the demo. They are separate from the admin account of the full PHP and MySQL version in `app/`.
 
-## Background
+## Transaction rules
 
-Small pharmacies (UMKM) have the same tax-reporting obligations as large companies, but many keep handwritten books or no records at all, which makes accounting and tax reporting hard later on. GFF Farma records medicine stock and transaction history in a single database instead.
+Both versions check available stock before increasing a quantity. Only the browser demo lets you replace the medicine in an existing order. It checks the full replacement quantity before returning the original units. A replacement uses the new medicine’s price at the time of the edit. A missing historical price stays unknown. Neither version allows deletion of users or medicines with linked transactions.
 
 ## Features
 
 All users (login or sign up required):
-- Sign up with a username, full name, phone number and password. Passwords are hashed with `password_hash`.
+- Sign up with a username, full name, phone number and password. The PHP application hashes passwords. Use fictional details in the browser demo.
 - Browse the medicine list, search it (in the browser demo the table filters as you type and shows the row count), and filter by form (Capsule, Tablet, Injection, Liquid) or category (Flu & Cough, Pain & Fever, Allergy, Heart and others).
 - Buy medicine. Stock is validated and the transaction is recorded.
 
 Admin only:
 - Add, edit and delete medicines (code, name, price, stock, form, prescription requirement, image, active ingredient, category).
 - View, edit and delete transactions. Deleting a transaction returns the stock.
-- View, edit and delete users, including changing a user's role.
+- Manage customer accounts. Deleting an account never cancels a purchase.
 - Search across medicines, transactions and users.
 
 ## Tech stack
@@ -61,9 +61,9 @@ users (1) ────< transactions >──── (1) obat
 |---|---|
 | `users` | `username` (PK), `fullname`, `phone`, `password`, `is_admin`, `created_at` |
 | `obat` | `kode_obat` (PK), `nama_obat`, `stok`, `harga`, `jenis`, `keterangan`, `gambar`, `kandungan`, `kategori` |
-| `transactions` | `id` (PK, auto increment), `username` (FK to `users`), `kode_obat` (FK to `obat`), `tanggal_pembelian`, `jumlah` |
+| `transactions` | `id` (PK, auto increment), `username` (FK to `users`), `kode_obat` (FK to `obat`), `tanggal_pembelian`, `jumlah`, `harga_satuan` (INT, NULL) |
 
-`db_connect.php` creates the tables and a default admin account automatically on first run.
+`db_connect.php` creates the tables and a default admin account automatically on first run. On the first request after an upgrade, it adds the nullable `harga_satuan` column if missing. Back up existing data first. The database user needs ALTER permission for this migration. Existing rows retain NULL. No manual reimport is required.
 
 ## Project structure
 
@@ -96,8 +96,8 @@ See [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) for the
 ## Getting started
 
 1. Install [XAMPP](https://www.apachefriends.org/) and start Apache and MySQL.
-2. Copy the contents of the `app/` folder to `C:\xampp\htdocs\apotek` (or `/opt/lampp/htdocs/apotek`). The files inside `app/` go directly into `apotek`, without an extra `app` folder.
-3. Open phpMyAdmin (`http://localhost/phpmyadmin`) and create an empty database named `gff_farma`.
+2. Copy the contents of `app/` into a folder named `apotek` under the Apache document root (`htdocs`).
+3. For a fresh installation, create the empty `gff_farma` database in phpMyAdmin at `http://localhost/phpmyadmin`. For an upgrade, keep the existing database and follow the migration note above.
 4. If your MySQL credentials differ from the default (`root`, no password), edit `app/db_connect.php`.
 5. Open `http://localhost/apotek/login.php`. The tables are created automatically.
 6. Log in with the default admin account defined in `app/db_connect.php`, or sign up as a customer.
@@ -115,7 +115,7 @@ To load 12 sample medicines instead of adding them by hand, import `app/database
 - Sessions and roles. Login stores the user row in `$_SESSION['user']`, and admin-only pages check `is_admin`. `process_purchase.php` reduces stock when a customer buys, and deleting a transaction restores it.
 - Troubleshooting. `Koneksi gagal` means MySQL is not running or the credentials in `db_connect.php` are wrong. A blank page means PHP errors are hidden, so enable error display or check Apache's `error.log`. "Unknown database" means `gff_farma` has not been created yet.
 
-## Security
+## PHP application security
 
 Implemented:
 - All SQL uses prepared statements, and output is HTML-escaped, which protects against SQL injection and XSS.
