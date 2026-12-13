@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Preserve stock and purchase prices](#2026-12-12-preserve-stock-and-purchase-prices)
+- [2026-12-13: Remove the unused social links style](#2026-12-13-remove-the-unused-social-links-style)
+- [`792dd11` (2026-12-12): Preserve stock and purchase prices](#792dd11-2026-12-12-preserve-stock-and-purchase-prices)
 - [`5514caa` · 2026-12-08 — Landing page first, English version, redesigned demo, and new user guide](#5514caa-2026-12-08-landing-page-first-english-version-redesigned-demo-and-new-user-guide)
 - [`7e4a36c` · 2026-12-07 — Standardize dark-mode toggle, fix sidebar offset, and overhaul changelogs](#7e4a36c-2026-12-07-standardize-dark-mode-toggle-fix-sidebar-offset-and-overhaul-changelogs)
 - [`7c469fe` · 2026-12-06 — Add bilingual changelogs and link from READMEs](#7c469fe-2026-12-06-add-bilingual-changelogs-and-link-from-readmes)
@@ -22,7 +23,17 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`4f15cb8` · 2026-11-06 — Remove earlier README.id.md before upload](#4f15cb8-2026-11-06-remove-earlier-readmeidmd-before-upload)
 - [`d0a8c52` · 2026-11-06 — Initial upload of PHP and MySQL pharmacy web application](#d0a8c52-2026-11-06-initial-upload-of-php-and-mysql-pharmacy-web-application)
 
-## 2026-12-12: Preserve stock and purchase prices
+## 2026-12-13: Remove the unused social links style
+
+The social icons were removed from the pages in `5514caa`, but their `.social-links` style stayed in the stylesheet. An audit for unused code removes it; the pages look the same.
+
+### Changed files (3)
+
+- `M` `CHANGELOG.id.md` — Recorded this cleanup and the previous commit hash in Indonesian.
+- `M` `CHANGELOG.md` — Recorded this cleanup and the previous commit hash.
+- `M` `app/style.css` — Removed the unused .social-links rule.
+
+## `792dd11` (2026-12-12): Preserve stock and purchase prices
 
 Changing or cancelling a purchase now moves only the units involved. The application preserves historical unit prices and blocks account or medicine deletion while transactions refer to them.
 
