@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Menghapus gaya tautan media sosial yang tidak terpakai](#2026-12-13-menghapus-gaya-tautan-media-sosial-yang-tidak-terpakai)
+- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [`1329449` (2026-12-13): Menghapus gaya tautan media sosial yang tidak terpakai](#1329449-2026-12-13-menghapus-gaya-tautan-media-sosial-yang-tidak-terpakai)
 - [`792dd11` (2026-12-12): Menjaga stok dan harga pembelian](#792dd11-2026-12-12-menjaga-stok-dan-harga-pembelian)
 - [`5514caa` · 2026-12-08 — Beranda di awal, versi bahasa Inggris, demo yang didesain ulang, dan panduan pengguna baru](#5514caa-2026-12-08-beranda-di-awal-versi-bahasa-inggris-demo-yang-didesain-ulang-dan-panduan-pengguna-baru)
 - [`7e4a36c` · 2026-12-07 — Menyeragamkan tombol tema gelap, memperbaiki offset sidebar, dan merombak catatan perubahan](#7e4a36c-2026-12-07-menyeragamkan-tombol-tema-gelap-memperbaiki-offset-sidebar-dan-merombak-catatan-perubahan)
@@ -23,7 +24,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`4f15cb8` · 2026-11-06 — Menghapus README.id.md sebelumnya menjelang pembaruan](#4f15cb8-2026-11-06-menghapus-readmeidmd-sebelumnya-menjelang-pembaruan)
 - [`d0a8c52` · 2026-11-06 — Unggahan awal aplikasi web apotek PHP dan MySQL](#d0a8c52-2026-11-06-unggahan-awal-aplikasi-web-apotek-php-dan-mysql)
 
-## 2026-12-13: Menghapus gaya tautan media sosial yang tidak terpakai
+## 2026-12-14: Menambahkan Lisensi MIT
+
+Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
+
+### Berkas berubah (5)
+
+- `A` `LICENSE` — Teks Lisensi MIT beserta pemegang hak cipta
+- `M` `README.md` — Menambahkan bagian License dan mencantumkan `LICENSE` di struktur repositori
+- `M` `README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+---
+
+## `1329449` (2026-12-13): Menghapus gaya tautan media sosial yang tidak terpakai
 
 Ikon media sosial sudah dihapus dari halaman pada `5514caa`, tetapi gaya `.social-links` masih tertinggal di stylesheet. Audit kode tidak terpakai menghapusnya; tampilan halaman tidak berubah.
 

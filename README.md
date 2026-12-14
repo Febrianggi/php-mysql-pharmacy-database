@@ -88,6 +88,7 @@ users (1) ────< transactions >──── (1) obat
 ├── guide/                  # User guide (PDF, Indonesian and English)
 ├── README.md / README.id.md
 ├── CHANGELOG.md / CHANGELOG.id.md
+├── LICENSE                 # MIT License for the code
 └── .gitignore
 ```
 
@@ -129,3 +130,7 @@ Still up to you if you deploy publicly:
 - Change the default admin password in `app/db_connect.php` and set a MySQL password instead of using `root` with an empty one.
 - Serve the site over HTTPS and add login rate limiting.
 - The payment number in `app/index.php` and the footer contact details are placeholders.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). Data, images, and libraries from other sources keep their own licenses and terms.

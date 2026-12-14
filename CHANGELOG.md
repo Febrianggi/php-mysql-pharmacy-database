@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Remove the unused social links style](#2026-12-13-remove-the-unused-social-links-style)
+- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [`1329449` (2026-12-13): Remove the unused social links style](#1329449-2026-12-13-remove-the-unused-social-links-style)
 - [`792dd11` (2026-12-12): Preserve stock and purchase prices](#792dd11-2026-12-12-preserve-stock-and-purchase-prices)
 - [`5514caa` · 2026-12-08 — Landing page first, English version, redesigned demo, and new user guide](#5514caa-2026-12-08-landing-page-first-english-version-redesigned-demo-and-new-user-guide)
 - [`7e4a36c` · 2026-12-07 — Standardize dark-mode toggle, fix sidebar offset, and overhaul changelogs](#7e4a36c-2026-12-07-standardize-dark-mode-toggle-fix-sidebar-offset-and-overhaul-changelogs)
@@ -23,7 +24,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`4f15cb8` · 2026-11-06 — Remove earlier README.id.md before upload](#4f15cb8-2026-11-06-remove-earlier-readmeidmd-before-upload)
 - [`d0a8c52` · 2026-11-06 — Initial upload of PHP and MySQL pharmacy web application](#d0a8c52-2026-11-06-initial-upload-of-php-and-mysql-pharmacy-web-application)
 
-## 2026-12-13: Remove the unused social links style
+## 2026-12-14: Add MIT License
+
+Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
+
+### Changed files (5)
+
+- `A` `LICENSE` — MIT License text with the copyright holders
+- `M` `README.md` — Added the License section and listed `LICENSE` in the repository structure
+- `M` `README.id.md` — Same changes in Indonesian
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+---
+
+## `1329449` (2026-12-13): Remove the unused social links style
 
 The social icons were removed from the pages in `5514caa`, but their `.social-links` style stayed in the stylesheet. An audit for unused code removes it; the pages look the same.
 

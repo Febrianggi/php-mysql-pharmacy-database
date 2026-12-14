@@ -88,6 +88,7 @@ users (1) ────< transactions >──── (1) obat
 ├── guide/                  # Panduan pengguna (PDF, bahasa Indonesia dan Inggris)
 ├── README.md / README.id.md
 ├── CHANGELOG.md / CHANGELOG.id.md
+├── LICENSE                 # Lisensi MIT untuk kode
 └── .gitignore
 ```
 
@@ -129,3 +130,7 @@ Tetap menjadi tanggung jawabmu bila di-deploy ke publik:
 - Ganti password admin bawaan di `app/db_connect.php` dan beri password pada MySQL, jangan pakai `root` tanpa password.
 - Gunakan HTTPS dan tambahkan pembatasan percobaan login.
 - Nomor pembayaran di `app/index.php` dan kontak di footer masih placeholder.
+
+## Lisensi
+
+Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
