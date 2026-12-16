@@ -1,6 +1,6 @@
 # GFF Farma: Website Database Apotek
 
-Bahasa: [English](README.md) | Bahasa Indonesia
+Bahasa: [English](../README.md) | Bahasa Indonesia
 
 GFF Farma mencatat persediaan apotek dan pembelian dalam satu sistem. Membeli dua unit mengurangi stok dua unit. Mengubah jumlah menjadi lima mengurangi stok tiga unit lagi. Membatalkan transaksi mengembalikan kelimanya.
 
@@ -14,7 +14,7 @@ Demo statis berjalan di GitHub Pages: https://febrianggi.github.io/php-mysql-pha
 
 Demo ini salinan tampilan yang hanya berjalan di browser, tanpa PHP dan MySQL. Demo dibuka di beranda yang menjelaskan isi database; **Buka database obat** (atau **Masuk** di kanan atas) menuju form masuk, dan **Keluar** kembali ke beranda. Bar atas berisi pengalih bahasa (**ID / EN**) dan mode gelap. Data contoh ada di dalam `index.html`, dan semua perubahan yang kamu buat (pembelian, obat baru, edit, akun baru) tersimpan di browsermu sendiri lewat localStorage. Tombol **Reset data demo** mengembalikan data ke awal.
 
-Panduan langkah demi langkah dengan tangkapan layar: [User Guideline.pdf](guide/User%20Guideline.pdf) (bahasa Indonesia) dan [User Guideline (EN).pdf](guide/User%20Guideline%20(EN).pdf) (bahasa Inggris).
+Panduan langkah demi langkah dengan tangkapan layar: [User Guideline.pdf](User%20Guideline.pdf) (bahasa Indonesia) dan [User Guideline (EN).pdf](User%20Guideline%20(EN).pdf) (bahasa Inggris).
 
 | Peran | Username | Password |
 |---|---|---|
@@ -85,14 +85,13 @@ users (1) ────< transactions >──── (1) obat
 │   ├── style.css
 │   └── database.sql            # Opsional: skema dan contoh data obat (impor manual)
 ├── data/                   # Data Excel dan tahapan normalisasi (UNF sampai 3NF)
-├── guide/                  # Panduan pengguna (PDF, bahasa Indonesia dan Inggris)
-├── README.md / README.id.md
-├── CHANGELOG.md / CHANGELOG.id.md
+├── docs/                     # README.id.md, catatan perubahan, dan panduan pengguna (PDF, ID & EN)
+├── README.md
 ├── LICENSE                 # Lisensi MIT untuk kode
 └── .gitignore
 ```
 
-Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
+Lihat [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
 
 ## Cara menjalankan
 
@@ -133,4 +132,4 @@ Tetap menjadi tanggung jawabmu bila di-deploy ke publik:
 
 ## Lisensi
 
-Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
+Kode di repositori ini dirilis dengan [Lisensi MIT](../LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

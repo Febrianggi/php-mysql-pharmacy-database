@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`5e8d7bf` (2026-12-14): Add MIT License](#5e8d7bf-2026-12-14-add-mit-license)
 - [`1329449` (2026-12-13): Remove the unused social links style](#1329449-2026-12-13-remove-the-unused-social-links-style)
 - [`792dd11` (2026-12-12): Preserve stock and purchase prices](#792dd11-2026-12-12-preserve-stock-and-purchase-prices)
 - [`5514caa` · 2026-12-08 — Landing page first, English version, redesigned demo, and new user guide](#5514caa-2026-12-08-landing-page-first-english-version-redesigned-demo-and-new-user-guide)
@@ -24,7 +25,28 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`4f15cb8` · 2026-11-06 — Remove earlier README.id.md before upload](#4f15cb8-2026-11-06-remove-earlier-readmeidmd-before-upload)
 - [`d0a8c52` · 2026-11-06 — Initial upload of PHP and MySQL pharmacy web application](#d0a8c52-2026-11-06-initial-upload-of-php-and-mysql-pharmacy-web-application)
 
-## 2026-12-14: Add MIT License
+## 2026-12-16: Manage files location
+
+Consolidated documentation (`README.id.md`, changelogs, and user guideline PDFs from `guide/`) into `docs/` and removed the duplicate root `favicon.svg` by pointing `index.html` to `app/favicon.svg`.
+
+<details><summary>Changed files (10)</summary>
+
+- `M` `README.md` — Updated relative links and repository structure
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+- `R` `guide/User Guideline (EN).pdf` -> `docs/User Guideline (EN).pdf` — Moved from `guide/User Guideline (EN).pdf` to `docs/User Guideline (EN).pdf`
+- `R` `guide/User Guideline.pdf` -> `docs/User Guideline.pdf` — Moved from `guide/User Guideline.pdf` to `docs/User Guideline.pdf`
+- `D` `favicon.svg` — Removed duplicate identical to `app/favicon.svg`
+- `M` `index.html` — Updated asset and document paths to match the new locations
+
+</details>
+
+---
+
+## `5e8d7bf` (2026-12-14): Add MIT License
 
 Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
 

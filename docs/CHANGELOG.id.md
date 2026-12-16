@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`5e8d7bf` (2026-12-14): Menambahkan Lisensi MIT](#5e8d7bf-2026-12-14-menambahkan-lisensi-mit)
 - [`1329449` (2026-12-13): Menghapus gaya tautan media sosial yang tidak terpakai](#1329449-2026-12-13-menghapus-gaya-tautan-media-sosial-yang-tidak-terpakai)
 - [`792dd11` (2026-12-12): Menjaga stok dan harga pembelian](#792dd11-2026-12-12-menjaga-stok-dan-harga-pembelian)
 - [`5514caa` · 2026-12-08 — Beranda di awal, versi bahasa Inggris, demo yang didesain ulang, dan panduan pengguna baru](#5514caa-2026-12-08-beranda-di-awal-versi-bahasa-inggris-demo-yang-didesain-ulang-dan-panduan-pengguna-baru)
@@ -24,7 +25,28 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`4f15cb8` · 2026-11-06 — Menghapus README.id.md sebelumnya menjelang pembaruan](#4f15cb8-2026-11-06-menghapus-readmeidmd-sebelumnya-menjelang-pembaruan)
 - [`d0a8c52` · 2026-11-06 — Unggahan awal aplikasi web apotek PHP dan MySQL](#d0a8c52-2026-11-06-unggahan-awal-aplikasi-web-apotek-php-dan-mysql)
 
-## 2026-12-14: Menambahkan Lisensi MIT
+## 2026-12-16: Merapikan lokasi berkas
+
+Menyatukan dokumentasi (`README.id.md`, catatan perubahan, dan PDF panduan pengguna dari `guide/`) ke `docs/` serta menghapus duplikat `favicon.svg` di root dengan mengarahkan `index.html` ke `app/favicon.svg`.
+
+<details><summary>Berkas berubah (10)</summary>
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+- `R` `guide/User Guideline (EN).pdf` -> `docs/User Guideline (EN).pdf` — Dipindahkan dari `guide/User Guideline (EN).pdf` ke `docs/User Guideline (EN).pdf`
+- `R` `guide/User Guideline.pdf` -> `docs/User Guideline.pdf` — Dipindahkan dari `guide/User Guideline.pdf` ke `docs/User Guideline.pdf`
+- `D` `favicon.svg` — Menghapus duplikat yang identik dengan `app/favicon.svg`
+- `M` `index.html` — Memperbarui jalur aset/dokumen agar mengikuti lokasi baru
+
+</details>
+
+---
+
+## `5e8d7bf` (2026-12-14): Menambahkan Lisensi MIT
 
 Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
 

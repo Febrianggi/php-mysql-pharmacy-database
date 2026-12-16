@@ -1,6 +1,6 @@
 # GFF Farma: Pharmacy Database Website
 
-Language: English | [Bahasa Indonesia](README.id.md)
+Language: English | [Bahasa Indonesia](docs/README.id.md)
 
 GFF Farma links pharmacy stock to purchases. Buying two units reduces stock by two. Changing the order to five takes three more, and cancelling it restores all five.
 
@@ -14,7 +14,7 @@ A static demo runs on GitHub Pages: https://febrianggi.github.io/php-mysql-pharm
 
 The demo is a browser-only copy of the interface. It has no PHP and no MySQL. It opens on a home page that explains the database; **Open the medicine database** (or **Sign in** at the top right) leads to the sign-in form, and **Sign out** returns to the home page. The top bar switches the language (**ID / EN**) and the dark mode. The sample data lives in `index.html`, and every change you make (purchases, new medicines, edits, new accounts) is saved in your own browser with localStorage. The **Reset demo data** button restores the original data.
 
-Step-by-step guide with screenshots: [User Guideline.pdf](guide/User%20Guideline.pdf) (Indonesian) and [User Guideline (EN).pdf](guide/User%20Guideline%20(EN).pdf) (English).
+Step-by-step guide with screenshots: [User Guideline.pdf](docs/User%20Guideline.pdf) (Indonesian) and [User Guideline (EN).pdf](docs/User%20Guideline%20(EN).pdf) (English).
 
 | Role | Username | Password |
 |---|---|---|
@@ -85,14 +85,13 @@ users (1) ────< transactions >──── (1) obat
 │   ├── style.css
 │   └── database.sql            # Optional schema and sample medicines (manual import)
 ├── data/                   # Excel data and normalization steps (UNF to 3NF)
-├── guide/                  # User guide (PDF, Indonesian and English)
-├── README.md / README.id.md
-├── CHANGELOG.md / CHANGELOG.id.md
+├── docs/                     # README.id.md, changelogs, and user guides (PDF, Indonesian and English)
+├── README.md
 ├── LICENSE                 # MIT License for the code
 └── .gitignore
 ```
 
-See [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) for the commit-by-commit change history.
+See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) for the commit-by-commit change history.
 
 ## Getting started
 
