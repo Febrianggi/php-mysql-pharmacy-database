@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-18: Sajikan foto responsif dan indeks data demo](#2026-12-18-sajikan-foto-responsif-dan-indeks-data-demo)
+- [`477ff9f` (2026-12-16): Merapikan lokasi berkas](#477ff9f-2026-12-16-merapikan-lokasi-berkas)
 - [`5e8d7bf` (2026-12-14): Menambahkan Lisensi MIT](#5e8d7bf-2026-12-14-menambahkan-lisensi-mit)
 - [`1329449` (2026-12-13): Menghapus gaya tautan media sosial yang tidak terpakai](#1329449-2026-12-13-menghapus-gaya-tautan-media-sosial-yang-tidak-terpakai)
 - [`792dd11` (2026-12-12): Menjaga stok dan harga pembelian](#792dd11-2026-12-12-menjaga-stok-dan-harga-pembelian)
@@ -25,7 +26,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`4f15cb8` · 2026-11-06 — Menghapus README.id.md sebelumnya menjelang pembaruan](#4f15cb8-2026-11-06-menghapus-readmeidmd-sebelumnya-menjelang-pembaruan)
 - [`d0a8c52` · 2026-11-06 — Unggahan awal aplikasi web apotek PHP dan MySQL](#d0a8c52-2026-11-06-unggahan-awal-aplikasi-web-apotek-php-dan-mysql)
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-18: Sajikan foto responsif dan indeks data demo
+
+Varian WebP yang lebih kecil mempertahankan rasio asli. JPEG tetap tersedia sebagai cadangan.
+
+### Ringkasan perubahan
+
+- **`index.html`** Dahulukan gambar utama dan perbarui indeks saat data berubah.
+
+<details><summary>Berkas berubah (9)</summary>
+
+- `A` `app/img/founder-fadhli-384.webp` — Sediakan varian WebP selebar 384 piksel.
+- `A` `app/img/founder-fadhli.webp` — Sediakan varian WebP selebar 720 piksel.
+- `A` `app/img/founder-febri-384.webp` — Sediakan varian WebP selebar 384 piksel.
+- `A` `app/img/founder-febri.webp` — Sediakan varian WebP selebar 720 piksel.
+- `A` `app/img/founder-grego-384.webp` — Sediakan varian WebP selebar 384 piksel.
+- `A` `app/img/founder-grego.webp` — Sediakan varian WebP selebar 720 piksel.
+- `M` `index.html` — Dahulukan gambar utama dan perbarui indeks saat data berubah.
+- `M` `docs/CHANGELOG.md` — Catat perubahan dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan dan tautkan commit sebelumnya.
+
+</details>
+
+## `477ff9f` (2026-12-16): Merapikan lokasi berkas
 
 Menyatukan dokumentasi (`README.id.md`, catatan perubahan, dan PDF panduan pengguna dari `guide/`) ke `docs/` serta menghapus duplikat `favicon.svg` di root dengan mengarahkan `index.html` ke `app/favicon.svg`.
 

@@ -332,6 +332,7 @@ footer.expanded { margin-left: 0; }
   .search-container > .btn-add { flex: 1; }
 }
 </style>
+<link rel="preload" as="image" fetchpriority="high" href="https://ihpl.llu.edu/sites/ihpl.llu.edu/files/field/image/GettyImages-1217730390.jpg">
 </head>
 <body>
 <div class="demo-bar"><span data-i18n="demoNote">Versi demo. Data hanya tersimpan di browser kamu dan tidak dikirim ke server mana pun.</span>
@@ -373,9 +374,9 @@ footer.expanded { margin-left: 0; }
     <section class="founders-section" id="team">
       <h2 class="section-title" data-i18n="teamTitle">Tim pendiri</h2>
       <div class="founders-grid">
-        <div class="founder-card"><img src="app/img/founder-febri.jpg" alt="Febrianggi Caesar Immanuel" class="founder-image" loading="lazy"><h3 class="founder-name">Febrianggi Caesar Immanuel</h3><p>Vanitas vanitatum. Et omnia vanitas.</p></div>
-        <div class="founder-card"><img src="app/img/founder-fadhli.jpg" alt="Muhamad Fadhli Alfarizi" class="founder-image" loading="lazy"><h3 class="founder-name">Muhamad Fadhli Alfarizi</h3><p>bonjour.</p></div>
-        <div class="founder-card"><img src="app/img/founder-grego.jpg" alt="Gregorius Adiyatma Pradana" class="founder-image" loading="lazy"><h3 class="founder-name">Gregorius Adiyatma Pradana</h3><p>Safe choices never made history.</p></div>
+        <div class="founder-card"><picture><source type="image/webp" srcset="app/img/founder-febri-384.webp 384w, app/img/founder-febri.webp 720w" sizes="(max-width: 700px) 94vw, 360px"><img src="app/img/founder-febri.jpg" alt="Febrianggi Caesar Immanuel" class="founder-image" loading="lazy"></picture><h3 class="founder-name">Febrianggi Caesar Immanuel</h3><p>Vanitas vanitatum. Et omnia vanitas.</p></div>
+        <div class="founder-card"><picture><source type="image/webp" srcset="app/img/founder-fadhli-384.webp 384w, app/img/founder-fadhli.webp 720w" sizes="(max-width: 700px) 94vw, 360px"><img src="app/img/founder-fadhli.jpg" alt="Muhamad Fadhli Alfarizi" class="founder-image" loading="lazy"></picture><h3 class="founder-name">Muhamad Fadhli Alfarizi</h3><p>bonjour.</p></div>
+        <div class="founder-card"><picture><source type="image/webp" srcset="app/img/founder-grego-384.webp 384w, app/img/founder-grego.webp 720w" sizes="(max-width: 700px) 94vw, 360px"><img src="app/img/founder-grego.jpg" alt="Gregorius Adiyatma Pradana" class="founder-image" loading="lazy"></picture><h3 class="founder-name">Gregorius Adiyatma Pradana</h3><p>Safe choices never made history.</p></div>
       </div>
     </section>
   </main>
@@ -545,9 +546,15 @@ const PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w
 let db=load(),me=null,view={table:'medicine',filter:'all',search:''};
 function fresh(){return JSON.parse(JSON.stringify(SEED))}
 function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return fresh()}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function save(){indexRecords();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
 function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
-const user=u=>db.users.find(x=>x.u===u),med=k=>db.obat.find(x=>x.kode===k);
+let users,medicines;
+function indexRecords(){
+  users=new Map(db.users.map(row=>[row.u,row]));
+  medicines=new Map(db.obat.map(row=>[row.kode,row]));
+}
+indexRecords();
+const user=u=>users.get(u),med=k=>medicines.get(k);
 const isAdmin=()=>me&&me.admin;
 
 /* ---------- views: landing first, then sign-in, then the database ---------- */

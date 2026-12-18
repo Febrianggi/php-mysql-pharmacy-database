@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-18: Serve responsive founder photos and index demo records](#2026-12-18-serve-responsive-founder-photos-and-index-demo-records)
+- [`477ff9f` (2026-12-16): Manage files location](#477ff9f-2026-12-16-manage-files-location)
 - [`5e8d7bf` (2026-12-14): Add MIT License](#5e8d7bf-2026-12-14-add-mit-license)
 - [`1329449` (2026-12-13): Remove the unused social links style](#1329449-2026-12-13-remove-the-unused-social-links-style)
 - [`792dd11` (2026-12-12): Preserve stock and purchase prices](#792dd11-2026-12-12-preserve-stock-and-purchase-prices)
@@ -25,7 +26,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`4f15cb8` · 2026-11-06 — Remove earlier README.id.md before upload](#4f15cb8-2026-11-06-remove-earlier-readmeidmd-before-upload)
 - [`d0a8c52` · 2026-11-06 — Initial upload of PHP and MySQL pharmacy web application](#d0a8c52-2026-11-06-initial-upload-of-php-and-mysql-pharmacy-web-application)
 
-## 2026-12-16: Manage files location
+## 2026-12-18: Serve responsive founder photos and index demo records
+
+Smaller WebP variants retain the original aspect ratio. JPEG sources remain available as fallbacks.
+
+### What changed
+
+- **`index.html`** Prioritize the existing hero and refresh lookup maps when records change.
+
+<details><summary>Changed files (9)</summary>
+
+- `A` `app/img/founder-fadhli-384.webp` — Provide a 384 px wide WebP variant.
+- `A` `app/img/founder-fadhli.webp` — Provide a 720 px wide WebP variant.
+- `A` `app/img/founder-febri-384.webp` — Provide a 384 px wide WebP variant.
+- `A` `app/img/founder-febri.webp` — Provide a 720 px wide WebP variant.
+- `A` `app/img/founder-grego-384.webp` — Provide a 384 px wide WebP variant.
+- `A` `app/img/founder-grego.webp` — Provide a 720 px wide WebP variant.
+- `M` `index.html` — Prioritize the existing hero and refresh lookup maps when records change.
+- `M` `docs/CHANGELOG.md` — Record the changes and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record the changes and link the previous commit.
+
+</details>
+
+## `477ff9f` (2026-12-16): Manage files location
 
 Consolidated documentation (`README.id.md`, changelogs, and user guideline PDFs from `guide/`) into `docs/` and removed the duplicate root `favicon.svg` by pointing `index.html` to `app/favicon.svg`.
 
